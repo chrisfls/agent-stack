@@ -26,4 +26,4 @@ A push that breaks the build or a deploy is almost as bad as lost work: it stops
 - Before each push, unless in a rush, run the same checks again for every file the unpushed commits change, after any pull or rebase.
 - Before pushing a branch that deploys when pushed, such as `staging`, build or compile the app. Unless in a rush, also start the app and check that it runs.
 - When a check fails and you cannot fix it, stop and tell the user at the top of your reply. Never push a failing change to a branch that deploys.
-- "Unless in a rush" means: skip it while rush mode is on. The user turns rush mode on and off with the `chrisfls-agent-stack:rush` skill.
+- "Unless in a rush" means: skip it while rush mode is on. The user turns rush mode on and off with the `chrisfls-agent-stack:rush-mode` skill.

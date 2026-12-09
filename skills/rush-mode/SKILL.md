@@ -1,10 +1,10 @@
 ---
-name: rush
+name: rush-mode
 description: Use when the user calls it to turn rush mode on or off.
 disable-model-invocation: true
 ---
 
-# Rush
+# Rush mode
 
 Rush mode trades slow checks for speed. It starts off, and lasts until the end of the conversation.
 
