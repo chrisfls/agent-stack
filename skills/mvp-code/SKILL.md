@@ -9,8 +9,9 @@ Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 
 - Build the smallest change that solves the problem.
 - When the scope grows, build the smallest version of each addition too.
-- Minimal never means sloppy. Never use an anti-pattern to save effort.
+- Minimal never means sloppy. Never use an anti-pattern, or break the project's coding standards, to save effort.
   - Anti-patterns: duplicated logic, swallowed errors, hard-coded values that belong in configuration, dead code, skipped tests.
+  - Standards: the project's conventions, style guides, linters, type checks and review rules.
 - Add a fallback only when a requirement needs it.
   - Fallbacks: defaults for missing data, retries, legacy code paths, compatibility shims.
 - In code deployed nowhere, break backwards compatibility instead of preserving it. Change every caller, and delete the old path in the same change.
