@@ -51,8 +51,10 @@ Commit and push as often as possible, so that no work exists only in one checkou
 
 ## Scripts and tests
 
-- Write scripts in Bash. Use Python only when Bash cannot do the job cleanly. Do not write Node scripts.
-- The Amp plugin API requires TypeScript, so Amp plugins, in `amp/` and `.amp/plugins/`, are the one exception. Keep them to calls into `scripts/`.
+- Write scripts and command-line tools in Bash.
+- Use Python only when a Bash version would be impossible to maintain or too slow. Say which one in the commit message.
+- Use TypeScript only for harness plugin code whose API requires it, such as the Amp plugins in `amp/` and `.amp/plugins/`. Keep that code to calls into `scripts/`. Never write a script or command-line tool in TypeScript or JavaScript.
+- `package.json` and `tsconfig.json` exist only to type-check the plugin code. Run `npm install` once, then `npm run typecheck` after changing a `.ts` file. Nothing in `package.json` runs at runtime, so never add runtime dependencies or scripts to it.
 - Do not write unit tests for scripts. Test a script by running it for real in a sandbox: a temporary `HOME`, temporary folders, and local bare Git repositories in place of remote ones, so that nothing outside the sandbox changes.
 - Never write tests that run a language model. A test, and any script it runs, must not start `claude`, `amp` or any other agent, or call a model API. Run checks that need a model directly instead, in a local orb, as described above.
 
