@@ -1,6 +1,7 @@
 ---
 name: ai-writing-patterns
-description: Use when writing, editing or reviewing prose that people read, such as documentation, pull request descriptions, commit messages and messages. Lists the patterns that make text read as machine-written, and when each one is fine.
+description: Use when correcting or reviewing AI writing patterns in prose. Lists the patterns that make text read as machine-written, and when each one is fine.
+disable-model-invocation: true
 ---
 
 # AI writing patterns
@@ -19,6 +20,10 @@ A model picks the likeliest words, so its text fits every reader and says little
   - If the sample uses dashes, keep dashes at its rate.
 - Report patterns in quotations, code and other people's text, but leave that text as it is.
 - Never replace one stock construction with another.
+- A fix must read like plain writing. Undo any fix that makes the text sound odd.
+  - Choppy fragments, forced casualness, and invented opinions or asides.
+  - Rare words picked only to avoid a listed one.
+  - Sentences twisted to avoid a dash, a triad or a contrast.
 - Weak patterns, marked (w), are defects only next to other patterns.
 
 ## Patterns
