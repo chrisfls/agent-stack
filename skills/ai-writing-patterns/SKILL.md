@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 A model picks the likeliest words, so its text fits every reader and says little to this one. Each pattern below is a default choice that does the job of a missing fact, reason or detail.
 
+The goal is text that is clear and no longer than it needs to be. Getting past an AI detector is not a goal.
+
 ## Rules
 
 - A pattern is a construction, not a word. It is a defect only when it repeats, outweighs what it says, or replaces substance.
@@ -15,14 +17,18 @@ A model picks the likeliest words, so its text fits every reader and says little
 - Spot patterns from the list below. Before correcting or reporting one, read its linked file for its signs, fix and exceptions.
   - Read only the files of the patterns you found.
 - When two patterns seem to fit, read `references/look-alikes.md`.
-- Change only what has a defect, with the smallest edit that fixes it. A review can end with no change.
+- Every sentence must add something the reader does not have yet. Cut the ones that do not.
+- Change only what has a defect. A review can end with no change.
   - Polishing everything makes text flat and even, which is a pattern too.
+- Prefer the smallest edit. When a fix leaves a sentence awkward, rewrite its paragraph around the main point instead of patching phrase by phrase.
+- When paragraphs pad or repeat, shorten, merge or split them, keeping all the information.
 - Keep every fact, name, number, quote, qualification and hedge strength. Add nothing the source does not give.
+- When a sentence needs a detail you do not have, write a simpler sentence instead of a vague one.
 - Keep the writer's voice. A sample of their writing overrides these patterns.
   - If the sample uses dashes, keep dashes at its rate.
 - Report patterns in quotations, code and other people's text, but leave that text as it is.
 - Never replace one stock construction with another.
-- A fix must read like plain writing. Undo any fix that makes the text sound odd.
+- A fix must read like plain writing and leave the text clearer and no longer. Undo any fix that fails this.
   - Choppy fragments, forced casualness, and invented opinions or asides.
   - Rare words picked only to avoid a listed one.
   - Sentences twisted to avoid a dash, a triad or a contrast.
