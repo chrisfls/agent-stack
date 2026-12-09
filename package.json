@@ -1,0 +1,13 @@
+{
+  "name": "chrisfls-agent-stack",
+  "private": true,
+  "description": "Type definitions for the Amp plugin code, so editors and tsc can check it. Nothing here runs at runtime.",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@ampcode/plugin": "0.0.0-20261209001129-ga78c2bb",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}
