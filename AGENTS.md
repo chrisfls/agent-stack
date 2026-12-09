@@ -46,11 +46,12 @@ Commit and push as often as possible, so that no work exists only in one checkou
 - Commit each step as soon as it works, even a small one, and push right after each commit.
 - Never leave work uncommitted or unpushed at the end of a task, or before a risky operation.
 - Keep each commit to one change, so that it is easy to review and to revert.
+- `scripts/check-sync.sh` enforces this at the end of each turn. It runs from a Claude Code Stop hook in `.claude/settings.json` and from an Amp plugin in `.amp/plugins/`. It sends the agent back once when the repository or any submodule has uncommitted, unpushed or unpulled commits, a detached HEAD, or a submodule commit its parent has not recorded. A repository that vendors this one adds the same two files, pointing at this script.
 
 ## Scripts and tests
 
 - Write scripts in Bash. Use Python only when Bash cannot do the job cleanly. Do not write Node scripts.
-- The Amp plugin API requires TypeScript, so the `amp/` adapter is the one exception. Keep it to calls into `scripts/`.
+- The Amp plugin API requires TypeScript, so Amp plugins, in `amp/` and `.amp/plugins/`, are the one exception. Keep them to calls into `scripts/`.
 - Do not write unit tests for scripts. Test a script by running it for real in a sandbox: a temporary `HOME`, temporary folders, and local bare Git repositories in place of remote ones, so that nothing outside the sandbox changes.
 - Never write tests that run a language model. A test, and any script it runs, must not start `claude`, `amp` or any other agent, or call a model API. Run checks that need a model directly instead, in a local orb, as described above.
 

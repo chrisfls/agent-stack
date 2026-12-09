@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Check that a repository and all of its submodules are committed, pushed and up to date.
+#
+# Usage: check-sync.sh [--fetch] [path]
+#   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
+#   path     repository to check; defaults to the current directory
+#
+# Prints one line per problem and exits 1 when there is any, 0 when everything is in sync.
+# An unrecorded submodule commit shows up as an uncommitted change in its parent.
+# Reads no environment variables.
+set -uo pipefail
+
+fetch=0
+root=.
+for arg in "$@"; do
+  case "$arg" in
+    --fetch) fetch=1 ;;
+    -*) echo "check-sync: unknown option $arg" >&2; exit 2 ;;
+    *) root="$arg" ;;
+  esac
+done
+root="$(git -C "$root" rev-parse --show-toplevel)" || exit 2
+
+problems=0
+report() {
+  echo "$1: $2"
+  problems=$((problems + 1))
+}
+
+check() {
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes
+  [[ "$path" == . ]] && dir="$root"
+
+  changes="$(git -C "$dir" status --porcelain --ignore-submodules=none)"
+  if [[ -n "$changes" ]]; then
+    report "$path" "uncommitted changes:"$'\n'"$(sed 's/^/    /' <<<"$changes")"
+  fi
+
+  if ! branch="$(git -C "$dir" symbolic-ref -q --short HEAD)"; then
+    report "$path" "detached HEAD; switch to the default branch before committing"
+    return
+  fi
+  if ! upstream="$(git -C "$dir" rev-parse -q --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)"; then
+    report "$path" "branch $branch has no upstream; push it with --set-upstream"
+    return
+  fi
+  if ((fetch)) && ! timeout 20 git -C "$dir" fetch -q "${upstream%%/*}" 2>/dev/null; then
+    echo "$path: warning: could not fetch ${upstream%%/*}; checked against the last fetch"
+  fi
+  counts="$(git -C "$dir" rev-list --left-right --count "HEAD...@{u}")"
+  read -r ahead behind <<<"$counts"
+  ((ahead)) && report "$path" "$ahead commit(s) on $branch not pushed to $upstream"
+  ((behind)) && report "$path" "$behind commit(s) on $upstream not pulled into $branch; pull, then record the new pointer in the parent"
+}
+
+check .
+while IFS= read -r sub; do
+  [[ -n "$sub" ]] && check "$sub"
+done < <(git -C "$root" submodule foreach --quiet --recursive 'echo "$displaypath"')
+
+if ((problems)); then
+  echo "Before finishing, commit and push each repository from the innermost submodule outward, and record each new submodule commit in its parent."
+  exit 1
+fi
