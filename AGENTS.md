@@ -33,7 +33,8 @@ When the user states a preference, correction or convention that should last, ch
 Both harnesses must behave the same way. They do not need to use the same mechanism.
 
 - Every `SKILL.md` must work in both. Only `name` and `description` are required.
-- Claude Code-only frontmatter, such as `model`, `context: fork`, `paths` or `disable-model-invocation`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
+- Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
+- `disable-model-invocation: true` hides a skill in both harnesses: the model never picks it on its own. Users call it by name, and other skills name it by its qualified name, `chrisfls-agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name, and adds a command palette entry for each one.
 - Do not depend on Claude Code's `` !`command` `` syntax. Tell the agent to run the script instead.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.
 - When a skill hands work to a subagent, it gives the worker everything it needs in the prompt, including the path of any worker instructions. Never put main-agent-only behavior in a file that subagents also load.
