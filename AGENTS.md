@@ -37,7 +37,11 @@ Rules for every skill:
 - Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway.
 - Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
-- Name a skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
+- Name a skill that the user calls as a command with a short imperative phrase that is quick to type.
+  - Good: `settle-names`, `sync-thoughts`.
+  - A toggle ends in `-mode`, such as `rush-mode`.
+  - A stronger variant of another command keeps that command's name, with a prefix, such as `hard-unslop`.
+- Name any other skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
   - Good: `no-gold-plating`, `keep-work-pushed`, `naming-things`.
   - Avoid acronyms and generic labels, such as `mvp-code`.
   - A knowledge skill about one subject can take the subject's name, such as `incidents`.
