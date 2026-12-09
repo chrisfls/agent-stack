@@ -1,10 +1,10 @@
 ---
-name: finalize-names
+name: settle-names
 description: Use when the user wants to settle provisional names.
 disable-model-invocation: true
 ---
 
-# Finalize names
+# Settle names
 
 1. Search the branch for `provisional name` markers.
 2. Ask the user for the final name of each one.
