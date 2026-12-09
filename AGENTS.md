@@ -22,15 +22,15 @@ This repository is meant to be public.
 
 Every skill is one of two types. Keep each skill to one type.
 
-- Informational: context the agent needs, such as a convention or how a system works. It has no steps.
-- Procedural: a workflow, written as numbered steps that the agent follows in order. When a step needs context, it names the informational skill or reference file that has it, instead of repeating it.
+- Knowledge: context the agent needs, such as a convention or how a system works. It has no steps.
+- Workflow: numbered steps that the agent follows in order. When a step needs context, it names the knowledge skill or reference file that has it, instead of repeating it.
 
 Rules for every skill:
 
 - Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway.
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
-- When an informational skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
+- When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
 ## Prefer changing the agent stack over recording memories
