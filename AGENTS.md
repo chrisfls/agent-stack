@@ -19,6 +19,15 @@ This repository is meant to be public.
 - Behavior that must always happen belongs in a script, a hook or a permission, not in prose. Prose is guidance, not enforcement.
 - Keep each concern in one place. Compose skills instead of copying text between them.
 
+## Prefer changing the agent stack over recording memories
+
+When the user states a preference, correction or convention that should last, change the stack instead of saving it to agent memory. Memory stays in one harness on one machine. The stack reaches every agent that loads it.
+
+- Put general preferences in this repository. Use a rule in this file when the preference is about developing the stack, and a skill when it is about how agents should work anywhere.
+- Preferences that belong to one team or one person go in the add-on for that audience, split the same way.
+- Keep agent memory for notes that matter only on the machine the agent runs on, such as local paths and installed tools.
+- Before adding a rule or skill, look for one that already covers the subject, and change it instead.
+
 ## Parity between Claude Code and Amp
 
 Both harnesses must behave the same way. They do not need to use the same mechanism.
