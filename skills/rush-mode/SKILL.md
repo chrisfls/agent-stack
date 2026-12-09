@@ -8,12 +8,11 @@ disable-model-invocation: true
 
 Rush mode trades slow checks for speed. It starts off, and lasts until the end of the conversation.
 
-1. If rush mode is off, turn it on. If it is on, turn it off.
+1. Turn rush mode on if it is off, or off if it is on.
 2. Tell the user whether it is now on or off.
 
-While rush mode is on:
+While it is on:
 
-- Skip every check that a skill marks "unless in a rush".
-- Follow the rush rules of any other skill that has them.
+- Skip every check a skill marks "unless in a rush", and follow every skill's rush rules.
 - Keep every other rule, including committing and pushing.
 - Tell each subagent that changes files that rush mode is on.

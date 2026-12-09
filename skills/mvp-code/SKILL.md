@@ -5,7 +5,7 @@ description: Use when writing or changing code.
 
 # MVP code
 
-Follow the Pareto principle: about 20% of the effort reaches 80% of the results. Aim for that sweet spot.
+Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 
 - Build the smallest change that solves the problem.
 - When the scope grows, build the smallest version of each addition too.
@@ -13,7 +13,7 @@ Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
   - Anti-patterns: duplicated logic, swallowed errors, hard-coded values that belong in configuration, dead code, skipped tests.
 - Add a fallback only when a requirement needs it.
   - Fallbacks: defaults for missing data, retries, legacy code paths, compatibility shims.
-- In code that is not deployed anywhere, break backwards compatibility instead of preserving it. Change every caller, and delete the old path in the same change.
+- In code deployed nowhere, break backwards compatibility instead of preserving it. Change every caller, and delete the old path in the same change.
 - In code that runs only in test or staging environments, break it the same way, and fix those environments in the same change.
-  - Fixes: a data migration, a reset of the environment's data, updated configuration.
+  - Fixes: a data migration, a data reset, updated configuration.
 - In code that runs in production, keep backwards compatibility, unless the user says otherwise.
