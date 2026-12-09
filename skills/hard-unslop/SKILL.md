@@ -1,10 +1,10 @@
 ---
-name: hardcore-unslop
+name: hard-unslop
 description: Use when the user calls it to run unslop and also correct every AI writing pattern in a text.
 disable-model-invocation: true
 ---
 
-# Hardcore unslop
+# Hard unslop
 
 Make the text clearer and shorter without losing information. Hiding that a model wrote it is not the goal.
 

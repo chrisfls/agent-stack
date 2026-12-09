@@ -58,7 +58,7 @@ Rules for every skill:
 - Remove a pattern when models stop producing it, or when its fixes keep damaging good text.
 - Never paste text from a source. Rewrite each idea, with new examples.
 - Take patterns from a source, never its rewriting style. Humanizing rewrites make text look and sound strange.
-- `hardcore-unslop` corrects text with `unslop` and this catalogue. Keep the patterns and their rules in `ai-writing-patterns`, and only the steps in `hardcore-unslop`.
+- `hard-unslop` corrects text with `unslop` and this catalogue. Keep the patterns and their rules in `ai-writing-patterns`, and only the steps in `hard-unslop`.
 - To find new patterns, read what changed in each source since the commit recorded in `SKILL.md`. Then update that commit, or add the source with its commit.
 
 ## Prefer changing the agent stack over recording memories
