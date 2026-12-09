@@ -35,7 +35,7 @@ Every skill is one of two types. Keep each skill to one type.
 Rules for every skill:
 
 - Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway.
-- Keep examples out of the rules. Put them in an `## Examples` section at the end of the skill. The `description` is the exception, because the trigger needs them.
+- Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
