@@ -4,7 +4,7 @@
   "plugins": [
     {
       "name": "agent-stack",
-      "description": "Chris's agent workflow for Claude Code and Amp.",
+      "description": "Chris's skills and agent setup for Claude Code and Amp.",
       "version": "0.1.0",
       "source": "./"
     }
