@@ -1,9 +1,9 @@
 {
-  "name": "agent-workflow",
+  "name": "agent-stack",
   "owner": { "name": "chrisfls", "url": "https://github.com/chrisfls" },
   "plugins": [
     {
-      "name": "agent-workflow",
+      "name": "agent-stack",
       "description": "Chris's agent workflow for Claude Code and Amp.",
       "version": "0.1.0",
       "source": "./"
