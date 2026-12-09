@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Check that a repository and all of its submodules are committed, pushed and up to date.
+# Check that a repository and all of its submodules are committed, pushed and up to date,
+# and that their skill indexes are current (see skill-index.sh).
 #
 # Usage: check-sync.sh [--fetch] [path]
 #   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
@@ -20,6 +21,7 @@ for arg in "$@"; do
   esac
 done
 root="$(git -C "$root" rev-parse --show-toplevel)" || exit 2
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 problems=0
 report() {
@@ -28,8 +30,12 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index
   [[ "$path" == . ]] && dir="$root"
+
+  if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
+    report "$path" "$index"
+  fi
 
   changes="$(git -C "$dir" status --porcelain --ignore-submodules=none)"
   if [[ -n "$changes" ]]; then

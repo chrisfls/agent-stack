@@ -38,6 +38,7 @@ Rules for every skill:
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
+- An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
 ## Prefer changing the agent stack over recording memories
