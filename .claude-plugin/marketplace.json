@@ -1,9 +1,9 @@
 {
-  "name": "agent-stack",
+  "name": "chrisfls-agent-stack",
   "owner": { "name": "chrisfls", "url": "https://github.com/chrisfls" },
   "plugins": [
     {
-      "name": "agent-stack",
+      "name": "chrisfls-agent-stack",
       "description": "Chris's skills and agent setup for Claude Code and Amp.",
       "version": "0.1.0",
       "source": "./"
