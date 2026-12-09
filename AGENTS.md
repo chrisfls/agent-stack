@@ -30,15 +30,13 @@ Both harnesses must behave the same way. They do not need to use the same mechan
 - When a skill hands work to a subagent, it gives the worker everything it needs in the prompt, including the path of any worker instructions. Never put main-agent-only behavior in a file that subagents also load.
 - Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in a local orb, never directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
 
-## Customization paranoia
+## Versioning paranoia
 
-Treat every customization as broken until a check proves it works, and as a risk to the user's own setup until proven otherwise.
+Commit and push as often as possible, so that no work exists only in one checkout.
 
-- Claude Code and Amp change often. Check every claim about how a harness loads skills, hooks, plugins or instructions against its current documentation, or with a real check in a local orb. Never rely on memory, and name the harness version you checked in the commit message.
-- Assume that a skill did not load, a hook did not fire and an instruction was not read, until a check shows otherwise.
-- Never overwrite, delete or shadow the user's own settings, skills, agents, hooks or instruction files. Installing only adds, and removing takes away only what this plugin added.
-- Check that every new name is free. It must not collide with a built-in skill or command, or with a common plugin.
-- Every customization costs context and can break when a harness updates. Add one only when it pays for itself.
+- Commit each step as soon as it works, even a small one, and push right after each commit.
+- Never leave work uncommitted or unpushed at the end of a task, or before a risky operation.
+- Keep each commit to one change, so that it is easy to review and to revert.
 
 ## Scripts and tests
 
