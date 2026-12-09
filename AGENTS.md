@@ -42,6 +42,18 @@ Rules for every skill:
 - An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
+## Updating the AI writing patterns
+
+`skills/ai-writing-patterns` is a catalogue that this repository maintains, written in its own words from the sources listed at the end of `SKILL.md`.
+
+- Add a pattern only after it shows up in real model output.
+- Before adding a pattern, look for one that covers it, and widen that one instead.
+- Give each pattern one line in the `SKILL.md` list and an entry in `references/patterns.md` with its signs, its fix and when to keep it.
+- Keep a pattern's number. A removed pattern leaves a gap, and a new one takes the next number.
+- Remove a pattern when models stop producing it, or when its fixes keep damaging good text.
+- Never paste text from a source. Rewrite each idea, with new examples.
+- To find new patterns, read what changed in each source since the commit recorded in `SKILL.md`. Then update that commit, or add the source with its commit.
+
 ## Prefer changing the agent stack over recording memories
 
 When the user states a preference, correction or convention that should last, change the stack instead of saving it to agent memory. Memory stays in one harness on one machine. The stack reaches every agent that loads it.

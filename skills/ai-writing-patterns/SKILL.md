@@ -1,0 +1,99 @@
+---
+name: ai-writing-patterns
+description: Use when writing, editing or reviewing prose that people read, such as documentation, pull request descriptions, commit messages and messages. Lists the patterns that make text read as machine-written, and when each one is fine.
+---
+
+# AI writing patterns
+
+A model picks the likeliest words, so its text fits every reader and says little to this one. Each pattern below is a default choice that does the job of a missing fact, reason or detail.
+
+## Rules
+
+- A pattern is a construction, not a word. It is a defect only when it repeats, outweighs what it says, or replaces substance.
+- Patterns show how text reads, not who wrote it. Never use them to judge authorship.
+- Before rewriting or reviewing text, read `references/patterns.md`. It gives the signs, the fix and the exception of each pattern.
+- Change only what has a defect, with the smallest edit that fixes it. A review can end with no change.
+  - Polishing everything makes text flat and even, which is a pattern too.
+- Keep every fact, name, number, quote, qualification and hedge strength. Add nothing the source does not give.
+- Keep the writer's voice. A sample of their writing overrides these patterns.
+  - If the sample uses dashes, keep dashes at its rate.
+- Report patterns in quotations, code and other people's text, but leave that text as it is.
+- Never replace one stock construction with another.
+- Weak patterns, marked (w), are defects only next to other patterns.
+
+## Patterns
+
+Numbers are stable ids. A removed pattern leaves a gap.
+
+Staging instead of stating:
+
+1. Not X but Y: a contrast with a claim nobody made.
+2. Closers and dramatic fragments that add no fact.
+3. Sayings that dress an ordinary point as a deep truth.
+4. Teasers and run-ups before the point.
+5. Arguing with an objection, option or crowd that appears nowhere else.
+6. Telling the reader what to feel, or praising the text's own candor.
+
+Rhythm and padding:
+
+7. Forced triads, and lists sized to a round number.
+8. Intensifiers and synonyms that repeat one judgment.
+9. Runs of sentences with the same opening.
+10. Even rhythm: equal sentences and paragraphs that add nothing new.
+11. Dashes as the connector for everything.
+12. Stacked hedges. (w)
+13. Synonym cycling: a new word for the same thing in each sentence.
+14. Hyphens everywhere, and stacks of compound modifiers. (w)
+15. Missing actors and subjects. (w)
+16. Stock transitions and filler phrases.
+
+Inflation and borrowed authority:
+
+17. Overused AI vocabulary.
+18. Inflated significance, legacy or novelty.
+19. Vague connections that hide the relation.
+20. Trailing -ing phrases that claim a deeper meaning.
+21. Sales language and slogans.
+22. Unnamed or decorative authorities.
+23. Avoiding "is", "are" and "has".
+24. Moral adjectives on things that have no morals.
+
+Certainty the evidence does not set:
+
+25. Flattery, and accepting the reader's premise untested.
+26. A verdict the shown evidence does not support.
+27. A strong claim, then a hedge that cancels it.
+28. A retreat to the middle after a clear conclusion.
+
+Persona instead of content:
+
+29. Injected jokes, nicknames and fake casual voice.
+30. Creature metaphors for bugs.
+31. Stock atmosphere in fiction.
+32. Drift to a familiar narrative.
+33. Social post kit: hashtag rows and generic recommendations.
+
+Structure and formatting:
+
+34. Structure larger than the content.
+35. Decorative bold and bold-label lists.
+36. Decorative headings.
+37. A first sentence that repeats the heading.
+38. Curly quotes in plain text. (w)
+39. A short reply sent as one block.
+
+Leftovers from the chat and the draft:
+
+40. Chatbot greetings, praise, offers and sign-offs.
+41. Narrating the process instead of giving the result.
+42. Knowledge-limit disclaimers, and guesses posing as facts.
+43. Describing the previous version instead of the current one.
+44. Unfilled placeholders and chat tool tokens.
+
+## Sources
+
+Rewritten in our own words from:
+
+- Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
+- [blader/humanizer](https://github.com/blader/humanizer), last compared at `9862685`.
+- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), last compared at `8ed5776`.
