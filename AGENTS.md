@@ -28,7 +28,14 @@ Both harnesses must behave the same way. They do not need to use the same mechan
 - Do not depend on Claude Code's `` !`command` `` syntax. Tell the agent to run the script instead.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.
 - When a skill hands work to a subagent, it gives the worker everything it needs in the prompt, including the path of any worker instructions. Never put main-agent-only behavior in a file that subagents also load.
-- Test each change in both harnesses. Test changes that affect Amp in an orb as well, because orbs see only what is in Git or in Amp's hosted repositories.
+- Check each change in both harnesses. Check changes that affect Amp in an orb as well, because orbs see only what is in Git or in Amp's hosted repositories. When a check would need a model to run, do not run it: list it for the maintainer to do by hand.
+
+## Scripts and tests
+
+- Write scripts in Bash. Use Python only when Bash cannot do the job cleanly. Do not write Node scripts.
+- The Amp plugin API requires TypeScript, so the `amp/` adapter is the one exception. Keep it to calls into `scripts/`.
+- Do not write unit tests for scripts. Test a script by running it for real in a sandbox: a temporary `HOME`, temporary folders, and local bare Git repositories in place of remote ones, so that nothing outside the sandbox changes.
+- Tests never run a language model. A test, and any script it runs, must not start `claude`, `amp` or any other agent, or call a model API.
 
 ## Working in this repository
 
