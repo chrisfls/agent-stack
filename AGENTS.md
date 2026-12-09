@@ -37,6 +37,10 @@ Rules for every skill:
 - Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway.
 - Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
+- Name a skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
+  - Good: `no-gold-plating`, `keep-work-pushed`, `naming-things`.
+  - Avoid acronyms and generic labels, such as `mvp-code`.
+  - A knowledge skill about one subject can take the subject's name, such as `incidents`.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
 - An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.

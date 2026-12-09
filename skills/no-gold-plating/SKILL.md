@@ -1,9 +1,9 @@
 ---
-name: mvp-code
+name: no-gold-plating
 description: Use when writing or changing code.
 ---
 
-# MVP code
+# No gold plating
 
 Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 
