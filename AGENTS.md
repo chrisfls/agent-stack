@@ -2,6 +2,13 @@
 
 This repository is a plugin that installs a set of skills, and the few pieces that deliver them, into Claude Code and Amp. These guidelines are for agents that work on the repository. They are not part of what the plugin installs.
 
+## Philosophy
+
+This stack follows the Pareto principle, also called the 80/20 rule: about 20% of the effort often reaches 80% of the results. The goal is that sweet spot, low complexity with high yield.
+
+- Choose the simplest change that delivers most of the value.
+- Stop when more work adds complexity faster than it adds results.
+
 ## Public content
 
 This repository is meant to be public.
