@@ -7,7 +7,7 @@ The reasoning behind `skills/catch-me-up`, and where its ideas come from. No ski
 - The user returns to a long session, often with several threads running, and needs the decisions waiting on them more than the story of the work. The reply spends its words on those decisions.
 - Each decision carries enough to make it from the reply alone: the pick, the evidence, the effect on users and the risk. Dropping items to stay short defeats the purpose.
 - The turn is read-only, so that catching up never changes what the user is catching up on.
-- The reply shape stays with `answer-first`. This skill states only where a catch-up differs from it.
+- The reply shape stays with `straight-answers`. This skill states only where a catch-up differs from it.
 
 ## Sources
 

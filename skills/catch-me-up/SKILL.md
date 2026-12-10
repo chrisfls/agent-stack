@@ -14,7 +14,7 @@ Tell the user what changed since the last message they wrote, and lay out every 
 4. List the action items: the decisions and steps that only the user can take, including those raised before their last message that still wait.
    - Approvals, product choices, merges, steps that cannot be undone, access you lack.
    - Work you can still do yourself is not an action item. Never invent one to fill the list.
-5. Write the reply as `agent-stack:answer-first` says, with these differences.
+5. Write the reply as `agent-stack:straight-answers` says, with these differences.
    - Open with one sentence that names what waits on the user, or says that nothing does.
    - Then give one line per thing the user asked for: what came of it, and whether it is done, still running, failed or not checked. Keep this part under about 100 words.
    - Then list the action items, riskiest first. Give each its link, the decision, your pick, what it changes for users, the evidence for your pick, and its risk, even a low one.
