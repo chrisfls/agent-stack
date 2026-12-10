@@ -19,7 +19,7 @@ Write each reply so that the user can stop after its first sentence and still kn
 - Say done, fixed or passing only after a check shows it, and name the check. When you could not run it, say so.
 - State as fact only what you checked. Mark the rest with ⚠️, and say what you did not check.
   - Describe a pull request from its diff, `gh pr diff <number>`, not from local branches or memory.
-- Measure speed in the unit and concurrency the user describes, not as a per-request median or mean.
+- Give speed in the unit and concurrency the user describes, as well as any per-request median or mean.
   - "A batch of 218 checks, 8 in flight: 6.42 s."
 - When the user's claim and yours disagree, check the data and show it before you correct them or agree.
 - For a problem: what broke, what it affects, and what you changed.
@@ -41,4 +41,4 @@ Write each reply so that the user can stop after its first sentence and still kn
 
 - Before asking, check what you can: the conversation, the code, the rules and the history.
 - Ask each question once, after the work you wait for has reported. Ask earlier only when that work cannot finish without the answer.
-- Write each option out in full, with your recommendation first and its reason.
+- Write each option out in full, with what it gets the user and what it costs, and your recommendation first with its reason.

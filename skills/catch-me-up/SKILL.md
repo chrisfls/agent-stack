@@ -18,6 +18,5 @@ Tell the user what changed since the last message they wrote, and lay out every 
    - Open with one sentence that names what waits on the user, or says that nothing does.
    - Then give one line per thing the user asked for: what came of it, and whether it is done, still running, failed or not checked. Keep this part under about 100 words.
    - Then list the action items, riskiest first. Give each its link, the decision, your pick, what it changes for users, the evidence for your pick, and its risk, even a low one.
-   - For a decision between options, give each option with what it gets the user and what it costs.
    - Group items that share one decision under it. Never drop an item to save words.
    - Leave out hashes, paths, commands and counts that the user does not need to act. Name each pull request, branch and agent the way the user knows it.
