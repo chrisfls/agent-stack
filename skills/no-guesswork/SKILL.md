@@ -20,4 +20,3 @@ Find the cause by observing the system, not by patching on a hunch. A plausible 
 - Rerun an intermittent failure until a pass means something.
   - A bug that fails one run in five needs about 14 clean runs to rule out.
 - When a test looks wrong, say so and stop, instead of changing it to pass.
-- When stuck, read `references/concepts.md` for the reasoning behind these rules.

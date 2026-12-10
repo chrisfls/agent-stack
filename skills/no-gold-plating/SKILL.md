@@ -25,4 +25,3 @@ Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 - In code that runs only in test or staging environments, break it the same way, and fix those environments in the same change.
   - Fixes: a data migration, a data reset, updated configuration.
 - In code that runs in production, keep backwards compatibility, unless the user says otherwise.
-- For the reasoning behind these rules, read `references/concepts.md`.
