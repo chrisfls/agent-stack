@@ -34,6 +34,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 - Chat message, email: shape is short and plain, a line break where the thought changes, people named by handle. Correct with `hard-unslop`.
 - Docs: shape is "Docs" below. Correct with `hard-unslop`.
 - Code comment, docstring: shape is the reason, constraint or unit that the code cannot show, not a restatement of the code. Correct with `unslop`.
+  - When a comment would explain a surprise in code you wrote, rename or restructure the code instead, so that it needs no comment.
 
 - Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
 - Fragments are fine in commit subjects, pull request titles, headings and tables.
