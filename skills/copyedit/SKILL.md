@@ -10,7 +10,15 @@ Text that other people read goes through `chrisfls-agent-stack:hard-unslop` befo
 - Text for other people: pull request titles and bodies, commit messages, chat messages, emails, issue and review comments, Markdown and other docs in a repository, code comments, docstrings.
 - Leave out code, quotes, generated and vendored files, and text written by someone other than the user or you.
 - Run `hard-unslop` once over all such text of a change, when it is about to ship, instead of on each piece as you write it.
+- The repository's own templates, guides and style rules win over this skill and `hard-unslop`.
 - Rush rule: run `chrisfls-agent-stack:unslop` instead of `hard-unslop`.
+
+## Docs and comments
+
+- Start a page with what the thing is and what the reader can do with it, in one or two sentences.
+- Give one example the reader can copy and run, with its expected result.
+- State each fact on one page, and link to it from the others.
+- In a code comment, give the reason, constraint or unit that the code cannot show. Do not repeat what the code says.
 
 ## While writing
 
