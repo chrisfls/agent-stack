@@ -1,6 +1,7 @@
 ---
 name: no-gold-plating
 description: Use when writing or changing code.
+disable-model-invocation: true
 ---
 
 # No gold plating
