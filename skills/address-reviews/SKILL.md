@@ -1,6 +1,7 @@
 ---
 name: address-reviews
-description: Use when a pull request has review comments to answer, or when the user asks to address reviews.
+description: Use when the user asks to address the reviews of a pull request.
+disable-model-invocation: true
 ---
 
 # Address reviews
