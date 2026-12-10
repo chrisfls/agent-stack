@@ -47,6 +47,7 @@ Rules for every skill:
   - Good: `settle-names`, `sync-thoughts`.
   - A toggle ends in `-mode`, such as `rush-mode`.
   - A stronger variant of another command keeps that command's name, with a prefix, such as `hard-unslop`.
+  - A listed skill that users also call keeps a command name, and its `description` names both triggers, such as `restack`.
 - Name any other skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
   - Good: `no-gold-plating`, `keep-work-pushed`, `naming-things`.
   - Avoid acronyms and generic labels, such as `mvp-code`.
@@ -87,7 +88,8 @@ Both harnesses must behave the same way. They do not need to use the same mechan
 
 - Every `SKILL.md` must work in both. Only `name` and `description` are required.
 - Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
-- `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Users call it by name, and other skills name it by its qualified name, `chrisfls-agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name, and adds a command palette entry for each one.
+- `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Users call it by name, and other skills name it by its qualified name, `chrisfls-agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
+- Users can call every skill, hidden or listed, as a command. Claude Code offers `/<plugin>:<name>` for each one, and the Amp adapter adds a command palette entry for each one.
 - Do not depend on Claude Code's `` !`command` `` syntax. Tell the agent to run the script instead.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.
 - An add-on plugin gets the same adapter with `scripts/install-adapter.sh <add-on root>`, which copies it unchanged. After changing `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` or `scripts/session-context.sh`, rerun it in each add-on. `--check` reports copies that are out of date.

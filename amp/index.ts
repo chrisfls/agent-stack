@@ -1,6 +1,6 @@
 // Amp adapter. Registers every skill listed by scripts/skills.sh. A hidden skill stays out of
-// the model's skills list, loads by its qualified name, and gets a command palette entry,
-// as Claude Code's /<plugin>:<name> does.
+// the model's skills list and loads by its qualified name. Every skill, hidden or listed, gets
+// a command palette entry, as Claude Code's /<plugin>:<name> does.
 import type { PluginAPI } from '@ampcode/plugin'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,7 +16,6 @@ export default async function (amp: PluginAPI) {
 		if (!name) continue
 		const hidden = visibility === 'hidden'
 		await amp.registerSkill({ path: `skills/${name}`, listed: !hidden })
-		if (!hidden) continue
 		amp.registerCommand(
 			name,
 			{ title: `Use ${name}`, category: plugin, description: `Load the ${plugin}:${name} skill.` },
