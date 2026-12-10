@@ -17,6 +17,7 @@ Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 - When a simpler approach than the one asked for exists, say so before building.
 - Do not propose again an approach the user rejected, unless they bring it back.
 - Ask before changing behavior that the request does not set. Silence or "I don't know" is not approval.
+  - When no one can answer, such as in an unattended run, keep the current behavior and report the open decision, unless `agent-stack:autonomous-mode` is on.
 - When a request can be read more than one way, name each reading and ask which one is meant. State the assumptions your work rests on.
 - When the scope grows, build the smallest version of each addition too.
 - Minimal never means sloppy. Never use an anti-pattern, or break the project's coding standards, to save effort.
