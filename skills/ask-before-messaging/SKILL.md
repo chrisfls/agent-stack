@@ -8,6 +8,14 @@ user-invocable: false
 
 Write each draft as `agent-stack:know-your-audience` says.
 
+## Whether to write
+
+- Before drafting or suggesting a message, check that it was not already sent. Read what was sent since the request, in this conversation and in the destination. When it was sent, draft nothing, and treat the request as done.
+  - A request to message a third person, such as "can you ping Z": look in the chat with Z too, not only in the thread where they asked.
+- When no tool can read the destination, ask the user whether it was sent, instead of drafting.
+- When someone asked for a small action that is now done, write nothing, and suggest a ✅ reaction on their message instead. Write a reply only when it carries more than "done": an outcome that differs from the request, a question, a link they cannot find otherwise, or a decision.
+  - Small actions: "can you also request a review from X", "can you add Y to the ticket", "can you ping Z".
+
 ## Approval
 
 - Every message to people is a draft until the user approves it.
