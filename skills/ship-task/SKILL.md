@@ -13,7 +13,8 @@ Ship a ticket through every branch it needs, each shipped as a slice with `agent
 - PR mode is on only when the user asks for pull requests in this call.
   - `ship-task pr`
 
-1. Read the ticket, its comments, and its existing branches and pull requests, with the team's issue tracker tools.
+1. Find where the work stopped, as `agent-stack:pick-up-where-you-left-off` says, and continue from the first step not done.
+   - When pull requests of the ticket are open, the user is calling again to ship what they hold: address their feedback first, with `agent-stack:address-feedback`. Then go on with the branches not shipped yet, or report when none are left.
 2. Plan the branches from the size of the code change, estimated from the ticket or the request.
    - Under 500 changed lines: one branch that holds the documents and the code, in one pull request.
    - 500 lines or more: a documents branch first, then code branches, each a slice that reviewers should see apart. Base each code branch on the documents branch, or on the code branch whose code it needs.
