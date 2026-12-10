@@ -1,7 +1,6 @@
 ---
 name: stop-digging
 description: Use when a second attempt at the same idea has failed.
-disable-model-invocation: true
 ---
 
 # Stop digging

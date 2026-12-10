@@ -39,7 +39,6 @@ Rules for every skill:
 - Give a rule its reason or its scope when the agent could misapply it. Write "never" only for a true absolute, because current models read it as one.
 - Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
-- `engineering-judgment` is this plugin's entry skill. Its generated index lists every other skill, so it is the trigger for any hidden skill whose description matches engineering work.
 - Name a skill that the user calls as a command with a short imperative phrase that is quick to type.
   - Good: `settle-names`, `sync-thoughts`.
   - A toggle ends in `-mode`, such as `rush-mode`.
