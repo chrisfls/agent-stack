@@ -55,7 +55,7 @@ Rules for every skill:
 - Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
 - Name a skill that the user calls as a command with a short imperative phrase that is quick to type.
   - Good: `settle-names`, `sync-thoughts`.
-  - A toggle ends in `-mode`, such as `rush-mode`.
+  - A toggle ends in `-mode`, such as `hurry-mode`.
   - A stronger variant of another command keeps that command's name, with a prefix, such as `hard-unslop`.
   - A listed skill that users also call keeps a command name, and its `description` names both triggers, such as `restack`.
 - Name any other skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
@@ -83,18 +83,18 @@ Skills that only maintain this repository, such as `cache-docs`, live in `.agent
 
 - A repository that vendors this one links each of them from its own `.agents/skills/` and `.claude/skills/`, because neither harness reliably finds skills inside a submodule. Both follow symlinked skill folders.
 
-## Rush mode
+## Hurry mode
 
-`skills/rush-mode` lets the user trade slow checks for speed. Each skill decides which of its checks rush mode may skip.
+`skills/hurry-mode` lets the user trade slow checks for speed. Each skill decides which of its checks hurry mode may skip.
 
-- Mark a check "unless in a rush" only when it is slow and a later step still catches what it misses.
+- Mark a check "unless in a hurry" only when it is slow and a later step still catches what it misses.
   - Rerunning checks before a push that CI also runs.
   - Starting the app to try a change.
   - A long automated review before a human one.
-- Keep every check that guards against harm no later step can undo, even in a rush. Leave it unmarked.
+- Keep every check that guards against harm no later step can undo, even in a hurry. Leave it unmarked.
   - Lost work, leaked secrets, a failing change on a branch that deploys, production data, messages sent to people.
-- When rush mode should change a step instead of skipping a check, add a line that starts with "Rush rule:" to that skill.
-  - `restack`: "Rush rule: restack at once, without waiting for the stack to be idle."
+- When hurry mode should change a step instead of skipping a check, add a line that starts with "Hurry rule:" to that skill.
+  - `restack`: "Hurry rule: restack at once, without waiting for the stack to be idle."
 
 ## Updating the AI writing patterns
 
