@@ -9,6 +9,7 @@ Write text that other people read for its reader and its destination. Replies to
 
 ## Every destination
 
+- Before you reply, read the whole thread, and check each claim against its source, such as the code, the diff or the ticket.
 - Lead with the outcome or what the reader must do. Do not restate their request, or list back what they asked for.
 - Add a sentence only for what went wrong, what differs from the request, or what the reader must still do.
 - When someone asked for a small action that is now done, write nothing, and suggest a ✅ reaction on their message instead. Write a reply only when it carries more than "done": an outcome that differs from the request, a question, a link they cannot find otherwise, or a decision.
@@ -31,7 +32,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 | Review reply | "Done in <short SHA>" for an agreed fix; otherwise the disagreement and its reason, or the answer. Leave out what the diff shows. | `unslop` |
 | Ticket comment | The outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. | `unslop` |
 | Chat message, email | Short and plain, a line break where the thought changes, people named by handle | `hard-unslop` |
-| Docs | What the thing is and what the reader can do with it; one runnable example with its result; each fact on one page, linked from the others | `hard-unslop` |
+| Docs | What the thing is and what the reader can do with it; one runnable example with its result; every command, path and default checked against the code; each fact on one page, linked from the others | `hard-unslop` |
 | Code comment, docstring | The reason, constraint or unit that the code cannot show, not a restatement of the code | `unslop` |
 
 - Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
