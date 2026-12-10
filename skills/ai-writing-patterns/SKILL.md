@@ -27,7 +27,7 @@ The goal is text that is clear and no longer than it needs to be. Getting past a
 - Keep the writer's voice. A sample of their writing overrides these patterns.
   - If the sample uses dashes, keep dashes at its rate.
 - Report patterns in quotations, code and other people's text, but leave that text as it is.
-- Never replace one stock construction with another.
+- Replace a stock construction with a plain statement, not with another stock construction.
 - A fix must read like plain writing and leave the text clearer and no longer. Undo any fix that fails this.
   - Choppy fragments, forced casualness, and invented opinions or asides.
   - Rare words picked only to avoid a listed one.
