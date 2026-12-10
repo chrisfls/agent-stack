@@ -2,6 +2,8 @@
 name: ship-slice
 description: Use when taking a change from the request to a pushed branch, or to a pull request in PR mode.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Ship slice

@@ -1,0 +1,5 @@
+# Vendored skills that join an index skill, because they cannot carry "index:" in their own frontmatter. See scripts/skill-index.sh.
+# Columns, separated by tabs: skill, index skill, description in the form "Use when ...".
+why	engineering-rules-of-thumb	Use when asked why code or a design was built the way it is.
+blast-radius	engineering-rules-of-thumb	Use when checking what a change could break outside its diff.
+benchmark-checklist	engineering-rules-of-thumb	Use when measuring performance, or before reporting a speedup or a regression.

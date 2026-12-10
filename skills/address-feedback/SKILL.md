@@ -2,6 +2,8 @@
 name: address-feedback
 description: Use when the user asks to address the feedback on their work, such as a ticket and its pull requests.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Address feedback

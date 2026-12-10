@@ -2,6 +2,8 @@
 name: address-ticket-comments
 description: Use when the user asks to address the comments on a ticket.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Address ticket comments

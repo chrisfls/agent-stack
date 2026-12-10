@@ -2,6 +2,8 @@
 name: address-reviews
 description: Use when the user asks to address the reviews of a pull request.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Address reviews

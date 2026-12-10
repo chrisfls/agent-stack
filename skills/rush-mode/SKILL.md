@@ -1,7 +1,9 @@
 ---
 name: rush-mode
-description: Use when the user calls it to turn rush mode on or off.
+description: Use when the user turns rush mode on or off.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Rush mode

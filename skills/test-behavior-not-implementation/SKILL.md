@@ -2,6 +2,8 @@
 name: test-behavior-not-implementation
 description: Use when writing, changing or keeping a test.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Test behavior, not implementation

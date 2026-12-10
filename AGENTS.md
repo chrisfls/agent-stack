@@ -71,8 +71,10 @@ Rules for every skill:
   - An address the agent acts on is not a link to read: a service's host, an API endpoint, a form to open.
   - Never link Wikipedia, in any file.
 - Keep the sources of a skill, with their links, and the reasoning behind its rules, in `research/<skill>.md`. No skill in `skills/` names the `research/` folder, so agents never load it. It is for maintainers and `cache-docs`.
-- An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand, because the script overwrites it. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
-  - The engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, are hidden behind the listed entry skill `engineering-rules-of-thumb`. It lists them by hand, with each one's trigger, because the generated index would list every skill of the plugin. When adding an engineering skill, add its line there and widen the entry's `description` to cover its trigger.
+- An index skill is a listed skill that routes the agent to hidden skills. `scripts/skill-index.sh <plugin root>` writes it, as `skills/<name>/SKILL.md`, from its template, `templates/<name>/SKILL.md`. Edit the template, never the generated file, and rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index skill that is out of date.
+  - In the template, `{{index}}` becomes one line per skill that joins it, with its qualified name and description. `{{triggers}}` in its `description` becomes every one of those triggers, so that the listed description covers them all.
+  - A skill joins an index skill with `index: <index skill>` under `metadata:` in its frontmatter. A vendored skill, which cannot carry it, joins with a row in `vendor/index.tsv`.
+  - `engineering-rules-of-thumb` is this plugin's index skill. Engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, join it.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
 ## Repository skills

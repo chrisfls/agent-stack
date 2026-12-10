@@ -2,6 +2,8 @@
 name: stop-digging
 description: Use when two attempts based on the same idea have failed.
 disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Stop digging
