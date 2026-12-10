@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # See it through
 
-Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only in PR mode: when the user or your brief asks for a pull request, or `chrisfls-agent-stack:pr-mode` is on.
+Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only in PR mode: when the user or your brief asks for a pull request.
 
 1. Read the request, its ticket, and the branch's open pull request, if any. Ask the user only about product behavior they leave open.
 2. Work only in this checkout, as `chrisfls-agent-stack:stay-in-your-lane` says. When the branch below in a stack has commits this one lacks, merge them first, as `chrisfls-agent-stack:restack` says.
