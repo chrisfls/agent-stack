@@ -58,6 +58,19 @@ Rules for every skill:
   - The engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, are hidden behind the listed entry skill `engineering-rules-of-thumb`. It lists them by hand, with each one's trigger, because the generated index would list every skill of the plugin. When adding an engineering skill, add its line there and widen the entry's `description` to cover its trigger.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
+## Rush mode
+
+`skills/rush-mode` lets the user trade slow checks for speed. Each skill decides which of its checks rush mode may skip.
+
+- Mark a check "unless in a rush" only when it is slow and a later step still catches what it misses.
+  - Rerunning checks before a push that CI also runs.
+  - Starting the app to try a change.
+  - A long automated review before a human one.
+- Keep every check that guards against harm no later step can undo, even in a rush. Leave it unmarked.
+  - Lost work, leaked secrets, a failing change on a branch that deploys, production data, messages sent to people.
+- When rush mode should change a step instead of skipping a check, add a line that starts with "Rush rule:" to that skill.
+  - `restack`: "Rush rule: restack at once, without waiting for the stack to be idle."
+
 ## Updating the AI writing patterns
 
 `skills/ai-writing-patterns` is a catalogue that this repository maintains, written in its own words from the sources listed at the end of `SKILL.md`.

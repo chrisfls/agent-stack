@@ -14,5 +14,6 @@ Rush mode trades slow checks for speed. It starts off, and lasts until the end o
 While it is on:
 
 - Skip every check a skill marks "unless in a rush", and follow every skill's rush rules.
-- Keep every other rule, including committing and pushing.
+- Keep every other rule and check, including committing and pushing, even when it is slow.
+- List the checks you skipped in your final reply, so the user knows what is unchecked.
 - Tell each subagent that changes files that rush mode is on.
