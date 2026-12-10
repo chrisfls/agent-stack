@@ -61,12 +61,18 @@ Rules for every skill:
   - A knowledge skill about one subject can take the subject's name, such as `incidents`.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
-- Write what the agent needs into the skill or a reference file, in your own words, instead of linking to a website. An agent may fetch a link, which costs time and tokens and can fail.
+- Never link a page to read in a skill or its reference files. Write what the agent needs into them instead, in your own words. An agent may fetch a link, which costs time and tokens and can fail.
+  - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.
+  - An address the agent acts on is not a link to read: a service's host, an API endpoint, a form to open.
   - Never link Wikipedia, in any file.
-- Keep the sources of a skill, with their links, in `research/<skill>.md`. No skill names the `research/` folder, so agents never load it. It is for maintainers.
+- Keep the sources of a skill, with their links, in `research/<skill>.md`. No skill in `skills/` names the `research/` folder, so agents never load it. It is for maintainers and `cache-docs`.
 - An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand, because the script overwrites it. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
   - The engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, are hidden behind the listed entry skill `engineering-rules-of-thumb`. It lists them by hand, with each one's trigger, because the generated index would list every skill of the plugin. When adding an engineering skill, add its line there and widen the entry's `description` to cover its trigger.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
+
+## Repository skills
+
+Skills that only maintain this repository, such as `cache-docs`, live in `.agents/skills/`, where Amp reads them. Claude Code reads them through a symlink in `.claude/skills/`. The plugin ships only `skills/`, so its users never get them.
 
 ## Rush mode
 
