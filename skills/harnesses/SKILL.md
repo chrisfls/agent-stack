@@ -1,6 +1,6 @@
 ---
 name: harnesses
-description: Use when a step needs a harness's own tool, such as starting an agent or a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, or running the app for the user to try.
+description: Use when a step needs a harness's own tool, such as starting an agent or a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, or running the app for the user to try.
 disable-model-invocation: true
 user-invocable: false
 ---
@@ -9,26 +9,68 @@ user-invocable: false
 
 The stack supports three harnesses. Your system prompt names yours.
 
-| Harness | What the user sees |
-|---|---|
-| Amp | Amp's terminal or editor extension, with its threads on ampcode.com |
-| Claude Code | Claude Code's terminal or desktop app |
-| Claude Code in T3 Code | T3 Code's desktop app, which runs Claude Code sessions as threads, each in a project folder or a worktree. Its own tools start with `t3_` or `mcp__t3-code__`. |
+- Amp: Amp's terminal, editor extension or web app. Each thread runs in an orb or on a runner, as "Amp's orbs and runners" says.
+- Claude Code: Claude Code's terminal or desktop app.
+- Claude Code in T3 Code: T3 Code's desktop app, which runs Claude Code sessions as threads, each in a project folder or a worktree. Its own tools start with `t3_` or `mcp__t3-code__`.
 
 ## Operations
 
-Use your harness's column. Claude Code in T3 Code uses the Claude Code column, except where its own column has an entry.
+Follow your harness's entry. Claude Code in T3 Code follows the Claude Code entry when it has none of its own.
 
-| Operation | Amp | Claude Code | Claude Code in T3 Code |
-|---|---|---|---|
-| Start a subagent with a model and thinking | `Task`, which runs on the thread's model and thinking; see "Amp's agents" | The Agent tool's `model` and `effort` | `delegate_task`, with the model and its options in its target, for another provider or a separate checkout |
-| Start an agent on a branch in a new worktree | `create_thread` with a worktree, on a runner | The Agent tool with `isolation: "worktree"`, briefed to switch to its branch | `create_threads`, with a worktree on the branch |
-| Move this thread to a new worktree | `git worktree add`, then work there | `EnterWorktree` | `t3_worktree_handoff` |
-| Hand work to the thread in another worktree | Ask the user to pass it on | Find the session with `ListAgents`, and send it a self-contained brief with `SendMessage` | Find the thread with `t3_thread_search`, and send it a self-contained brief with `t3_thread_send` |
-| Find earlier sessions on a ticket or branch | `amp threads search <ticket or branch>`, then `amp threads markdown <thread>` | Search the session transcripts under `~/.claude/projects/` for it | `t3_thread_search`, then `t3_thread_read` |
-| Open a pull request | `gh pr create --draft` | `gh pr create --draft` | `pull_request_create`, which links the thread to it |
-| Wait for CI | `gh pr checks <number> --watch` | `gh pr checks <number> --watch` | `watch_pull_request` |
-| Run the app for the user to try | A portal from the thread's orb; see "Amp's portals" | Start it on this machine, and give the user its local URL | |
+### Start a subagent with a model and thinking
+
+- Amp: `Task` when this thread's model and thinking fit the job, because it runs on them. Otherwise `create_thread`, in the agent mode from `list_agent_modes` that fits, and wait for it with `wait_for_threads`. See also "Amp's agents".
+- Claude Code: the Agent tool's `model` and `effort`.
+- Claude Code in T3 Code: `delegate_task`, with the model and its options in its target, for another provider or a separate checkout.
+
+### Start an agent on a branch in a new worktree
+
+- Amp, in an orb: `create_thread` for a child thread in an orb, which gets its own working copy, briefed to check out its branch from its base. Wait for it with `wait_for_threads`.
+- Amp, on a runner: `create_thread` with `executor: "runner"`, the `runner_id` and a `worktree` name, so that Amp starts it in a new worktree, briefed to switch to its branch. Wait for it with `wait_for_threads`.
+- Claude Code: the Agent tool with `isolation: "worktree"`, briefed to switch to its branch.
+- Claude Code in T3 Code: `delegate_task` with `isolation: "worktree"`, briefed to switch to its branch, because its checkout starts at this thread's commit. `create_threads` starts threads in this checkout, so use it only when the user asks for new threads.
+
+### Move this thread to a new worktree
+
+- Amp, in an orb: create the branch in the orb's checkout, because no other thread uses it.
+- Amp, on a runner: `git worktree add`, then work there.
+- Claude Code: `EnterWorktree`.
+- Claude Code in T3 Code: `t3_worktree_handoff` with a `continuationPrompt` that says what to do next, as the last call of the turn, because the move ends this session.
+
+### Hand work to another thread
+
+- Amp: find the thread as "Find earlier sessions" says, and send it a self-contained brief with `send_thread_message`. A paused orb wakes up to run it.
+- Claude Code: find the session with `ListAgents`, and send it a self-contained brief with `SendMessage`.
+- Claude Code in T3 Code: find the thread with `t3_thread_search`, and send it a self-contained brief with `t3_thread_send`.
+
+### Find earlier sessions on a ticket or branch
+
+- Amp: `amp threads search <ticket or branch>`, then `amp threads markdown <thread>`. Read a thread whose link you have with Amp's Read Thread tool.
+- Claude Code: search the session transcripts under `~/.claude/projects/` for it.
+- Claude Code in T3 Code: `t3_thread_search`, then `t3_thread_read`.
+
+### Open a pull request
+
+- Amp: `gh pr create --draft`.
+- Claude Code: `gh pr create --draft`.
+- Claude Code in T3 Code: `pull_request_create`, which links the thread to it.
+
+### Wait for CI
+
+- Amp: `gh pr checks <number> --watch`.
+- Claude Code: `gh pr checks <number> --watch`.
+- Claude Code in T3 Code: `watch_pull_request`, then end the turn. A thread that another thread started does not wait: it ends with the checks' state in its last line, and the thread that started it waits.
+
+### Run the app for the user to try
+
+- Amp, in an orb: a portal, as "Amp's portals" says.
+- Amp on a runner, Claude Code, and Claude Code in T3 Code: start it on this machine, and give the user its local URL.
+
+## Amp's orbs and runners
+
+- An orb is a cloud machine that belongs to one thread, with its own clone of the repository, so no other thread changes its files. `AMP_ORB` is set inside one.
+- An orb pauses when its thread is idle, and wakes with its files and services when the thread gets a message.
+- A runner is an Amp process on the user's machine. Its threads share that machine's checkouts, as in the other harnesses.
 
 ## Amp's portals
 
