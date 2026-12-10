@@ -7,6 +7,7 @@ description: Use before sending anything that people will read, such as a chat m
 
 - Every message to people is a draft until the user approves it.
   - Messages: chat messages, emails, issue and pull request comments, review comments, posts, @mentions.
+- Copyedit the draft with `chrisfls-agent-stack:copyedit` first.
 - Show the user the exact text and every recipient, and send nothing yet.
 - Refine the draft with the user, showing the full text after each change.
 - Send only after the user approves that exact text and those recipients.

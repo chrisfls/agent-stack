@@ -1,6 +1,6 @@
 ---
 name: hard-unslop
-description: Use when the user calls it to run unslop and also correct every AI writing pattern in a text.
+description: Use when the user or `copyedit` calls it to run unslop and also correct every AI writing pattern in a text.
 disable-model-invocation: true
 ---
 
