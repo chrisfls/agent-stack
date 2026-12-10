@@ -7,6 +7,6 @@
   - A concession with two vague halves: "X has clear merits, yet Y raises concerns."
 - Fix:
   - Drop the defense, and state any real claim inside it.
-  - Name the real competitor, or cut the crowd.
+  - Name the real competitor when the source names one. Otherwise cut the crowd.
   - Make a concession specific, or pick a side.
 - Keep: an objection the text attributes or answers in full, and an option the reader would really weigh.
