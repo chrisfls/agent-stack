@@ -15,3 +15,4 @@ Each checkout belongs to the one thread working in it. Changing it from another 
   - Find it: `git worktree list`.
   - T3 Code: find the thread with `t3_thread_search`, and send it a self-contained brief with `t3_thread_send`.
   - Otherwise, ask the user to pass it on.
+- `agent-stack:restack` is the exception: it merges into other threads' branches in a temporary worktree, when its step 2 allows it.

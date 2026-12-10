@@ -10,9 +10,9 @@ In a stack of pull requests, each pull request's base is the branch of the one b
 ## Steps
 
 1. Run `git fetch origin`, and find the stack by following each pull request's base, starting from the branch that changed.
-   - `gh pr list --state all --json number,state,headRefName,baseRefName`
+   - `gh pr list --state all --base <branch> --json number,state,headRefName,baseRefName` lists the pull requests on `<branch>`.
 2. Restack only a stack that is idle, because each restack costs a CI run on every branch above the change, and the next change below repeats that cost.
-   - A stack is idle when none of its open pull requests has a failing or running check, an unanswered review thread, or a review it still waits for.
+   - A stack is idle when none of its open pull requests has a failing or running check, an unanswered review thread, or a review it still waits for, and no other thread is still working on one of its branches.
    - When it is not idle, leave the branches as they are, report each branch that holds it up and why, and stop.
    - Restack at once when the user asks, and report what is still pending.
    - Rush rule: restack at once, without waiting for the stack to be idle.
