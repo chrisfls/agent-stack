@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # AI writing patterns
 
-A model picks the likeliest words, so its text fits every reader and says little to this one. Each pattern below is a default choice that does the job of a missing fact, reason or detail.
+Each pattern below is a default choice that does the job of a missing fact, reason or detail.
 
 The goal is text that is clear and no longer than it needs to be. Getting past an AI detector is not a goal.
 
 ## Rules
 
-- A pattern is a construction, not a word. It is a defect only when it repeats, outweighs what it says, or replaces substance.
+- A pattern is a defect only when it repeats, outweighs what it says, or replaces substance, unless its file says otherwise.
 - Patterns show how text reads, not who wrote it. Never use them to judge authorship.
 - Spot patterns from the list below. Before correcting or reporting one, read its linked file for its signs, fix and exceptions.
   - Read only the files of the patterns you found.
@@ -20,23 +20,24 @@ The goal is text that is clear and no longer than it needs to be. Getting past a
 - Every sentence must add something the reader does not have yet. Cut the ones that do not.
 - Change only what has a defect. A review can end with no change.
   - Polishing everything makes text flat and even, which is a pattern too.
-- Prefer the smallest edit. When a fix leaves a sentence awkward, rewrite its paragraph around the main point instead of patching phrase by phrase.
-- When paragraphs pad or repeat, shorten, merge or split them, keeping all the information.
+- Prefer the smallest edit.
+- When a fix leaves a sentence awkward, rewrite its paragraph around the main point instead of patching phrase by phrase.
+- When paragraphs pad or repeat, shorten, merge or split them.
 - Keep every fact, name, number, quote, qualification and hedge strength. Add nothing the source does not give.
 - When a sentence needs a detail you do not have, write a simpler sentence instead of a vague one.
 - Keep the writer's voice. A sample of their writing overrides these patterns.
-  - If the sample uses dashes, keep dashes at its rate.
 - Report patterns in quotations, code and other people's text, but leave that text as it is.
 - Replace a stock construction with a plain statement, not with another stock construction.
-- A fix must read like plain writing and leave the text clearer and no longer. Undo any fix that fails this.
+- A fix must read like plain writing and leave the text clearer and no longer. These break the rule:
   - Choppy fragments, forced casualness, and invented opinions or asides.
   - Rare words picked only to avoid a listed one.
   - Sentences twisted to avoid a dash, a triad or a contrast.
 - Weak patterns, marked (w), are defects only next to other patterns.
+- The patterns that most often survive a rewrite are 1, 2, 7, 11 and 35.
 
 ## Patterns
 
-Numbers are stable ids. A removed pattern leaves a gap. Quoted phrases in the pattern files are signs to look for, not text to edit.
+Numbers are stable ids. A removed pattern leaves a gap.
 
 Staging instead of stating, where a sentence signals importance and adds no fact:
 
@@ -47,7 +48,7 @@ Staging instead of stating, where a sentence signals importance and adds no fact
 5. [Arguing with an objection, option or crowd that appears nowhere else](references/patterns/05-arguing-with-no-one.md)
 6. [Telling the reader what to feel, or praising the text's own candor](references/patterns/06-telling-the-reader-what-to-feel.md)
 
-Rhythm and padding, which people also choose:
+Rhythm and wording, where habit shapes the sentence instead of its content:
 
 7. [Forced triads, and lists sized to a round number](references/patterns/07-forced-triads.md)
 8. [Intensifiers and synonyms that repeat one judgment](references/patterns/08-intensifiers-and-padding.md)
@@ -62,7 +63,7 @@ Rhythm and padding, which people also choose:
 
 Inflation and borrowed authority, where the fact underneath is usually right and only the dressing goes:
 
-17. [Overused AI vocabulary](references/patterns/17-overused-vocabulary.md)
+17. [Overused AI vocabulary](references/patterns/17-overused-vocabulary.md): "delve", "tapestry", "pivotal" and similar words.
 18. [Inflated significance, legacy or novelty](references/patterns/18-inflated-significance.md)
 19. [Vague connections that hide the relation](references/patterns/19-vague-connections.md)
 20. [Trailing -ing phrases that claim a deeper meaning](references/patterns/20-trailing-meaning.md)
@@ -83,19 +84,19 @@ Persona instead of content:
 29. [Injected jokes, nicknames and fake casual voice](references/patterns/29-injected-jokes-and-fake-casual-voice.md)
 30. [Creature metaphors for bugs](references/patterns/30-creature-metaphors.md)
 31. [Stock atmosphere in fiction](references/patterns/31-stock-atmosphere-in-fiction.md)
-32. [Drift to a familiar narrative](references/patterns/32-drift-to-a-familiar-narrative.md)
+32. [Drift to a familiar narrative](references/patterns/32-drift-to-a-familiar-narrative.md): leaving the subject for a stock political or moral story.
 33. [Social post kit](references/patterns/33-social-post-kit.md): hashtag rows and generic recommendations.
 
-Structure and formatting, where structure is bigger than the content:
+Formatting and layout that do not fit the text:
 
 34. [Structure larger than the content](references/patterns/34-structure-larger-than-the-content.md)
 35. [Decorative bold and bold-label lists](references/patterns/35-decorative-bold-and-bold-label-lists.md)
-36. [Decorative headings](references/patterns/36-decorative-headings.md)
+36. [Decorative headings](references/patterns/36-decorative-headings.md): Title Case, emoji, and horizontal rules between sections.
 37. [A first sentence that repeats the heading](references/patterns/37-heading-repeated-in-the-first-sentence.md)
 38. [Curly quotes in plain text](references/patterns/38-curly-quotes-in-plain-text.md) (w)
 39. [A short reply sent as one block](references/patterns/39-a-short-reply-as-one-block.md)
 
-Leftovers from the chat and the draft, which are removed outright:
+Leftovers from the chat and the draft:
 
 40. [Chatbot greetings, praise, offers and sign-offs](references/patterns/40-chatbot-residue.md)
 41. [Narrating the process instead of giving the result](references/patterns/41-process-narration.md)

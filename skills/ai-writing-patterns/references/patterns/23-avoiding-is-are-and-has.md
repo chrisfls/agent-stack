@@ -2,4 +2,5 @@
 
 - Signs:
   - "serves as", "stands as", "functions as", "boasts", "features", "offers".
-- Fix: use "is", "are" or "has", unless a more specific verb adds meaning.
+- Fix: use "is", "are" or "has".
+- Keep: a more specific verb that adds meaning.

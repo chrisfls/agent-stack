@@ -5,4 +5,8 @@
   - Emojis or arrows in headings and list items.
   - A horizontal rule between every section.
   - A first heading that repeats the title.
-- Fix: use sentence case, drop the decoration, and give the title once.
+- Fix:
+  - Use sentence case.
+  - Drop the decoration.
+  - Give the title once.
+- Keep: a case or emoji that a template requires.

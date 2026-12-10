@@ -1,5 +1,6 @@
 # 13. Synonym cycling
 
 - Signs:
-  - "developers", then "engineers", then "builders" for the same people.
+  - "the patient", then "the individual", then "the subject" for the same person.
 - Fix: repeat the clearest word, even three times in a paragraph.
+- Keep: different words for things that really differ.

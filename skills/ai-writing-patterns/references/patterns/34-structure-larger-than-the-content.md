@@ -8,4 +8,5 @@
   - "Overview", "Key points" and "Conclusion" headings.
   - Takeaways that repeat the answer, or an unrequested moral at the end.
 - Fix: size the format to the task. Turn non-parallel lists into prose. Give each heading its specific subject.
-- Keep: ordered steps, real comparisons, real lists such as parameters or change logs, and formats the reader asked for.
+- Keep: ordered steps, real comparisons, real lists, and formats the reader asked for.
+  - Real lists: parameters, change logs.
