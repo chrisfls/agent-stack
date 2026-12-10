@@ -11,6 +11,8 @@ Write text that other people read for its reader and its destination. Replies to
 
 - Lead with the outcome or what the reader must do. Do not restate their request, or list back what they asked for.
 - Add a sentence only for what went wrong, what differs from the request, or what the reader must still do.
+- When someone asked for a small action that is now done, write nothing, and suggest a ✅ reaction on their message instead. Write a reply only when it carries more than "done": an outcome that differs from the request, a question, a link they cannot find otherwise, or a decision.
+  - Small actions: "can you also request a review from X", "can you add Y to the ticket", "can you ping Z".
 - Do not cite rule files, skills, private notes or local paths. The reader cannot open them, and the reason must stand on its own.
 - Write for the reader: their role, their team, whether they own the code.
 - When a team skill or a repository file sets rules for a destination, read it first. It wins over this skill.

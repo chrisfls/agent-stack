@@ -10,7 +10,7 @@ Write each draft as `agent-stack:know-your-audience` says.
 ## Approval
 
 - Every message to people is a draft until the user approves it.
-  - Messages: chat messages, emails, issue and pull request comments, review comments, posts, @mentions.
+  - Messages: chat messages, emails, issue and pull request comments, review comments, posts, @mentions, reactions.
 - Show the user the exact text and every recipient, and send nothing yet.
   - Put each draft in its own code block, with a link above it to where it goes, such as the thread, ticket or pull request.
 - Refine the draft with the user, showing the full text after each change.
@@ -19,4 +19,7 @@ Write each draft as `agent-stack:know-your-audience` says.
 - Skip approval when every recipient is a bot or an agent.
   - Bots and agents: subagents, other agents' threads, bot accounts.
 - When you cannot tell whether a recipient is a person, treat it as one.
+- When no tool can add a reaction, tell the user in one line to add it in the app, with the link to the message.
+- React on GitHub with 👍, because it has no ✅ reaction.
+  - `gh api -X POST repos/<owner>/<repo>/issues/comments/<id>/reactions -f content='+1'`, or `pulls/comments/<id>/reactions` for a review comment.
 - Open a pull request as a draft. Mark it ready or request reviews only when the user asks, because both notify people.
