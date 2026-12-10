@@ -5,22 +5,22 @@ description: Use when starting a subagent or handing work to another agent.
 
 # Right-size agents
 
-Pick each subagent's model and thinking from the volume and the stakes of its job. When unsure, use Sonnet at medium thinking.
+Pick each agent's model and thinking from its job. Aim for the most value from the subscription and a pleasant experience: accept a little waste to avoid trouble with models, and do not ration for weekly usage limits.
 
-## Volume
+## By job
 
-- Small: a few files or pages you can name.
-- Large: a whole repository or more, or open-ended logs, notes or web results.
-- Medium: anything between.
+| Job | Model and thinking |
+|---|---|
+| Orchestrating other threads, or leading a long session | Opus, medium |
+| Architecture | Opus high, or Fable low for the hardest designs |
+| Most coding | Opus low, or Sonnet high |
+| Validation, such as checking a change or a claim | Haiku extra high when simple, Sonnet medium, or Opus low when complex |
+| Reviewing a draft message | Sonnet high |
+| Large-volume research that needs little judgment | Haiku, the lowest thinking |
+| Anything else | Sonnet, medium |
 
-## Models
-
-| Model | Use | Start at |
-|---|---|---|
-| Haiku | Large-volume research that needs little judgment | the lowest thinking |
-| Sonnet | Anything else | medium |
-| Opus | Small volume, or work that needs certainty | medium |
-| Fable | Small volume with the highest stakes, or creative work | low |
+- Opus suits small to medium volume, and complex work that needs judgment across a long session.
+- Large volume: a whole repository or more, or open-ended logs, notes or web results.
 
 ## Step up
 
@@ -35,11 +35,4 @@ Raise thinking first. From the highest thinking, move to the next model: Haiku, 
 
 ## Harnesses
 
-- Set each subagent's model and thinking with the harness's own controls.
-  - Claude Code: the Agent tool's `model` and `effort`.
-  - T3 Code: the model and its options in `delegate_task`'s target.
-  - Amp: Task runs on the thread's model and thinking. Where Amp's official plugins are installed, use their tools instead.
-    - `finder` searches the workspace, and `librarian` reads other repositories. Both run on Haiku at the lowest thinking.
-    - `oracle` reviews code and advises on hard decisions. It runs on Opus at medium thinking.
-- Install Amp's plugins only when the user asks, with `amp plugins add @amp/<name>`, without `--auto-update`, because an update overwrites the edited model. Then set `MODEL` and `REASONING_EFFORT` at the top of each file.
-  - `amp plugins show-agent-options --json` lists the values.
+Set each agent's model and thinking as `agent-stack:harnesses` says.
