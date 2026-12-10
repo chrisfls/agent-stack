@@ -23,7 +23,14 @@ This repository is meant to be public.
 - Add a rule, an always-loaded instruction, a custom agent, a hook or plugin code only when a skill cannot provide the behavior. Say why in the commit message.
 - Keep the always-loaded bootstrap to a few lines that tell the agent which skill to load first.
 - Behavior that must always happen belongs in a script, a hook or a permission, not in prose. Prose is guidance, not enforcement.
-- Keep each concern in one place. Compose skills instead of copying text between them.
+
+## Single source of truth
+
+Each fact lives in one place, and everything else points at it. A copy drifts from its source without anyone noticing.
+
+- Keep each concern in one skill. Compose skills instead of copying text between them.
+- When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
+- An add-on names the skill or file of this plugin that holds a fact, instead of copying it. When it changes a convention, it names the source it overrides and states only the difference.
 
 ## Writing skills
 
@@ -34,7 +41,7 @@ Every skill is one of two types. Keep each skill to one type.
 
 Rules for every skill:
 
-- Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway.
+- Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway, or that the harness's own prompt already says, because instructions the agent does not need lower its success and raise its cost.
 - Write skills in plain Markdown, without decoration, because agents follow the text the same without it and it costs tokens.
   - Use headings, lists, code, and tables for data.
   - Leave out bold, italics, emoji, callouts and horizontal rules.
@@ -95,10 +102,14 @@ When the user states a preference, correction or convention that should last, ch
 - Keep agent memory for notes that matter only on the machine the agent runs on, such as local paths and installed tools.
 - Before adding a rule or skill, look for one that already covers the subject, and change it instead.
 
-## Parity between Claude Code and Amp
+## Harnesses
+
+Amp is the main harness. Claude Code, as T3 Code runs it, is the second. Support no other harness.
 
 Both harnesses must behave the same way. They do not need to use the same mechanism.
 
+- Write each step with tools that work in both, such as Git and `gh`. Name a tool of one harness only in a sub-bullet, as that harness's way to do the step.
+  - T3 Code: `t3_worktree_handoff`.
 - Every `SKILL.md` must work in both. Only `name` and `description` are required.
 - Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
 - `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Users call it by name, and other skills name it by its qualified name, `chrisfls-agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
