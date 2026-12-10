@@ -19,7 +19,5 @@ Ship a ticket through every branch it needs, each shipped as a slice with `agent
 3. Name each branch as the project's branch rule says.
 4. With one branch, ship it with `ship-slice` in this thread, moving to its worktree as `agent-stack:stay-in-your-lane` says. The rest of these steps are for several branches.
 5. Show the user the plan, with each branch's slice and base, and wait for approval, because it starts one agent per branch.
-6. For each branch, create its worktree from its base and start a thread there as soon as its base has pushed, so that branches with the same base run at the same time. Brief it to follow `agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode and rush mode are on.
-   - T3 Code: `create_threads`, with a worktree on the branch.
-   - Amp: `create_thread` with a worktree, on a runner.
+6. For each branch, start an agent on it in a new worktree created from its base, as `agent-stack:harnesses` says, as soon as its base has pushed, so that branches with the same base run at the same time. Brief it to follow `agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode and rush mode are on.
 7. Collect each thread's last line, and report branch by branch.

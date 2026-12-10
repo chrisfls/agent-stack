@@ -1,6 +1,6 @@
-# Sources of right-size-agents
+# Sources of harnesses
 
-Where the facts in `skills/right-size-agents` come from. No skill names this file, so agents do not load it.
+Where the facts in `skills/harnesses` come from. No skill names this file, so agents do not load it.
 
 - Amp runs Task subagents on the thread's model, and offers official `oracle`, `librarian` and `finder` plugins whose `MODEL` and `REASONING_EFFORT` can be changed: https://ampcode.com/docs/models-and-subagents#oracle-librarian-and-finder-plugins
 - Plugin locations, and `--target workspace`: https://ampcode.com/docs/customize/plugins

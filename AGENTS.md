@@ -120,13 +120,14 @@ When the user states a preference, correction or convention that should last, ch
 
 ## Harnesses
 
-Amp is the main harness. Claude Code, as T3 Code runs it, is the second. Support no other harness.
+Amp is the main harness. Claude Code is the second, on its own or inside T3 Code. Support no other harness.
 
-Both harnesses must behave the same way. They do not need to use the same mechanism.
+Every harness must behave the same way. They do not need to use the same mechanism.
 
-- Write each step with tools that work in both, such as Git and `gh`. Name a tool of one harness only in a sub-bullet, as that harness's way to do the step.
-  - T3 Code: `t3_worktree_handoff`.
-- Every `SKILL.md` must work in both. Only `name` and `description` are required.
+- Write each step with tools that work in every harness, such as Git and `gh`.
+- Name a harness, its tools or its UI only in `skills/harnesses`. A step that needs a harness's own tool names the operation and points at that skill, so that no other skill steers an agent toward a harness it is not running in. Add a missing operation there, with an entry for each harness.
+  - An add-on may name a harness in a sub-bullet for its own facts that differ by harness, such as which MCP server reaches a service.
+- Every `SKILL.md` must work in every harness. Only `name` and `description` are required.
 - Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
 - `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Users call it by name, and other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
 - Users can call every skill, hidden or listed, as a command. Claude Code offers `/<plugin>:<name>` for each one, and the Amp adapter adds a command palette entry for each one.
