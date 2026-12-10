@@ -1,0 +1,46 @@
+---
+name: tldr-mode
+description: Use when the user calls it to turn TL;DR summaries on or off.
+disable-model-invocation: true
+---
+
+# TL;DR mode
+
+TL;DR mode ends each turn with a short digest. It starts off, and lasts until the end of the conversation.
+
+1. Turn TL;DR mode on if it is off, or off if it is on.
+2. Tell the user whether it is now on or off.
+
+While it is on:
+
+- End the last message of each turn in which you did work or asked a question with a `**TL;DR**` section. Write nothing after it.
+- Skip it when the whole reply is three lines or fewer and asks nothing.
+- Skip it while work you are waiting for still runs, such as a background command or a subagent. End with one or two sentences on what runs and what you will do when it reports.
+- Write it as bullets only:
+  - One to four outcome bullets first, each starting with `🔄 **Changed:**`, `🔎 **Found:**`, `❌ **Failed:**` or `➡️ **Next:**`.
+  - Under each, at most three child bullets of evidence, with `file:line` for code.
+- Put each open question last, under its own `### ❓ Question: <short title>` heading:
+  - A `*Context:*` bullet: what you found, and what the answer changes.
+  - One `**1. <name>**` bullet per option, saying what it changes, with `➕` and `➖` child bullets for its pros and cons. Put your recommendation first, marked `(Recommended)`.
+  - A last `*Why I recommend 1:*` bullet.
+
+Example:
+
+```markdown
+**TL;DR**
+
+- 🔄 **Changed:** The retry limit is now 3.
+  - `src/retry.ts:12` reads it from the config.
+- ➡️ **Next:** I run the full suite once you pick a unit.
+
+### ❓ Question: timeout unit
+
+- *Context:* `30` reads as seconds in one caller and milliseconds in another. The answer sets both.
+- **1. Seconds (Recommended)**: every caller reads `30` as 30 s.
+  - ➕ Matches the docs.
+  - ➖ Two callers need a one-line fix.
+- **2. Milliseconds**: every caller reads `30` as 30 ms.
+  - ➕ No caller changes.
+  - ➖ Contradicts the docs.
+- *Why I recommend 1:* The docs already say seconds.
+```
