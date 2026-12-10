@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Ship task
 
-Ship a ticket through every branch it needs, each shipped as a slice with `chrisfls-agent-stack:ship-slice`. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket.
+Ship a ticket through every branch it needs, each shipped as a slice with `agent-stack:ship-slice`. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket.
 
 - PR mode is on only when the user asks for pull requests in this call.
   - `ship-task pr`
@@ -17,9 +17,9 @@ Ship a ticket through every branch it needs, each shipped as a slice with `chris
    - 500 lines or more: a documents branch first, with the code branches stacked on it, each a slice that reviewers should see apart.
    - When the plan in the documents moves the estimate across 500 lines, plan again before any code.
 3. Name each branch as the project's branch rule says.
-4. With one branch, ship it with `ship-slice` in this thread, moving to its worktree as `chrisfls-agent-stack:stay-in-your-lane` says. The rest of these steps are for several branches.
+4. With one branch, ship it with `ship-slice` in this thread, moving to its worktree as `agent-stack:stay-in-your-lane` says. The rest of these steps are for several branches.
 5. Show the user the plan, with each branch's slice and base, and wait for approval, because it starts one agent per branch.
-6. For each branch, lowest first, create its worktree from its base and start a thread there, once the branch below has pushed. Brief it to follow `chrisfls-agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode and rush mode are on.
+6. For each branch, lowest first, create its worktree from its base and start a thread there, once the branch below has pushed. Brief it to follow `agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode and rush mode are on.
    - T3 Code: `create_threads`, with a worktree on the branch.
    - Amp: `create_thread` with a worktree, on a runner.
 7. Collect each thread's last line, and report branch by branch.

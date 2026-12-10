@@ -8,7 +8,7 @@ description: Use when you change files in a Git repository.
 Treat every unpushed change as already lost.
 
 - Commit each step as soon as it works, and push right after each commit.
-- Write each commit message as `chrisfls-agent-stack:know-your-audience` says.
+- Write each commit message as `agent-stack:know-your-audience` says.
 - End every turn with all changes committed and pushed.
 - Commit and push before any risky operation.
   - Risky operations: a rebase, a reset, a large refactor.

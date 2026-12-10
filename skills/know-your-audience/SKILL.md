@@ -5,7 +5,7 @@ description: Use when writing text that people other than the user will read, su
 
 # Know your audience
 
-Write text that other people read for its reader and its destination. Replies to the user follow `chrisfls-agent-stack:bottom-line-up-front` instead.
+Write text that other people read for its reader and its destination. Replies to the user follow `agent-stack:bottom-line-up-front` instead.
 
 ## Every destination
 
@@ -17,7 +17,7 @@ Write text that other people read for its reader and its destination. Replies to
 
 ## Destinations
 
-Correct all text of a change once, just before it ships, with `chrisfls-agent-stack:unslop` or `chrisfls-agent-stack:hard-unslop`, as its row below says.
+Correct all text of a change once, just before it ships, with `agent-stack:unslop` or `agent-stack:hard-unslop`, as its row below says.
 
 - Shipping: a commit, a push, a pull request, a message sent.
 - Correct a message before showing the draft for approval.

@@ -5,7 +5,7 @@ description: Use when drafting or sending anything that people will read, such a
 
 # Ask before messaging
 
-Write each draft as `chrisfls-agent-stack:know-your-audience` says.
+Write each draft as `agent-stack:know-your-audience` says.
 
 ## Approval
 

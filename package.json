@@ -1,5 +1,5 @@
 {
-  "name": "chrisfls-agent-stack",
+  "name": "agent-stack",
   "private": true,
   "description": "Type definitions for the Amp plugin code, so editors and tsc can check it. Nothing here runs at runtime.",
   "scripts": {
