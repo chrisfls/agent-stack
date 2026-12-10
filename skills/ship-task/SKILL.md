@@ -6,8 +6,19 @@ disable-model-invocation: true
 
 # Ship task
 
-Ship a ticket through every branch it needs. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket.
+Ship a ticket through every branch it needs, each taken through `chrisfls-agent-stack:see-it-through`. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket.
 
 1. Read the ticket, its comments, and its existing branches and pull requests, with the tools the team's tracker skill names.
-2. Plan the branches and start them with `chrisfls-agent-stack:divide-and-conquer`.
-3. Brief the threads in PR mode only when the user asks for pull requests in this call, such as `ship-task pr`.
+2. Plan the branches from the size of the code change, estimated from the ticket or the request.
+   - Under 500 changed lines: one branch that holds the documents and the code, in one pull request.
+   - 500 lines or more: a documents branch first, with the code branches stacked on it, each a part that reviewers should see apart.
+   - When the plan in the documents moves the estimate across 500 lines, plan again before any code.
+3. Name each branch as the project's branch rule says.
+4. With one branch, see it through in this thread, moving to its worktree as `chrisfls-agent-stack:stay-in-your-lane` says. The rest of these steps are for several branches.
+5. Show the user the plan, with each branch's part and base, and wait for approval, because it starts one agent per branch.
+6. For each branch, lowest first, create its worktree from its base and start a thread there, once the branch below has pushed. Brief it with the ticket or request, its part, its base, the user's decisions, and whether PR mode is on.
+   - T3 Code: `create_threads`, with a worktree on the branch.
+   - Amp: `create_thread` with a worktree, on a runner.
+7. Collect each thread's last line, and report branch by branch.
+
+- PR mode is on only when the user asks for pull requests in this call, such as `ship-task pr`.
