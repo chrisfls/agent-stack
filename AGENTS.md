@@ -46,8 +46,8 @@ Rules for every skill:
 
 - Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway, or that the harness's own prompt already says, because instructions the agent does not need lower its success and raise its cost.
 - Write skills in plain Markdown, without decoration, because agents follow the text the same without it and it costs tokens.
-  - Use headings, lists, code, and tables for data.
-  - Leave out bold, italics, emoji, callouts and horizontal rules.
+  - Use headings, lists and code.
+  - Leave out tables, bold, italics, emoji, callouts and horizontal rules. Write each row of a table as a list item instead, with its key first.
   - A marker that the skill defines is fine, such as ⚠️ for an inference.
 - Add a rule only for a failure that agents have shown, and name that failure in the commit message.
 - Give a rule its reason or its scope when the agent could misapply it. Write "never" only for a true absolute, because current models read it as one.
