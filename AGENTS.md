@@ -74,6 +74,8 @@ Rules for every skill:
 
 Skills that only maintain this repository, such as `cache-docs`, live in `.agents/skills/`, where Amp reads them. Claude Code reads them through a symlink in `.claude/skills/`. The plugin ships only `skills/`, so its users never get them.
 
+- A repository that vendors this one links each of them from its own `.agents/skills/` and `.claude/skills/`, because neither harness reliably finds skills inside a submodule. Both follow symlinked skill folders.
+
 ## Rush mode
 
 `skills/rush-mode` lets the user trade slow checks for speed. Each skill decides which of its checks rush mode may skip.
