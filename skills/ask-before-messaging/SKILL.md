@@ -19,7 +19,7 @@ Write each draft as `agent-stack:know-your-audience` says.
 ## Approval
 
 - Every message to people is a draft until the user approves it.
-  - Messages: chat messages, emails, ticket, issue and pull request comments, review comments, posts, @mentions, reactions.
+  - Messages: chat messages, emails, new tickets and issues, ticket, issue and pull request comments, review comments, posts, @mentions, reactions.
 - Show the user the exact text and every recipient, and send nothing yet.
   - Put each draft in its own code block, with a link above it to where it goes.
 - Link the exact thread or comment that a reply answers, not the pull request or ticket it is on. Write no reply until you hold that link.
