@@ -1,12 +1,12 @@
 ---
-name: test-behavior-not-implementation
+name: black-box-tests
 description: Use when writing, changing or keeping a test.
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
 ---
 
-# Test behavior, not implementation
+# Black-box tests
 
 A test checks what the code's users can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, call order and intermediate data are implementation.
 

@@ -1,6 +1,6 @@
-# Research for test-behavior-not-implementation
+# Research for black-box-tests
 
-The reasoning behind `skills/test-behavior-not-implementation`, and where its ideas come from. No skill names this file, so agents do not load it.
+The reasoning behind `skills/black-box-tests`, and where its ideas come from. No skill names this file, so agents do not load it.
 
 ## Reasoning
 
