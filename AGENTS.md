@@ -120,6 +120,7 @@ When the user states a preference, correction or convention that should last, ch
 - Put general preferences in this repository. Use a rule in this file when the preference is about developing the stack, and a skill when it is about how agents should work anywhere.
 - Preferences that belong to one team or one person go in the add-on for that audience, split the same way.
 - Keep agent memory for notes that matter only on the machine the agent runs on, such as local paths and installed tools.
+- Record only what will still hold in six months. When a script, hook or permission can enforce it, add that instead of prose, as "Skills first" says.
 - Before adding a rule or skill, look for one that already covers the subject, and change it instead.
 
 ## Harnesses
