@@ -12,7 +12,7 @@ Ship a ticket through every branch it needs, each shipped as a slice with `agent
 
 - The `pr` flag is as `agent-stack:ship-slice` defines it, such as `ship-task pr`.
 
-1. Find where the work stopped, as `agent-stack:pick-up-where-you-left-off` says, and continue from the first step not done. Name this thread after the ticket, as `agent-stack:harnesses` says.
+1. Find where the work stopped, as `agent-stack:pick-up` says, and continue from the first step not done. Name this thread after the ticket, as `agent-stack:harnesses` says.
    - When pull requests of the ticket are open, the user is calling again to ship what they hold: address their feedback first, with `agent-stack:address-feedback`. Then go on with the branches not shipped yet, or report when none are left.
 2. Plan the branches from the size of the code change, estimated from the ticket or the request.
    - Under 500 changed lines: one branch that holds the documents and the code, in one pull request.
