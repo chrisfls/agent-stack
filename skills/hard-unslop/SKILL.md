@@ -1,6 +1,6 @@
 ---
 name: hard-unslop
-description: Use when the user or `agent-stack:know-your-audience` calls it to run unslop and also correct every AI writing pattern in a text or a pull request.
+description: Use when the user or `agent-stack:know-your-audience` calls it to run unslop and also correct every AI writing pattern in a text.
 disable-model-invocation: true
 ---
 
@@ -17,16 +17,3 @@ disable-model-invocation: true
 9. Search the result for the patterns that `ai-writing-patterns` says most often survive a rewrite.
 10. Make one more pass at most, then return the corrected text.
     - Edit a file in place. In chat, give only the text.
-
-## A pull request
-
-When the user calls this on a pull request, or on the current branch:
-
-1. Collect the text the pull request adds that `agent-stack:know-your-audience` covers.
-   - Text in files: the added lines of `git diff origin/<base>...HEAD`, with enough context to read them.
-   - Title and body: `gh pr view <number> --json title,body`.
-2. Correct each piece with the steps above. Edit files in place, and change only lines the pull request adds.
-3. Update the title and body with `gh pr edit <number> --title <title> --body-file <file>`.
-4. Leave pushed commit messages as they are, because rewriting them needs a force-push. List the ones that need a fix.
-5. Commit and push the edits as `agent-stack:keep-work-pushed` says.
-6. Report what changed in each file, and in the title and body.
