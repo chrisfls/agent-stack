@@ -35,10 +35,12 @@ Each restack costs a CI run on every branch above the change, and the next chang
 1. Run `git fetch origin`, and find the stack by following each pull request's base, starting from the branch that changed.
    - `gh pr list --state all --json number,state,headRefName,baseRefName`
 2. Check whether the stack is idle. Stop and report if it is not, unless "When to restack" makes the restack due now.
-3. For each branch above the change, lowest first, retarget its pull request and merge as "What each case needs" says. Work in the checkout that has the branch.
+3. For each branch above the change, lowest first, retarget its pull request and merge as "What each case needs" says. Merge in a temporary worktree, so that no thread's checkout changes.
+   - `git worktree add --detach <dir> origin/<branch>`
 4. Merge with `git -c rerere.enabled=false merge <ref>`, so that an old conflict resolution is not reused unseen.
    - Rebase instead only a branch that was never pushed and has no branch above it, because rebasing a pushed branch needs a force-push.
-5. Check and push each branch as `chrisfls-agent-stack:keep-work-pushed` says, before moving to the next one.
+5. Check and push each branch as `chrisfls-agent-stack:keep-work-pushed` says, before moving to the next one. Then remove its temporary worktree.
+   - `git push origin HEAD:<branch>`, then `git worktree remove <dir>`.
 6. Request no reviews for the restack. It does not change what each pull request adds.
 7. Report each branch, what it took in, its base, and what is still pending. Name each branch where you resolved a conflict, because that changed what it adds.
 
