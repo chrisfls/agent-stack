@@ -1,6 +1,6 @@
 ---
 name: harnesses
-description: Use when a step needs a harness's own tool, such as starting an agent or a thread, moving to a worktree, handing work to another thread, or opening a pull request.
+description: Use when a step needs a harness's own tool, such as starting an agent or a thread, moving to a worktree, handing work to another thread, opening a pull request, or running the app for the user to try.
 disable-model-invocation: true
 ---
 
@@ -26,6 +26,16 @@ Use your harness's column. Claude Code in T3 Code uses the Claude Code column, e
 | Hand work to the thread in another worktree | Ask the user to pass it on | Find the session with `ListAgents`, and send it a self-contained brief with `SendMessage` | Find the thread with `t3_thread_search`, and send it a self-contained brief with `t3_thread_send` |
 | Open a pull request | `gh pr create --draft` | `gh pr create --draft` | `pull_request_create`, which links the thread to it |
 | Wait for CI | `gh pr checks <number> --watch` | `gh pr checks <number> --watch` | `watch_pull_request` |
+| Run the app for the user to try | A portal from the thread's orb; see "Amp's portals" | Start it on this machine, and give the user its local URL | |
+
+## Amp's portals
+
+A portal is a URL to a web server in the thread's orb. People with access to the thread can open it.
+
+- Start the servers that the repository declares in `.amp/services.yaml` with `amp orb services ensure`. Otherwise, start one with `amp orb service start app --command '<command>' --portal --title App`.
+- Make the server listen on `$PORT`, and start it only with `amp orb service`, because a server started with `&` or `nohup` gets no portal.
+- Give the user the URL that the command prints, never a localhost URL.
+- The orb pauses when idle, and the server starts again when someone opens the portal.
 
 ## Amp's agents
 
