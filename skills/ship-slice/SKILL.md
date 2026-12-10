@@ -8,7 +8,7 @@ metadata:
 
 # Ship slice
 
-A slice is the part of a ticket, or of a change with no ticket, that one branch and its pull request hold. Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only in PR mode: when the user or your brief asks for a pull request.
+A slice is the part of a ticket, or of a change with no ticket, that one branch and its pull request hold. Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only in PR mode: when the user asks for a pull request in this call, or your brief does.
 
 1. Find where the work stopped, as `agent-stack:pick-up-where-you-left-off` says, and continue from the first step not done. Ask the user only about product behavior they leave open.
    - When the branch's pull request is open, address its feedback first, with `agent-stack:address-reviews`.

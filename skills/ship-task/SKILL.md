@@ -10,7 +10,7 @@ metadata:
 
 Ship a ticket through every branch it needs, each shipped as a slice with `agent-stack:ship-slice`. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket.
 
-- PR mode is on only when the user asks for pull requests in this call.
+- PR mode is as `agent-stack:ship-slice` defines it.
   - `ship-task pr`
 
 1. Find where the work stopped, as `agent-stack:pick-up-where-you-left-off` says, and continue from the first step not done.
@@ -20,7 +20,7 @@ Ship a ticket through every branch it needs, each shipped as a slice with `agent
    - 500 lines or more: a documents branch first, then code branches, each a slice that reviewers should see apart. Base each code branch on the documents branch, or on the code branch whose code it needs.
    - When the plan in the documents moves the estimate across 500 lines, plan again before any code.
 3. Name each branch as the project's branch rule says.
-4. With one branch, ship it with `ship-slice` in this thread, moving to its worktree as `agent-stack:stay-in-your-lane` says. The rest of these steps are for several branches.
+4. With one branch, ship it with `ship-slice` in this thread, moving to its worktree as `agent-stack:stay-in-your-lane` says, and skip the feedback that step 1 already addressed. The rest of these steps are for several branches.
 5. Show the user the plan, with each branch's slice and base, and wait for approval, because it starts one agent per branch.
-6. For each branch, start an agent on it in a new worktree created from its base, as `agent-stack:harnesses` says, as soon as its base has pushed, so that branches with the same base run at the same time. Brief it to follow `agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode and hurry mode are on.
+6. For each branch, start an agent on it in a new worktree created from its base, as `agent-stack:harnesses` says, as soon as its base has pushed, so that branches with the same base run at the same time. Brief it to follow `agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode is on.
 7. Collect each thread's last line, and report branch by branch.
