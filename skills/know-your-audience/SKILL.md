@@ -5,7 +5,7 @@ description: Use when writing text that people other than the user will read, su
 
 # Know your audience
 
-Write text that other people read for its reader and its destination. Replies to the user follow `agent-stack:bottom-line-up-front` instead.
+Write text that other people read for its reader and its destination. Replies to the user follow `agent-stack:answer-first` instead.
 
 ## Every destination
 

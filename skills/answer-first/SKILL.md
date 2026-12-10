@@ -1,9 +1,9 @@
 ---
-name: bottom-line-up-front
+name: answer-first
 description: Use when writing a reply to the user, above all the last message of a turn, or when the user turns TL;DR summaries on or off.
 ---
 
-# Bottom line up front
+# Answer first
 
 Write each reply so that the user can stop after its first sentence and still know what matters. When the user turns TL;DR summaries on or off, follow `agent-stack:tldr-mode`.
 
