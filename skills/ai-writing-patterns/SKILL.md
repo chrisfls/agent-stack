@@ -102,11 +102,3 @@ Leftovers from the chat and the draft, which are removed outright:
 42. [Knowledge-limit disclaimers, and guesses posing as facts](references/patterns/42-knowledge-limit-disclaimers-and-guesses.md)
 43. [Describing the previous version instead of the current one](references/patterns/43-describing-the-previous-version.md)
 44. [Unfilled placeholders and chat tool tokens](references/patterns/44-placeholders-and-tool-tokens.md)
-
-## Sources
-
-Rewritten in our own words from:
-
-- Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
-- [blader/humanizer](https://github.com/blader/humanizer), last compared at `9862685`.
-- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), last compared at `8ed5776`.

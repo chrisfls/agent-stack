@@ -61,6 +61,9 @@ Rules for every skill:
   - A knowledge skill about one subject can take the subject's name, such as `incidents`.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
+- Write what the agent needs into the skill or a reference file, in your own words, instead of linking to a website. An agent may fetch a link, which costs time and tokens and can fail.
+  - Never link Wikipedia, in any file.
+- Keep the sources of a skill, with their links, in `research/<skill>.md`. No skill names the `research/` folder, so agents never load it. It is for maintainers.
 - An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand, because the script overwrites it. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
   - The engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, are hidden behind the listed entry skill `engineering-rules-of-thumb`. It lists them by hand, with each one's trigger, because the generated index would list every skill of the plugin. When adding an engineering skill, add its line there and widen the entry's `description` to cover its trigger.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
@@ -80,7 +83,7 @@ Rules for every skill:
 
 ## Updating the AI writing patterns
 
-`skills/ai-writing-patterns` is a catalogue that this repository maintains, written in its own words from the sources listed at the end of `SKILL.md`.
+`skills/ai-writing-patterns` is a catalogue that this repository maintains, written in its own words from the sources in `research/ai-writing-patterns.md`.
 
 - Add a pattern only after it shows up in real model output.
 - Before adding a pattern, look for one that covers it, and widen that one instead.
@@ -91,7 +94,7 @@ Rules for every skill:
 - Never paste text from a source. Rewrite each idea, with new examples.
 - Take patterns from a source, not its rewriting style. Humanizing rewrites make text look and sound strange.
 - `hard-unslop` corrects text with `unslop` and this catalogue, and `copyedit` runs it on text that other people read. Keep the patterns and their rules in `ai-writing-patterns`, the correcting steps in `hard-unslop`, and when to correct in `copyedit`.
-- To find new patterns, read what changed in each source since the commit recorded in `SKILL.md`. Then update that commit, or add the source with its commit.
+- To find new patterns, read what changed in each source since the commit recorded in `research/ai-writing-patterns.md`. Then update that commit, or add the source with its commit.
 
 ## Prefer changing the agent stack over recording memories
 
