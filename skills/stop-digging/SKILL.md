@@ -17,5 +17,3 @@ Two attempts share an idea when they assume the same cause or the same fix, even
    - that attempt failed too;
    - you have no other cause to test;
    - the next attempt can't be reverted, or takes more than about ten minutes, such as a full CI run.
-
-Decide each step by its cost and what it can achieve. Effort already spent is not a reason to continue.

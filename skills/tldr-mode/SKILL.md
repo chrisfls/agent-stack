@@ -6,16 +6,14 @@ disable-model-invocation: true
 
 # TL;DR mode
 
-TL;DR mode ends each turn with a short digest. It starts off, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on.
-
-1. Turn TL;DR mode on if it is off, or off if it is on.
-2. Tell the user whether it is now on or off.
+TL;DR mode ends each turn with a short digest. It starts off, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
 
 While it is on:
 
 - End the last message of each turn in which you did work or asked a question with a `**TL;DR**` section. Write nothing after it.
 - Skip it when the whole reply is three lines or fewer and asks nothing.
-- Skip it while work you are waiting for still runs, such as a background command or a subagent. End with one or two sentences on what runs and what you will do when it reports.
+- Skip it while work you are waiting for still runs. End with one or two sentences on what runs and what you will do when it reports.
+  - A background command, a subagent.
 - Write it as bullets only:
   - One to four outcome bullets first, each starting with `🔄 **Changed:**`, `🔎 **Found:**`, `❌ **Failed:**` or `➡️ **Next:**`.
   - Under each, at most three child bullets of evidence, with `file:line` for code.

@@ -17,6 +17,11 @@ Write text that other people read for its reader and its destination. Replies to
 
 ## Destinations
 
+Correct all text of a change once, just before it ships, with `chrisfls-agent-stack:unslop` or `chrisfls-agent-stack:hard-unslop`, as its row below says.
+
+- Shipping: a commit, a push, a pull request, a message sent.
+- Correct a message before showing the draft for approval.
+
 | Destination | Shape | Correct with |
 |---|---|---|
 | Commit message | The project's subject format; the body says why | `unslop` |
@@ -25,10 +30,9 @@ Write text that other people read for its reader and its destination. Replies to
 | Ticket comment | The outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. | `unslop` |
 | Chat message, email | Short and plain, a line break where the thought changes, people named by handle | `hard-unslop` |
 | Docs | What the thing is and what the reader can do with it; one runnable example with its result; each fact on one page, linked from the others | `hard-unslop` |
-| Code comment, docstring | The reason, constraint or unit that the code cannot show, never what the code says | `unslop` |
+| Code comment, docstring | The reason, constraint or unit that the code cannot show, not a restatement of the code | `unslop` |
 
-- Correct all text of a change once, just before it ships, with `chrisfls-agent-stack:unslop` or `chrisfls-agent-stack:hard-unslop` as its row says.
-  - Shipping: a commit, a push, a pull request, a message sent.
-  - Correct a message before showing the draft for approval.
-- Leave out code, quotes, generated and vendored files, and text written by someone other than the user or you.
+- Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
+- Fragments are fine in commit subjects, pull request titles, headings and tables.
+- Keep emoji that a repository template requires.
 - Rush rule: use `unslop` wherever the table says `hard-unslop`.

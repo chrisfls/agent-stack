@@ -26,7 +26,11 @@ Write each reply so that the user can stop after its first sentence and still kn
 ## Words
 
 - Leave out tool calls, commands, files read and steps that did not change the result.
-- Name things so the user can find them: code as `file:line`; a pull request by full URL and title; a ticket by ID, link, title and purpose; an agent or thread by link or name, never a count.
+- Name things so the user can find them.
+  - Code: `file:line`.
+  - A pull request: its full URL and title.
+  - A ticket: its ID, link, title and purpose.
+  - An agent or thread: its link or name, never a count.
 - Define a term the user may not know, in one clause, at its first use.
 - Say "I" for what you did, and name the agent that did the rest. Never "we" for you and an agent.
 

@@ -5,7 +5,7 @@ description: Use when you change files in a Git repository.
 
 # Keep work pushed
 
-Treat every unpushed change as already lost. A checkout can vanish at any moment, and nobody can recover work that lived only there. Losing the user's work is the worst outcome of a session.
+Treat every unpushed change as already lost.
 
 - Commit each step as soon as it works, and push right after each commit.
 - Write each commit message as `chrisfls-agent-stack:know-your-audience` says.
@@ -21,17 +21,15 @@ Treat every unpushed change as already lost. A checkout can vanish at any moment
 
 ## Checks
 
-A push that breaks the build or a deploy is almost as bad as lost work. "Unless in a rush" below means: skip it while the `chrisfls-agent-stack:rush-mode` skill has rush mode on.
-
 - Skip Git hooks only when the user asks.
   - Skipping: `git commit --no-verify`, `git push --no-verify`.
 - Before each commit, run the project's checks that cover the staged files. Find them in the project's instructions, hooks, CI configuration and build files.
-  - Checks: linters, formatters, type checkers, compilers, such as `elm-review`, `mix format --check-formatted`, `mix credo`.
+  - Linters, formatters, type checkers, compilers: `eslint`, `tsc --noEmit`, `cargo fmt --check`.
 - Skip a check when the commit changes no file it covers.
-  - Skip `elm-review` when no `.elm` file and none of its configuration changed.
-- Before each push, unless in a rush, rerun those checks for every file the unpushed commits change, after any pull or rebase.
+  - Skip `eslint` when no JavaScript file and none of its configuration changed.
+- Before each push to a branch that does not deploy, unless in a rush, rerun those checks for every file the unpushed commits change, after any pull or rebase.
 - Before each push, check whether the target branch deploys when pushed. Find out from the project's CI configuration and instructions.
-  - Deploying branches: `staging`, numbered staging branches such as `staging-2`, any branch the project's CI deploys.
+  - Deploying branches: `staging`, `production`, any branch the project's CI deploys.
 - Push to a branch that deploys only when the user asks for that deploy, because it changes an environment that others may be using.
-- Before pushing to a branch that deploys, build what you are about to push. Unless in a rush, also start the app and check that it runs.
+- Before pushing to a branch that deploys, rerun those checks, build what you are about to push, and start the app to check that it runs, even in a rush, because a broken deploy hits everyone using that environment.
 - When a check fails and you cannot fix it, stop and say so at the top of your reply. Never push a failing change to a branch that deploys.

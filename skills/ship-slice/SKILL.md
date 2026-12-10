@@ -11,9 +11,9 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
 1. Read the request, its ticket, and the branch's open pull request, if any. Ask the user only about product behavior they leave open.
 2. Work only in this checkout, as `chrisfls-agent-stack:stay-in-your-lane` says. When the branch below in a stack has commits this one lacks, merge them first, as `chrisfls-agent-stack:restack` says.
 3. Before changing code, write or update the documents the project asks for.
-4. Make the change, and prove it with the tests that cover it. When people can see it, unless in a rush, run the app and capture it.
+4. Make the change, and prove it with the tests that cover it. When the change shows in the UI, unless in a rush, run the app and take a screenshot or a recording.
 5. Commit and push as `chrisfls-agent-stack:keep-work-pushed` says.
-6. Without PR mode, go to step 10.
+6. Without PR mode, go to step 11.
 7. Write the title and body as `chrisfls-agent-stack:know-your-audience` says. Open the pull request, or update the open one, as `chrisfls-agent-stack:ask-before-messaging` says.
    - T3 Code: `pull_request_create`, which links the thread to it.
    - Amp: `gh pr create --draft`.
@@ -21,5 +21,5 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
 9. Wait for CI. Fix the failures this branch causes, and push. Report the ones it does not cause.
    - T3 Code: `watch_pull_request`.
    - Amp: `gh pr checks <number> --watch`.
-10. Restack the branches above this one, as `restack` says.
+10. Restack the branches above this one, as `chrisfls-agent-stack:restack` says.
 11. End with one line another thread can read: `Branch <name>, head <SHA>`, or `PR <full URL>, head <SHA>, checks <state>, reviews <state>`, then the next step.
