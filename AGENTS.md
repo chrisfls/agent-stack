@@ -50,6 +50,7 @@ Rules for every skill:
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
 - An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
+  - The engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, stay listed while they are few. Once they grow past about six, move them behind an entry skill named `engineering-rules-of-thumb`.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
 ## Updating the AI writing patterns
