@@ -1,6 +1,6 @@
 ---
 name: ask-before-messaging
-description: Use when drafting or sending a message to people, such as a chat message, email, comment, review, post or reaction.
+description: Use when drafting or sending a message to people, such as a chat message, email, ticket or pull request comment, review, post or reaction.
 ---
 
 # Ask before messaging
@@ -10,11 +10,12 @@ Write each draft as `agent-stack:know-your-audience` says.
 ## Approval
 
 - Every message to people is a draft until the user approves it.
-  - Messages: chat messages, emails, issue and pull request comments, review comments, posts, @mentions, reactions.
+  - Messages: chat messages, emails, ticket, issue and pull request comments, review comments, posts, @mentions, reactions.
 - Show the user the exact text and every recipient, and send nothing yet.
   - Put each draft in its own code block, with a link above it to where it goes.
 - Link the exact thread or comment that a reply answers, not the pull request or ticket it is on. Write no reply until you hold that link.
   - A review thread: `gh api repos/<owner>/<repo>/pulls/comments/<id> --jq .html_url`.
+  - A ticket comment: the comment's own link from the issue tracker, not the ticket's.
 - Refine the draft with the user, showing the full text after each change.
 - Send only after the user approves that exact text and those recipients.
 - One approval covers one message. Any change after approval makes it a draft again.
