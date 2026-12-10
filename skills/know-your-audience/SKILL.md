@@ -44,7 +44,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 - Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
 - Fragments are fine in commit subjects, pull request titles, headings and tables.
 - Keep emoji that a repository template requires.
-- Rush rule: use `unslop` wherever the table says `hard-unslop`.
+- Hurry rule: use `unslop` wherever the table says `hard-unslop`.
 
 ## Docs
 

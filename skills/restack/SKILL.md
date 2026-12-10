@@ -15,7 +15,7 @@ In a stack of pull requests, each pull request's base is the branch of the one b
    - A stack is idle when none of its open pull requests has a failing or running check, an unanswered review thread, or a review it still waits for, and no other thread is still working on one of its branches.
    - When it is not idle, leave the branches as they are, report each branch that holds it up and why, and stop.
    - Restack at once when the user asks, and report what is still pending.
-   - Rush rule: restack at once, without waiting for the stack to be idle.
+   - Hurry rule: restack at once, without waiting for the stack to be idle.
    - Retarget a pull request as soon as the branch below it merges or is replaced, even when the stack is not idle.
    - Merge the branch below into a branch you are about to edit, even when the stack is not idle. The branches above that one still wait.
 3. For each branch above the change, lowest first, retarget its pull request and merge, by what happened to the branch below. Merge in a temporary worktree, so that no thread's checkout changes.
