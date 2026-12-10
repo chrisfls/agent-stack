@@ -10,8 +10,8 @@ Each checkout belongs to the one thread working in it. Changing it from another 
 
 - Edit, test, commit and push only in your own checkout, including through subagents.
   - Your own: the checkout your thread started in, or a worktree you created for this task.
-- When `agent-stack:keep-work-pushed` says to create a branch, put it in a new worktree, so that other threads keep their checkouts. Move there as `agent-stack:harnesses` says.
-- When the branch you need is checked out in another worktree, hand the work to the thread there instead of doing it.
-  - Find it: `git worktree list`.
+- When `agent-stack:keep-work-pushed` says to create a branch, put it in a checkout no other thread uses, so that other threads keep theirs, as `agent-stack:harnesses` says for moving to a new worktree.
+- When the branch you need is checked out by another thread, hand the work to that thread instead of doing it.
+  - Find it: `git worktree list`, and the threads on that branch, found as `agent-stack:harnesses` says for earlier sessions.
   - Hand it over as `agent-stack:harnesses` says.
 - `agent-stack:restack` is the exception: it merges into other threads' branches in a temporary worktree, when its step 2 allows it.

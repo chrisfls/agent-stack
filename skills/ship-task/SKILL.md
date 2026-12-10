@@ -23,4 +23,4 @@ Ship a ticket through every branch it needs, each shipped as a slice with `agent
 4. With one branch, ship it with `ship-slice` in this thread, moving to its worktree as `agent-stack:stay-in-your-lane` says, and skip the feedback that step 1 already addressed. The rest of these steps are for several branches.
 5. Show the user the plan, with each branch's slice and base, and wait for approval, because it starts one agent per branch.
 6. For each branch, start an agent on it in a new worktree created from its base, as `agent-stack:harnesses` says, as soon as its base has pushed, so that branches with the same base run at the same time. Brief it to follow `agent-stack:ship-slice`, with the ticket or request, its slice, its base, the user's decisions, and whether PR mode is on.
-7. Collect each thread's last line, and report branch by branch.
+7. Collect each agent's last line. When one ended before its checks finished, wait for CI on its pull request, as `agent-stack:harnesses` says. Then report branch by branch.
