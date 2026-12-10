@@ -20,6 +20,8 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
    - Leave pushed commit messages as they are, because rewriting them needs a force-push. List the ones that need a fix.
 6. Without the `pr` flag, go to step 11.
 7. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-messaging` says.
+   - Add the labels that the repository's pull request guide asks for, and assign the pull request to the user.
+   - In a stack, end each title with ` (N/TOTAL)`, and update every title of the stack when the total changes.
 8. Read it back with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field.
 9. Wait for CI, as `agent-stack:harnesses` says. Fix the failures this branch causes, and push. Report the ones it does not cause.
 10. Restack the branches above this one, as `agent-stack:restack` says.
