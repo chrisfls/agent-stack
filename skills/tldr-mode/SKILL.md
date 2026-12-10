@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # TL;DR mode
 
-TL;DR mode ends each turn with a short digest. It starts off, and lasts until the end of the conversation.
+TL;DR mode ends each turn with a short digest. It starts off, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on.
 
 1. Turn TL;DR mode on if it is off, or off if it is on.
 2. Tell the user whether it is now on or off.
@@ -19,10 +19,13 @@ While it is on:
 - Write it as bullets only:
   - One to four outcome bullets first, each starting with `🔄 **Changed:**`, `🔎 **Found:**`, `❌ **Failed:**` or `➡️ **Next:**`.
   - Under each, at most three child bullets of evidence, with `file:line` for code.
+- Make each bullet clear without the rest of the reply, so never "see above".
+- Keep it to about 12 lines, not counting questions.
 - Put each open question last, under its own `### ❓ Question: <short title>` heading:
   - A `*Context:*` bullet: what you found, and what the answer changes.
   - One `**1. <name>**` bullet per option, saying what it changes, with `➕` and `➖` child bullets for its pros and cons. Put your recommendation first, marked `(Recommended)`.
   - A last `*Why I recommend 1:*` bullet.
+- Do not also ask a TL;DR question in the body of the reply.
 
 Example:
 
