@@ -1,0 +1,15 @@
+# Research for catch-me-up
+
+The reasoning behind `skills/catch-me-up`, and where its ideas come from. No skill names this file, so agents do not load it.
+
+## Reasoning
+
+- The user returns to a long session, often with several threads running, and needs the decisions waiting on them more than the story of the work. The reply spends its words on those decisions.
+- Each decision carries enough to make it from the reply alone: the pick, the evidence, the effect on users and the risk. Dropping items to stay short defeats the purpose.
+- The turn is read-only, so that catching up never changes what the user is catching up on.
+- The reply shape stays with `bottom-line-up-front`. This skill states only where a catch-up differs from it.
+
+## Sources
+
+- pstack's `ketchup` skill, by poteto, at commit b5e70a6cd5086d029e369b7c46c1852b396912a5: https://github.com/cursor/plugins/blob/b5e70a6cd5086d029e369b7c46c1852b396912a5/pstack/skills/ketchup/SKILL.md
+  - Rewritten instead of vendored, because the maintainer wanted another name, and because `ketchup` loads pstack's `bro` skill and draws charts with Cursor's `/visualize`, which neither harness has.
