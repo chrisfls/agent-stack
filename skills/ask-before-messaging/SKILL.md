@@ -5,14 +5,7 @@ description: Use when drafting or sending anything that people will read, such a
 
 # Ask before messaging
 
-## Writing
-
-- Lead with the outcome or what the reader must do. Do not restate their request, or list back what they asked for.
-  - "Done, it's available for testing on staging again."
-  - On a review comment: "Done in <short SHA>."
-- Add a sentence only for what went wrong, what differs from the request, or what the reader must still do.
-- Do not cite rule files, skills or private notes. The reader cannot open them, and the reason must stand on its own.
-- Copyedit the draft with `chrisfls-agent-stack:copyedit`.
+Write each draft as `chrisfls-agent-stack:know-your-audience` says.
 
 ## Approval
 

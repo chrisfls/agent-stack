@@ -1,0 +1,34 @@
+---
+name: know-your-audience
+description: Use when writing text that people other than the user will read, such as commit messages, pull request bodies, review replies, ticket comments, chat messages, docs, code comments or docstrings.
+---
+
+# Know your audience
+
+Write text that other people read for its reader and its destination. Replies to the user follow `chrisfls-agent-stack:bottom-line-up-front` instead.
+
+## Every destination
+
+- Lead with the outcome or what the reader must do. Do not restate their request, or list back what they asked for.
+- Add a sentence only for what went wrong, what differs from the request, or what the reader must still do.
+- Do not cite rule files, skills, private notes or local paths. The reader cannot open them, and the reason must stand on its own.
+- Write for the reader: their role, their team, whether they own the code.
+- When a team skill or a repository file sets rules for a destination, read it first. It wins over this skill.
+
+## Destinations
+
+| Destination | Shape | Correct with |
+|---|---|---|
+| Commit message | The project's subject format; the body says why | `unslop` |
+| Pull request title and body | The repository's template and guide | `hard-unslop` |
+| Review reply | "Done in <short SHA>" for an agreed fix; otherwise the disagreement and its reason, or the answer. Leave out what the diff shows. | `unslop` |
+| Ticket comment | The outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. | `unslop` |
+| Chat message, email | Short and plain, a line break where the thought changes, people named by handle | `hard-unslop` |
+| Docs | What the thing is and what the reader can do with it; one runnable example with its result; each fact on one page, linked from the others | `hard-unslop` |
+| Code comment, docstring | The reason, constraint or unit that the code cannot show, never what the code says | `unslop` |
+
+- Correct all text of a change once, just before it ships, with `chrisfls-agent-stack:unslop` or `chrisfls-agent-stack:hard-unslop` as its row says.
+  - Shipping: a commit, a push, a pull request, a message sent.
+  - Correct a message before showing the draft for approval.
+- Leave out code, quotes, generated and vendored files, and text written by someone other than the user or you.
+- Rush rule: use `unslop` wherever the table says `hard-unslop`.
