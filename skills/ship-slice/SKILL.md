@@ -14,7 +14,7 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
 4. Make the change, and prove it with the tests that cover it. When people can see it, unless in a rush, run the app and capture it.
 5. Commit and push as `chrisfls-agent-stack:keep-work-pushed` says.
 6. Without PR mode, go to step 10.
-7. Write the title and body as `chrisfls-agent-stack:know-your-audience` says. Open the pull request as a draft, or update the open one.
+7. Write the title and body as `chrisfls-agent-stack:know-your-audience` says. Open the pull request, or update the open one, as `chrisfls-agent-stack:ask-before-messaging` says.
    - T3 Code: `pull_request_create`, which links the thread to it.
    - Amp: `gh pr create --draft`.
 8. Read it back with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field.
@@ -23,5 +23,3 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
    - Amp: `gh pr checks <number> --watch`.
 10. Restack the branches above this one, as `restack` says.
 11. End with one line another thread can read: `Branch <name>, head <SHA>`, or `PR <full URL>, head <SHA>, checks <state>, reviews <state>`, then the next step.
-
-- Mark a pull request ready, or request reviews, only when the user asks.
