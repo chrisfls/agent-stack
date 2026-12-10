@@ -17,5 +17,8 @@ The project's own review rules win over this skill.
    - A bot that resolves its own threads after a fix: say nothing, unless you decline.
    - A bot that cannot read replies: say nothing.
    - Any other bot: reply with what changed, or why nothing did, then resolve.
-   - A person: find out who they are, such as their role, their team and whether they own the code, and write the reply for that reader. Draft it with `chrisfls-agent-stack:ask-before-messaging`. Resolve only an agreed fix, and leave disagreements and choices the reviewer may question open for them.
+   - A person: draft a reply only for what the diff does not show. Write one or two sentences for that reader, and get approval with `chrisfls-agent-stack:ask-before-messaging`.
+     - Not in the diff: a disagreement and its reason, an answer, a change made elsewhere.
+     - The reader: their role, their team, whether they own the code.
+   - Resolve a person's thread only for an agreed fix. Leave disagreements, and choices the reviewer may question, open for them.
 6. List the threads again, and report how many remain and whom each waits on.
