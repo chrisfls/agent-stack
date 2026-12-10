@@ -1,6 +1,6 @@
 ---
 name: ship-slice
-description: Use when taking a change from the request to a pushed branch, or to a pull request in PR mode.
+description: Use when taking a change from the request to a pushed branch, or to a pull request in PR mode, or when correcting the writing that a branch or its pull request adds.
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
@@ -15,9 +15,10 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
 3. Before changing code, write or update the documents the project asks for, as `agent-stack:know-your-audience` says for docs.
 4. Make the change, and prove it with the tests that cover it. When the change shows in the UI, unless in a hurry, run the app and take a screenshot or a recording.
    - Only a run of the changed code is proof. A passing build, code that compiles, or a subagent's report is not.
-5. Commit and push as `agent-stack:keep-work-pushed` says.
+5. Correct the text that the branch adds, in the lines of `git diff origin/<base>...HEAD`, as `agent-stack:know-your-audience` says. Then commit and push as `agent-stack:keep-work-pushed` says.
+   - Leave pushed commit messages as they are, because rewriting them needs a force-push. List the ones that need a fix.
 6. Without PR mode, go to step 11.
-7. Write the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-messaging` says.
+7. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-messaging` says.
 8. Read it back with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field.
 9. Wait for CI, as `agent-stack:harnesses` says. Fix the failures this branch causes, and push. Report the ones it does not cause.
 10. Restack the branches above this one, as `agent-stack:restack` says.
