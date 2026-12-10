@@ -10,16 +10,14 @@ Pick each agent's model and thinking from its job. Aim for the most value from t
 
 ## By job
 
-| Job | Model and thinking |
-|---|---|
-| Orchestrating other threads, or leading a long session | Opus, medium |
-| Architecture | Opus high, or Fable low for the hardest designs |
-| Most coding | Opus low, or Sonnet high |
-| Validation, such as checking a change or a claim | Haiku extra high when simple, Sonnet medium, or Opus low when complex |
-| Reviewing a draft message | Sonnet high |
-| Deciding in the user's place, when they are not to be asked | Opus high, or Fable low, medium or high as the decision gets more critical |
-| Large-volume research that needs little judgment | Haiku, the lowest thinking |
-| Anything else | Sonnet, medium |
+- Orchestrating other threads, or leading a long session: Opus, medium
+- Architecture: Opus high, or Fable low for the hardest designs
+- Most coding: Opus low, or Sonnet high
+- Validation, such as checking a change or a claim: Haiku extra high when simple, Sonnet medium, or Opus low when complex
+- Reviewing a draft message: Sonnet high
+- Deciding in the user's place, when they are not to be asked: Opus high, or Fable low, medium or high as the decision gets more critical
+- Large-volume research that needs little judgment: Haiku, the lowest thinking
+- Anything else: Sonnet, medium
 
 - Opus suits small to medium volume, and complex work that needs judgment across a long session.
 - Large volume: a whole repository or more, or open-ended logs, notes or web results.

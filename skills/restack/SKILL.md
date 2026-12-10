@@ -22,13 +22,9 @@ In a stack of pull requests, each pull request's base is the branch of the one b
    - Retarget a pull request as soon as the branch below it merges or is replaced, even when the stack is not idle.
    - Merge the branch below into a branch you are about to edit, even when the stack is not idle. The branches above that one still wait.
 3. For each branch above the change, lowest first, retarget its pull request and merge, by what happened to the branch below. Merge in a temporary worktree, so that no thread's checkout changes.
-
-   | The branch below | Base of the pull request above | Merge into the branch above |
-   |---|---|---|
-   | Got new commits | Stays the same | `origin/<branch below>` |
-   | Merged | The default branch | `origin/<default branch>` |
-   | Was replaced | The replacement | `origin/<replacement>` |
-
+   - The branch below got new commits: the base of the pull request above stays the same. Merge `origin/<branch below>` into the branch above.
+   - The branch below merged: the base of the pull request above becomes the default branch. Merge `origin/<default branch>` into the branch above.
+   - The branch below was replaced: the base of the pull request above becomes the replacement. Merge `origin/<replacement>` into the branch above.
    - When a merged branch was deleted, GitHub has often retargeted the pull request above already. Read its base before changing it with `gh pr edit <number> --base <branch>`.
    - `git worktree add --detach <dir> origin/<branch>`
 4. Merge with `git -c rerere.enabled=false merge <ref>`, so that an old conflict resolution is not reused unseen.

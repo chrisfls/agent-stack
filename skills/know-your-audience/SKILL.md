@@ -22,25 +22,23 @@ Write text that other people read for its reader and its destination. Replies to
 
 ## Destinations
 
-Correct all text of a change once, just before it ships, with `agent-stack:unslop` or `agent-stack:hard-unslop`, as its row below says.
+Correct all text of a change once, just before it ships, with `agent-stack:unslop` or `agent-stack:hard-unslop`, as its item below says.
 
 - Shipping: a commit, a push, a pull request, a message sent.
 - Correct a message before showing the draft for approval.
 
-| Destination | Shape | Correct with |
-|---|---|---|
-| Commit message | The project's subject format; the body says why | `unslop` |
-| Pull request title and body | The repository's template and guide | `hard-unslop` |
-| Review reply | "Done in <short SHA>" for an agreed fix; otherwise the disagreement and its reason, or the answer. Leave out what the diff shows. | `unslop` |
-| Ticket comment | The outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. | `unslop` |
-| Chat message, email | Short and plain, a line break where the thought changes, people named by handle | `hard-unslop` |
-| Docs | "Docs" below | `hard-unslop` |
-| Code comment, docstring | The reason, constraint or unit that the code cannot show, not a restatement of the code | `unslop` |
+- Commit message: shape is the project's subject format, and the body says why. Correct with `unslop`.
+- Pull request title and body: shape is the repository's template and guide. Correct with `hard-unslop`.
+- Review reply: shape is "Done in <short SHA>" for an agreed fix; otherwise the disagreement and its reason, or the answer. Leave out what the diff shows. Correct with `unslop`.
+- Ticket comment: shape is the outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. Correct with `unslop`.
+- Chat message, email: shape is short and plain, a line break where the thought changes, people named by handle. Correct with `hard-unslop`.
+- Docs: shape is "Docs" below. Correct with `hard-unslop`.
+- Code comment, docstring: shape is the reason, constraint or unit that the code cannot show, not a restatement of the code. Correct with `unslop`.
 
 - Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
 - Fragments are fine in commit subjects, pull request titles, headings and tables.
 - Keep emoji that a repository template requires.
-- Hurry rule: use `unslop` wherever the table says `hard-unslop`.
+- Hurry rule: use `unslop` wherever the list says `hard-unslop`.
 
 ## Docs
 

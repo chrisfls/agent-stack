@@ -14,12 +14,10 @@ Report the state of the user's pull requests and tickets, and the feedback that 
 
 The user, or the skill that runs this one, can name a scope. Without one, read every scope.
 
-| Scope | What it reads |
-|---|---|
-| `ticket` | Each ticket's state, and its comments that wait on the user |
-| `pr` | Each pull request's state, and its feedback from people and bots that waits on the user |
-| `pr-humans` | The same, with feedback from people only |
-| `pr-bots` | The same, with feedback from bots only |
+- `ticket`: reads each ticket's state, and its comments that wait on the user
+- `pr`: reads each pull request's state, and its feedback from people and bots that waits on the user
+- `pr-humans`: the same, with feedback from people only
+- `pr-bots`: the same, with feedback from bots only
 
 - `status-report pr-bots 1234`
 
