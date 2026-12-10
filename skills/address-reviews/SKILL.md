@@ -19,5 +19,6 @@ The project's own review rules win over this skill.
    - A bot that cannot read replies: say nothing.
    - Any other bot: reply with what changed, or why nothing did, then resolve.
    - A person: reply as `agent-stack:know-your-audience` says for a review reply, and get approval as `agent-stack:ask-before-messaging` says.
-   - After the reply is posted, resolve a person's thread when your fix does 76% to 100% of what they asked. Leave the rest open for them.
+   - Resolve a person's thread once a fix that does what they asked is pushed.
+   - When you disagree, or your fix differs from what they asked, reply and leave the thread open, because the reviewer decides whether your reason holds.
 5. List it again, and report how many threads remain and whom each waits on.
