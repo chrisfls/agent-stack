@@ -7,6 +7,6 @@ description: Use when writing or changing code, when a test fails or code behave
 
 When one of these situations comes up, read its skill and follow it.
 
-- `chrisfls-agent-stack:no-gold-plating`: when writing or changing code. Build the smallest change that solves the problem, without breaking the project's standards.
+- `chrisfls-agent-stack:no-gold-plating`: when writing or changing code. Build the smallest change that solves the problem, within the project's standards. Say so when a simpler approach exists, and ask before changing behavior nobody asked for.
 - `chrisfls-agent-stack:no-guesswork`: when a test fails, a bug is reported, or code behaves unexpectedly. Find the cause from evidence before changing code.
 - `chrisfls-agent-stack:stop-digging`: when two attempts based on the same idea have failed. Test the idea before a third attempt.
