@@ -49,7 +49,7 @@ Rules for every skill:
   - A knowledge skill about one subject can take the subject's name, such as `incidents`.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
-- An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
+- An entry skill can route to the rest of its plugin with a generated index. Put a `<!-- skill-index:start -->` line and a `<!-- skill-index:end -->` line in it, and run `scripts/skill-index.sh <plugin root>` to fill the space between them with every other skill's qualified name and description. Never edit that list by hand, because the script overwrites it. Rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index that is out of date.
   - The engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, stay listed while they are few. Once they grow past about six, move them behind an entry skill named `engineering-rules-of-thumb`.
 - Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
 
@@ -83,19 +83,19 @@ Both harnesses must behave the same way. They do not need to use the same mechan
 
 - Every `SKILL.md` must work in both. Only `name` and `description` are required.
 - Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
-- `disable-model-invocation: true` hides a skill in both harnesses: the model never picks it on its own. Users call it by name, and other skills name it by its qualified name, `chrisfls-agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name, and adds a command palette entry for each one.
+- `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Users call it by name, and other skills name it by its qualified name, `chrisfls-agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name, and adds a command palette entry for each one.
 - Do not depend on Claude Code's `` !`command` `` syntax. Tell the agent to run the script instead.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.
 - An add-on plugin gets the same adapter with `scripts/install-adapter.sh <add-on root>`, which copies it unchanged. After changing `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` or `scripts/session-context.sh`, rerun it in each add-on. `--check` reports copies that are out of date.
-- When a skill hands work to a subagent, it gives the worker everything it needs in the prompt, including the path of any worker instructions. Never put main-agent-only behavior in a file that subagents also load.
-- Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in a local orb, never directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
+- When a skill hands work to a subagent, it gives the worker everything it needs in the prompt, including the path of any worker instructions. Never put main-agent-only behavior in a file that subagents also load, because they would follow it too.
+- Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in a local orb, not directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
 
 ## Versioning paranoia
 
 Commit and push as often as possible, so that no work exists only in one checkout.
 
 - Commit each step as soon as it works, even a small one, and push right after each commit.
-- Never leave work uncommitted or unpushed at the end of a task, or before a risky operation.
+- Commit and push all work before a task ends, and before a risky operation.
 - Keep each commit to one change, so that it is easy to review and to revert.
 - `scripts/check-sync.sh` enforces this at the end of each turn. It runs from a Claude Code Stop hook in `.claude/settings.json` and from an Amp plugin in `.amp/plugins/`. It sends the agent back once when the repository or any submodule has uncommitted, unpushed or unpulled commits, a detached HEAD, or a submodule commit its parent has not recorded. A repository that vendors this one adds the same two files, pointing at this script.
 

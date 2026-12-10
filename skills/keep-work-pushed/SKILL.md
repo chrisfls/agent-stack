@@ -8,7 +8,7 @@ description: Use when you change files in a Git repository.
 Treat every unpushed change as already lost. A checkout can vanish at any moment, and nobody can recover work that lived only there. Losing the user's work is the worst outcome of a session.
 
 - Commit each step as soon as it works, and push right after each commit.
-- Never end a turn with uncommitted or unpushed changes.
+- End every turn with all changes committed and pushed.
 - Commit and push before any risky operation.
   - Risky operations: a rebase, a reset, a large refactor.
 - Commit on the current branch. On the default branch, create a branch first, unless the project's instructions say to work there.

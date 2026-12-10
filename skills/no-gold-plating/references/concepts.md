@@ -5,7 +5,7 @@
 Each feature, option or layer costs effort to build, delays what is needed, and has to be carried and repaired afterwards. Many carefully chosen features turn out not to help at all.
 
 - [Gold plating](https://en.wikipedia.org/wiki/Gold_plating_(project_management)): work past the requirement that nobody asked for.
-- [You aren't gonna need it](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it), and Martin Fowler's [Yagni](https://martinfowler.com/bliki/Yagni.html) on the costs of building, delay, carry and repair. YAGNI never excuses poor code: it works only alongside tests and refactoring.
+- [You aren't gonna need it](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it), and Martin Fowler's [Yagni](https://martinfowler.com/bliki/Yagni.html) on the costs of building, delay, carry and repair. YAGNI does not excuse poor code: it works only alongside tests and refactoring.
 - [Scope creep](https://en.wikipedia.org/wiki/Scope_creep) and [second-system effect](https://en.wikipedia.org/wiki/Second-system_effect): additions that pile up once the first version works.
 
 ## Fallbacks hide failures
