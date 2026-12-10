@@ -37,3 +37,4 @@ Write each draft as `agent-stack:know-your-audience` says.
 - Open a pull request as a draft.
 - Take an action that notifies people only when the user asks.
   - Marking a pull request ready, requesting reviews, changing a ticket's state or assignee.
+- Before requesting reviews, leave out the reviewers that `agent-stack:no-review-nagging` names.
