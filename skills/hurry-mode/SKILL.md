@@ -8,7 +8,7 @@ metadata:
 
 # Hurry mode
 
-Hurry mode trades slow checks for speed. It starts off, and lasts until the end of the conversation. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
+Hurry mode trades slow checks for speed. It starts off, and lasts until the end of the conversation. Calling this skill turns it on when it is off, and off when it is on, except that it stays off while `agent-stack:autonomous-mode` is on. Tell the user which it is now.
 
 While it is on:
 

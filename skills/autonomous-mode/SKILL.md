@@ -1,0 +1,24 @@
+---
+name: autonomous-mode
+description: Use when the user turns autonomous mode on or off.
+disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
+---
+
+# Autonomous mode
+
+Autonomous mode lets the agent finish a task without the user, and keeps it from harm that no later step can undo. It starts off, and lasts until the end of the conversation. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
+
+While it is on:
+
+- Turn `agent-stack:hurry-mode` off.
+- Write data only to databases on this machine, and change or delete data only in local test databases. Change no data anywhere else, such as a staging database or another person's sandbox.
+  - Deploying to staging at the end is the one exception, for the data that the deploy itself changes, such as its migrations.
+- Before each push, run every check that CI runs, on this machine, and fix what fails.
+- Deploy to a staging environment only when all the work is done and CI passes on every branch, as `agent-stack:harnesses` says for waiting on CI.
+- Ask the user nothing. Where you would ask, ask an agent instead, sized as `agent-stack:right-size-agents` says for deciding in the user's place. Give it the question, the options and what each risks, and follow its answer.
+- Skip each step that needs the user's approval, such as sending a message or deleting something, and keep working.
+- Finish with the work ready for the user to try, in a test app they can open or in the staging environment that fits it best.
+- End with a report of the decisions that agents made, the steps you skipped for approval, and where to try the work.
+- Tell each subagent or thread you start that autonomous mode is on.
