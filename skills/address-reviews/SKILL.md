@@ -13,6 +13,7 @@ The project's own review rules win over this skill.
    - The rest: `gh pr view <number> --json comments,reviews`.
 2. Skip a thread whose last comment is yours or the user's. It waits on the reviewer.
 3. Decide each remaining item on its merits: agree, disagree, or answer a question. Who wrote it does not change the decision.
+   - Agree that something breaks only when you can show a path that reaches the failure. A preference is not a bug.
 4. Fix what you agree with, and push with `chrisfls-agent-stack:keep-work-pushed`.
 5. Answer by author. A reply about a fix names the commit that made it.
    - A bot that resolves its own threads after a fix: say nothing, unless you decline.

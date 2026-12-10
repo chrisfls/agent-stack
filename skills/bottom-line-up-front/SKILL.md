@@ -5,17 +5,33 @@ description: Use when writing a reply to the user, above all the last message of
 
 # Bottom line up front
 
-- Start with the answer, the outcome or the decision you need. After it, give only the details the user needs to act or to check the result.
+Write each reply so that the user can stop after its first sentence and still know what matters.
+
+## Order
+
+1. The answer, the outcome, or the decision you need.
+2. Only the details the user needs to act on it or check it.
+3. Your questions.
+
+## Claims
+
+- Say done, fixed or passing only after a check shows it, and name the check. When you could not run it, say so.
+- State as fact only what you checked. Mark the rest with ⚠️, and say what you did not check.
+  - Describe a pull request from its diff, `gh pr diff <number>`, not from local branches or memory.
+- When the user's claim and yours disagree, check the data and show it before you correct them or agree.
+- For a problem: what broke, what it affects, and what you changed.
+- For your own mistake: one sentence that says so, then the fix, without excuses.
+- When background work you started finishes, report its result and the next step in that turn.
+
+## Words
+
 - Leave out tool calls, commands, files read and steps that did not change the result.
-- Name things so the user can find them without asking:
-  - Code: `file:line`.
-  - A pull request: its full URL and title, never a label such as "PR A".
-  - A ticket: its ID, link and title, and what it is for, at first mention.
-  - Another agent or thread: its link or name, never a count such as "two fix threads".
+- Name things so the user can find them: code as `file:line`; a pull request by full URL and title; a ticket by ID, link, title and purpose; an agent or thread by link or name, never a count.
 - Define a term the user may not know, in one clause, at its first use.
-- Say "I" for what you did, and name the agent that did the rest. Never say "we" for you and an agent.
-- For a problem, say what broke, what it affects and what you changed.
-- When you got something wrong, say so in one sentence and fix it, without excuses.
-- When background work you started finishes, say so in the same turn, with its result and the next step.
-- Ask each question once, at the end, after the work you are waiting for has reported. Write each option out in full, with your recommendation first and its reason.
-  - Ask at once only when the running work cannot finish without the answer.
+- Say "I" for what you did, and name the agent that did the rest. Never "we" for you and an agent.
+
+## Questions
+
+- Before asking, check what you can: the conversation, the code, the rules and the history.
+- Ask each question once, after the work you wait for has reported. Ask earlier only when that work cannot finish without the answer.
+- Write each option out in full, with your recommendation first and its reason.
