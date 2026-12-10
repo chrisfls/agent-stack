@@ -1,6 +1,6 @@
 ---
 name: harnesses
-description: Use when a step needs a harness's own tool, such as starting an agent or a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, or running the app for the user to try.
+description: Use when a step needs a harness's own tool, such as starting an agent or a thread, naming a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, or running the app for the user to try.
 disable-model-invocation: true
 user-invocable: false
 ---
@@ -11,7 +11,7 @@ The stack supports three harnesses. Your system prompt names yours.
 
 - Amp: Amp's terminal, editor extension or web app. Each thread runs in an orb or on a runner, as "Amp's orbs and runners" says.
 - Claude Code: Claude Code's terminal or desktop app.
-- Claude Code in T3 Code: T3 Code's desktop app, which runs Claude Code sessions as threads, each in a project folder or a worktree. Its own tools start with `t3_` or `mcp__t3-code__`.
+- Claude Code in T3 Code: T3 Code's desktop app, which runs Claude Code sessions as threads, each in a project folder or a worktree. Its own tools start with `t3_` or `mcp__t3-code__`. Keep its threads tidy, as "T3 Code's threads" says.
 
 ## Operations
 
@@ -35,7 +35,7 @@ Follow your harness's entry. Claude Code in T3 Code follows the Claude Code entr
 - Amp, in an orb: create the branch in the orb's checkout, because no other thread uses it.
 - Amp, on a runner: `git worktree add`, then work there.
 - Claude Code: `EnterWorktree`.
-- Claude Code in T3 Code: `t3_worktree_handoff` with a `continuationPrompt` that says what to do next, as the last call of the turn, because the move ends this session.
+- Claude Code in T3 Code: `EnterWorktree`, as in Claude Code, so that the thread stays on the repository. Use `t3_worktree_handoff` only when the user asks to move the thread itself.
 
 ### Hand work to another thread
 
@@ -48,6 +48,11 @@ Follow your harness's entry. Claude Code in T3 Code follows the Claude Code entr
 - Amp: `amp threads search <ticket or branch>`, then `amp threads markdown <thread>`. Read a thread whose link you have with Amp's Read Thread tool.
 - Claude Code: search the session transcripts under `~/.claude/projects/` for it.
 - Claude Code in T3 Code: `t3_thread_search`, then `t3_thread_read`.
+
+### Name this thread after the ticket
+
+- Amp and Claude Code: no step, because they name their threads themselves.
+- Claude Code in T3 Code: `t3_thread_update`, with the title `<ticket ID> <ticket title>`.
 
 ### Open a pull request
 
@@ -65,6 +70,14 @@ Follow your harness's entry. Claude Code in T3 Code follows the Claude Code entr
 
 - Amp, in an orb: a portal, as "Amp's portals" says.
 - Amp on a runner, Claude Code, and Claude Code in T3 Code: start it on this machine, and give the user its local URL.
+
+## T3 Code's threads
+
+Each thread is one chat in the user's sidebar, with its subagents inside it. A thread per branch or pull request of a stack fills the sidebar.
+
+- Keep one thread per ticket, on the repository's own checkout, not on a worktree.
+- Work on each branch in a worktree all the same: from this thread with `EnterWorktree`, or through subagents with their own worktrees.
+- Start a new top-level thread, or move this thread to a worktree, only when the user asks.
 
 ## Amp's orbs and runners
 
