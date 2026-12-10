@@ -10,6 +10,8 @@ Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 
 - Build the smallest change that solves the problem.
 - When a simpler approach than the one asked for exists, say so before building.
+- Do not propose again an approach the user rejected, unless they bring it back.
+- Ask before changing behavior that the request does not set. Silence or "I don't know" is not approval.
 - When the scope grows, build the smallest version of each addition too.
 - Minimal never means sloppy. Never use an anti-pattern, or break the project's coding standards, to save effort.
   - Anti-patterns: logic copied a third time, swallowed errors, hard-coded values that belong in configuration, dead code, skipped tests.
