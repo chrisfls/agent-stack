@@ -29,7 +29,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 
 - Commit message: shape is the project's subject format, and the body says why. Correct with `unslop`.
 - Pull request title and body: shape is the repository's template and guide. Correct with `hard-unslop`.
-- Review reply: shape is "Done in <short SHA>" for an agreed fix; otherwise the disagreement and its reason, or the answer. Leave out what the diff shows. Correct with `unslop`.
+- Review reply: shape is "Done in <short SHA>" for an agreed fix, then what differs from what the reviewer asked, when anything does; otherwise the disagreement and its reason, or the answer. Leave out what the diff shows. Correct with `unslop`.
 - Ticket comment: shape is the outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. Correct with `unslop`.
 - Chat message, email: shape is short and plain, a line break where the thought changes, people named by handle. Correct with `hard-unslop`.
 - Docs: shape is "Docs" below. Correct with `hard-unslop`.
