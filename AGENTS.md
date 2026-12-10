@@ -61,6 +61,7 @@ Rules for every skill:
   - A knowledge skill about one subject can take the subject's name, such as `incidents`.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 - When a knowledge skill grows past about 100 lines, split it into files under its `references/` folder. In `SKILL.md`, say when to read each file. Never make a reference file a skill of its own.
+- In a workflow skill, move the steps that only some runs reach, such as one side of a condition, into a reference file that the step names. An agent reads every line of `SKILL.md`, while most runs never need those steps.
 - Never link a page to read in a skill or its reference files. Write what the agent needs into them instead, in your own words. An agent may fetch a link, which costs time and tokens and can fail.
   - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.
   - An address the agent acts on is not a link to read: a service's host, an API endpoint, a form to open.
