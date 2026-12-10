@@ -1,6 +1,7 @@
 ---
 name: know-your-audience
 description: Use when writing text that people other than the user will read, such as commit messages, pull request bodies, review replies, ticket comments, chat messages, docs, code comments or docstrings.
+disable-model-invocation: true
 ---
 
 # Know your audience
