@@ -10,7 +10,7 @@ Treat every unpushed change as already lost.
 
 - Commit each step as soon as it works, and push right after each commit.
 - Write each commit message as `agent-stack:know-your-audience` says.
-- End every turn with all changes committed and pushed.
+- End every turn with all changes committed and pushed, even when the work waits on the user's answer to a question. Say in your reply what waits on that answer.
 - Commit and push before any risky operation.
   - Risky operations: a rebase, a reset, a large refactor.
 - Commit on the current branch. On the default branch, or a branch that deploys when pushed, create a branch from the default branch first, unless the project's instructions say to work there.
