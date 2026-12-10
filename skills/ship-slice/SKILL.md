@@ -1,6 +1,6 @@
 ---
 name: ship-slice
-description: Use when taking a change from the request to a pushed branch, or to a pull request in PR mode, or when correcting the writing that a branch or its pull request adds.
+description: Use when taking a change from the request to a pushed branch, or to a pull request with the `pr` flag, or when correcting the writing that a branch or its pull request adds.
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
@@ -8,7 +8,7 @@ metadata:
 
 # Ship slice
 
-A slice is the part of a ticket, or of a change with no ticket, that one branch and its pull request hold. Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only in PR mode: when the user asks for a pull request in this call, or your brief does.
+A slice is the part of a ticket, or of a change with no ticket, that one branch and its pull request hold. Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only with the `pr` flag, which the user passes, such as `ship-slice pr`, or your brief sets.
 
 1. Find where the work stopped, as `agent-stack:pick-up-where-you-left-off` says, and continue from the first step not done. Ask the user only about product behavior they leave open.
    - When the branch's pull request is open, address its feedback first, with `agent-stack:address-reviews`.
@@ -18,7 +18,7 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
    - Only a run of the changed code is proof. A passing build, code that compiles, or a subagent's report is not.
 5. Correct the text that the branch adds, in the lines of `git diff origin/<base>...HEAD`, as `agent-stack:know-your-audience` says. Then commit and push as `agent-stack:keep-work-pushed` says.
    - Leave pushed commit messages as they are, because rewriting them needs a force-push. List the ones that need a fix.
-6. Without PR mode, go to step 11.
+6. Without the `pr` flag, go to step 11.
 7. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-messaging` says.
 8. Read it back with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field.
 9. Wait for CI, as `agent-stack:harnesses` says. Fix the failures this branch causes, and push. Report the ones it does not cause.
