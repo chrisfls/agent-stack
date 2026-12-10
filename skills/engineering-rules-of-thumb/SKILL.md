@@ -10,7 +10,7 @@ When one of these situations comes up, read its skill and follow it.
 - `agent-stack:no-gold-plating`: when writing or changing code.
 - `agent-stack:no-guesswork`: when a test fails, a bug is reported, or code behaves unexpectedly.
 - `agent-stack:stop-digging`: when two attempts based on the same idea have failed.
-- `agent-stack:principle-test-behavior-not-implementation`: when writing or changing a test.
+- `agent-stack:test-behavior-not-implementation`: when writing, changing or keeping a test.
 - `agent-stack:why`: when asked why code or a design was built the way it is.
 - `agent-stack:blast-radius`: when checking what a change could break outside its diff. Skip its `arena` step, because this plugin does not include `arena`.
 - `agent-stack:benchmark-checklist`: when measuring performance, or before reporting a speedup or a regression.
