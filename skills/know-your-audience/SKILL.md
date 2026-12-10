@@ -1,6 +1,6 @@
 ---
 name: know-your-audience
-description: Use when writing text that people other than the user will read, such as commit messages, pull request bodies, review replies, ticket comments, chat messages, docs, code comments or docstrings.
+description: Use when writing text that people other than the user will read, such as commit messages, pull request bodies, review replies, ticket comments, chat messages, docs, code comments, docstrings, or instructions for agents.
 disable-model-invocation: true
 user-invocable: false
 ---
@@ -35,6 +35,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 - Docs: shape is "Docs" below. Correct with `hard-unslop`.
 - Code comment, docstring: shape is the reason, constraint or unit that the code cannot show, not a restatement of the code. Correct with `unslop`.
   - When a comment would explain a surprise in code you wrote, rename or restructure the code instead, so that it needs no comment.
+- Agent instructions: an agent instruction file, a skill, a prompt, a subagent's brief. Shape is short rules, one per line, with everything the agent needs to act and nothing it would do anyway. Correct the committed ones with `unslop`.
 
 - Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
 - Fragments are fine in commit subjects, pull request titles, headings and tables.
