@@ -1,6 +1,6 @@
 ---
 name: ask-before-messaging
-description: Use when drafting or sending a message to people, such as a chat message, email, ticket or pull request comment, review, post or reaction.
+description: Use when drafting or sending a message to people, such as a chat message, email, ticket or pull request comment, review, post or reaction, or when taking an action that notifies people.
 user-invocable: false
 ---
 
@@ -34,4 +34,6 @@ Write each draft as `agent-stack:know-your-audience` says.
 - When no tool can add a reaction, tell the user in one line to add it in the app, with the link to the message.
 - React on GitHub with 👍, because it has no ✅ reaction.
   - `gh api -X POST repos/<owner>/<repo>/issues/comments/<id>/reactions -f content='+1'`, or `pulls/comments/<id>/reactions` for a review comment.
-- Open a pull request as a draft. Mark it ready or request reviews only when the user asks, because both notify people.
+- Open a pull request as a draft.
+- Take an action that notifies people only when the user asks.
+  - Marking a pull request ready, requesting reviews, changing a ticket's state or assignee.

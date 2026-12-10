@@ -14,5 +14,5 @@ The team's own rules for its issue tracker win over this skill.
 2. Decide each one on its merits, as `agent-stack:address-reviews` says.
 3. Do the work. For code, push with `agent-stack:keep-work-pushed`.
 4. Answer each in its thread, where the tracker has threads, with a reply or a reaction, as `agent-stack:know-your-audience` says for a ticket comment, and get approval as `agent-stack:ask-before-messaging` says.
-5. Change the ticket's state or assignee only when the user asks, because both notify people.
+5. Change the ticket's state or assignee only as `agent-stack:ask-before-messaging` says.
 6. Report each comment you answered and each you left, and whom it waits on.
