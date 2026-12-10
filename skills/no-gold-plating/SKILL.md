@@ -22,6 +22,8 @@ Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
   - `git log -L`, `git blame`, and the tests that cover it.
 - Add a fallback only when a requirement needs it.
   - Fallbacks: defaults for missing data, retries, legacy code paths, compatibility shims.
+- Validate data where it enters the system, then trust it inside, without repeating the checks.
+  - Entry points: a request handler, a file parser, a message consumer.
 - In code deployed nowhere, break backwards compatibility instead of preserving it. Change every caller, and delete the old path in the same change.
 - In code that runs only in test or staging environments, break it the same way, and fix those environments in the same change.
   - Fixes: a data migration, a data reset, updated configuration.
