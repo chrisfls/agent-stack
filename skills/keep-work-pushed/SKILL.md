@@ -17,6 +17,10 @@ Treat every unpushed change as already lost.
 - Force-push only when the user asks.
 - Delete a remote branch only when the user asks for that, or for its replacement, because deleting it closes its pull request.
 - Before deleting a tracked file, commit its uncommitted changes, so that Git keeps them.
+- Before deleting anything that no Git remote holds, ask the user, unless they asked for that deletion.
+  - Untracked files, a stash, a branch no remote has, a local database, files outside a repository.
+- Content that can be rebuilt needs no question.
+  - Caches, build output, installed dependencies.
 - Never commit secrets.
 - Before your final reply, run `../../scripts/check-sync.sh --fetch` from this skill's folder, and fix everything it reports.
 - When a push fails, say so at the top of your reply, with the error.
