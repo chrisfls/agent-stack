@@ -1,6 +1,9 @@
 ---
 name: restack
 description: Use when a branch in a stack of pull requests gets new commits, merges or is replaced, or when the user asks to restack.
+disable-model-invocation: true
+metadata:
+  index: engineering-rules-of-thumb
 ---
 
 # Restack

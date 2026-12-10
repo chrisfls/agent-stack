@@ -39,8 +39,8 @@ Each fact lives in one place, and everything else points at it. A copy drifts fr
 
 Every skill is one of two types. Keep each skill to one type.
 
-- Knowledge: context the agent needs, such as a convention or how a system works. It has no steps.
-- Workflow: numbered steps that the agent follows in order. When a step needs context, it names the knowledge skill or reference file that has it, instead of repeating it.
+- Knowledge: what the agent needs to know, such as a principle, a convention or how a system works. It has no steps. Give it one responsibility, one subject or one principle, so that a workflow loads only what its step needs.
+- Workflow: numbered steps that the agent follows in order. It holds the order of the work, not the knowledge. When a step needs context, it names the knowledge skill or reference file that has it, so that the agent loads it at that step, instead of repeating it.
 
 Rules for every skill:
 
@@ -52,12 +52,14 @@ Rules for every skill:
 - Add a rule only for a failure that agents have shown, and name that failure in the commit message.
 - Give a rule its reason or its scope when the agent could misapply it. Write "never" only for a true absolute, because current models read it as one.
 - Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
-- Set `disable-model-invocation: true`, so that the skill costs no context until it is loaded. Leave a skill listed only when the agent must find it without being told. A hidden skill still needs a trigger: the user calls it by name, or another skill or the bootstrap names it.
+- Give each skill the narrowest visibility that still lets it be found. Most skills are hidden.
+  - Hidden, the default: `disable-model-invocation: true` and `user-invocable: false`. It costs no context until it is loaded, and an index skill, another skill or the bootstrap names it.
+  - Command: only `disable-model-invocation: true`, for a workflow or a toggle that the user would start by hand, such as `ship-task` or `hurry-mode`.
+  - Listed: only `user-invocable: false`, for a skill of general use that the agent must load from the context at any time, without being told, such as `keep-work-pushed`, or an index skill.
 - Name a skill that the user calls as a command with a short imperative phrase that is quick to type.
   - Good: `settle-names`, `sync-thoughts`.
   - A toggle ends in `-mode`, such as `hurry-mode`.
   - A stronger variant of another command keeps that command's name, with a prefix, such as `hard-unslop`.
-  - A listed skill that users also call keeps a command name, and its `description` names both triggers, such as `restack`.
 - Name any other skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
   - Good: `no-gold-plating`, `keep-work-pushed`, `naming-things`.
   - Avoid acronyms and generic labels, such as `mvp-code`.
@@ -131,8 +133,8 @@ Every harness must behave the same way. They do not need to use the same mechani
   - An add-on may name a harness in a sub-bullet for its own facts that differ by harness, such as which MCP server reaches a service.
 - Every `SKILL.md` must work in every harness. Only `name` and `description` are required.
 - Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
-- `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Users call it by name, and other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
-- Users can call every skill, hidden or listed, as a command. Claude Code offers `/<plugin>:<name>` for each one, and the Amp adapter adds a command palette entry for each one.
+- `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
+- Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
 - A plugin's `session-context.md`, when it exists, starts every session: Claude Code's SessionStart hook prints it, and the Amp adapter adds it to the first message of each thread. Keep it to a few lines, for behavior that must hold from the first turn, such as a mode that starts on.
 - Do not depend on Claude Code's `` !`command` `` syntax. Tell the agent to run the script instead.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.

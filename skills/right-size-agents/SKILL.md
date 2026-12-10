@@ -1,6 +1,7 @@
 ---
 name: right-size-agents
 description: Use when starting a subagent or handing work to another agent.
+user-invocable: false
 ---
 
 # Right-size agents

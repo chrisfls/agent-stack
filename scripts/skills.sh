@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# List the plugin's skills, one per line: name, a tab, then "hidden" or "listed".
-# A skill is hidden when its frontmatter sets `disable-model-invocation: true`.
+# List the plugin's skills, one per line: name, "hidden" or "listed", then "command" or "none",
+# separated by tabs. A skill is hidden when its frontmatter sets `disable-model-invocation: true`,
+# and is a command unless it sets `user-invocable: false`.
 # Exits 1 when a skill has no frontmatter, or its `name` differs from its folder name.
 # Reads no environment variables.
 set -euo pipefail
@@ -17,10 +18,9 @@ for file in "$root"/skills/*/SKILL.md; do
   if [[ "$name" != "$dir" ]]; then
     echo "skills: $dir/SKILL.md is named '$name', not '$dir'" >&2; status=1; continue
   fi
-  if grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$frontmatter"; then
-    printf '%s\thidden\n' "$name"
-  else
-    printf '%s\tlisted\n' "$name"
-  fi
+  visibility=listed command=command
+  grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$frontmatter" && visibility=hidden
+  grep -Eq '^user-invocable:[[:space:]]*false[[:space:]]*$' <<<"$frontmatter" && command=none
+  printf '%s\t%s\t%s\n' "$name" "$visibility" "$command"
 done
 exit "$status"

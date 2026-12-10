@@ -1,6 +1,7 @@
 ---
 name: straight-answers
 description: Use when writing a reply to the user, above all the last message of a turn, or when the user turns TL;DR summaries on or off.
+user-invocable: false
 ---
 
 # Straight answers

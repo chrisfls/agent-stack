@@ -2,6 +2,7 @@
 name: no-gold-plating
 description: Use when writing or changing code.
 disable-model-invocation: true
+user-invocable: false
 metadata:
   index: engineering-rules-of-thumb
 ---

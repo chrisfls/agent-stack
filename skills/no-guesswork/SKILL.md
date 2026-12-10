@@ -2,6 +2,7 @@
 name: no-guesswork
 description: Use when a test fails, a bug is reported, or code behaves unexpectedly.
 disable-model-invocation: true
+user-invocable: false
 metadata:
   index: engineering-rules-of-thumb
 ---

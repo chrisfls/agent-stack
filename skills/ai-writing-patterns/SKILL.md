@@ -2,6 +2,7 @@
 name: ai-writing-patterns
 description: Use when correcting or reviewing AI writing patterns in prose. Lists the patterns that make text read as machine-written, and when each one is fine.
 disable-model-invocation: true
+user-invocable: false
 ---
 
 # AI writing patterns

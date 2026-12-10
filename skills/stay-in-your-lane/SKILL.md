@@ -1,6 +1,7 @@
 ---
 name: stay-in-your-lane
 description: Use when starting a task, or when work touches a branch or checkout other than your own.
+user-invocable: false
 ---
 
 # Stay in your lane

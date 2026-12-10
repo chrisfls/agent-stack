@@ -1,6 +1,7 @@
 ---
 name: naming-things
 description: Use when naming anything, such as a file, skill, function, branch or concept.
+user-invocable: false
 ---
 
 # Naming things

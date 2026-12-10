@@ -1,6 +1,7 @@
 ---
 name: ask-before-messaging
 description: Use when drafting or sending a message to people, such as a chat message, email, ticket or pull request comment, review, post or reaction.
+user-invocable: false
 ---
 
 # Ask before messaging

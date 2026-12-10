@@ -1,6 +1,7 @@
 ---
 name: engineering-rules-of-thumb
 description: Use {{triggers}}.
+user-invocable: false
 ---
 
 # Engineering rules of thumb
