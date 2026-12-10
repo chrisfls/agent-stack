@@ -35,6 +35,10 @@ Every skill is one of two types. Keep each skill to one type.
 Rules for every skill:
 
 - Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway.
+- Write skills in plain Markdown, without decoration, because agents follow the text the same without it and it costs tokens.
+  - Use headings, lists, code, and tables for data.
+  - Leave out bold, italics, emoji, callouts and horizontal rules.
+  - A marker that the skill defines is fine, such as ⚠️ for an inference.
 - Add a rule only for a failure that agents have shown, and name that failure in the commit message.
 - Give a rule its reason or its scope when the agent could misapply it. Write "never" only for a true absolute, because current models read it as one.
 - Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
