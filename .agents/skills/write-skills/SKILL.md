@@ -1,0 +1,94 @@
+---
+name: write-skills
+description: Use when creating, renaming, splitting or changing a skill, its description, its references, an index skill or a template, or when marking a check for hurry mode.
+---
+
+# Write skills
+
+## Types
+
+Every skill is one of two types. Keep each skill to one type.
+
+- Knowledge: what the agent needs to know, such as a principle, a convention or how a system works. It has no steps. Give it one responsibility, one subject or one principle, so that a workflow loads only what its step needs.
+- Workflow: numbered steps that the agent follows in order. It holds the order of the work, not the knowledge. When a step needs context, it names the knowledge skill or reference file that has it, so that the agent loads it at that step, instead of repeating it.
+
+## Rules for every skill
+
+- Write short, unambiguous rules, one per line, in as few words as possible. Leave out anything the agent would do anyway, or that the harness's own prompt already says, because instructions the agent does not need lower its success and raise its cost.
+- Write skills in plain Markdown, without decoration, because agents follow the text the same without it and it costs tokens.
+  - Use headings, lists and code.
+  - Leave out tables, bold, italics, emoji, callouts and horizontal rules. Write each row of a table as a list item instead, with its key first.
+  - A marker that the skill defines is fine, such as ⚠️ for an inference.
+- Add a rule only for a failure that agents have shown, and name that failure in the commit message.
+- Give a rule its reason or its scope when the agent could misapply it. Write "never" only for a true absolute, because current models read it as one.
+- Keep examples out of the rule's sentence. Put them in sub-bullets under the rule they illustrate. The `description` is the exception, because the trigger needs them.
+
+## Visibility
+
+Give each skill the narrowest visibility that still lets it be found. Most skills are hidden.
+
+- Hidden, the default: `disable-model-invocation: true` and `user-invocable: false`. It costs no context until it is loaded, and an index skill, another skill or the bootstrap names it.
+- Command: only `disable-model-invocation: true`, for a workflow or a toggle that the user would start by hand, such as `ship-task` or `hurry-mode`.
+- Listed: only `user-invocable: false`, for a skill of general use that the agent must load from the context at any time, without being told, such as `keep-work-pushed`, or an index skill.
+
+## Names and descriptions
+
+For names in general, load `agent-stack:naming-things`. For skills:
+
+- Name a skill that the user calls as a command with a short imperative phrase that is quick to type.
+  - Good: `settle-names`, `sync-thoughts`.
+  - A toggle ends in `-mode`, such as `hurry-mode`.
+  - A stronger variant of another command keeps that command's name, with a prefix, such as `hard-unslop`.
+- Name any other skill with a short, memorable phrase for the behavior it asks for. Prefer a familiar idiom or engineering term.
+  - Good: `no-gold-plating`, `keep-work-pushed`, `naming-things`.
+  - Avoid acronyms and generic labels, such as `mvp-code`.
+  - A knowledge skill about one subject can take the subject's name, such as `incidents`.
+- Give a name that no other skill in the stack uses, in any plugin or repository, because a shared name overrides or hides the other skill.
+- Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
+
+## Files of a skill
+
+- Keep a skill in its `SKILL.md`. Split parts of it into files under its `references/` folder only when `SKILL.md` would grow past about 100 lines with them, and the files divide it clearly, such as one file per pattern, per team or per cached document. Splitting a short skill saves little, and costs the agent a read and the maintainer another file.
+  - In `SKILL.md`, say when to read each file.
+  - Never make a reference file a skill of its own.
+- Never link a page to read in a skill or its reference files. Write what the agent needs into them instead, in your own words. An agent may fetch a link, which costs time and tokens and can fail.
+  - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.
+  - An address the agent acts on is not a link to read: a service's host, an API endpoint, a form to open.
+  - Never link Wikipedia, in any file.
+- Keep the sources of a skill, with their links, and the reasoning behind its rules, in `research/<skill>.md`. No skill in `skills/` names the `research/` folder, so agents never load it. It is for maintainers and `cache-docs`.
+- Change `skills/ai-writing-patterns` as the `update-writing-patterns` repository skill says.
+
+## Index skills
+
+An index skill is a listed skill that routes the agent to hidden skills. This repository's `scripts/skill-index.sh <plugin root>` writes it, as `skills/<name>/SKILL.md`, from its template, `templates/<name>/SKILL.md`.
+
+- Edit the template, never the generated file, and rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index skill that is out of date.
+- In the template, `{{index}}` becomes one line per skill that joins it, with its qualified name and description. `{{triggers}}` in its `description` becomes every one of those triggers, so that the listed description covers them all.
+- An index skill's `description` may be at most 1024 characters, the Agent Skills limit, because harnesses cut or refuse a longer one. Give a skill with a long trigger a shorter one for the index, with `index-trigger: when <situation>` under `metadata:`. `skill-index.sh` fails past the limit.
+- A skill joins an index skill with `index: <index skill>` under `metadata:` in its frontmatter. A vendored skill, which cannot carry it, joins with a row in `vendor/index.tsv`.
+- `engineering-rules-of-thumb` is this plugin's index skill. Engineering skills, such as `no-gold-plating`, `no-guesswork` and `stop-digging`, join it.
+
+## Vendored skills
+
+Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote them. Do not edit them here.
+
+## Repository skills
+
+Skills that only maintain a repository, such as `cache-docs`, live in its `.agents/skills/`, where Amp reads them, each linked from `.claude/skills/`, where Claude Code reads it. The plugin ships only `skills/`, so its users never get them.
+
+- Give one that the user starts by hand `disable-model-invocation: true`, as `cache-docs` has. To follow a hidden one, read `.agents/skills/<name>/SKILL.md`.
+- Give the others no visibility fields, so that agents find them by their description.
+- For how a repository that vendors this one links them, load `harness-parity`.
+
+## Hurry marks
+
+`skills/hurry-mode` lets the user trade slow checks for speed. Each skill decides which of its checks hurry mode may skip.
+
+- Mark a check "unless in a hurry" only when it is slow and a later step still catches what it misses.
+  - Rerunning checks before a push that CI also runs.
+  - Starting the app to try a change.
+  - A long automated review before a human one.
+- Keep every check that guards against harm no later step can undo, even in a hurry. Leave it unmarked.
+  - Lost work, leaked secrets, a failing change on a branch that deploys, production data, messages sent to people.
+- When hurry mode should change a step instead of skipping a check, add a line that starts with "Hurry rule:" to that skill.
+  - `restack`: "Hurry rule: restack at once, without waiting for the stack to be idle."

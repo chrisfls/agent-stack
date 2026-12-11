@@ -1,0 +1,45 @@
+---
+name: harness-parity
+description: Use when a change touches how the plugin works in Amp or Claude Code, such as an adapter, a hook, the session context, a skill's frontmatter, a skill that names a tool, UI or path of Amp or Claude Code, or a repository that vendors this one.
+---
+
+# Harness parity
+
+Amp is the main harness. Claude Code is the second, on its own or inside T3 Code, Paseo or Orca. Support no other harness.
+
+Every harness must behave the same way. They do not need to use the same mechanism.
+
+## Skills
+
+- Write each step with tools that work in every harness, such as Git and `gh`.
+- Name a harness, its tools or its UI only in `skills/harnesses`. A step that needs a harness's own tool names the operation and points at that skill, so that no other plugin skill steers an agent toward a harness it is not running in.
+  - Each harness has its own file under `skills/harnesses/references/`, with an entry for every operation under the same headings, so that an agent reads only the file for its harness.
+  - Add a missing operation to every one of those files, with a fallback for a harness that lacks the feature, such as a local URL where there is no portal.
+  - Mark an entry that no source or test confirmed with ⚠️.
+  - Give Amp separate entries for an orb and a runner when the step differs, because an orb's checkout belongs to its thread alone, and a runner's checkouts are shared.
+  - An add-on may name a harness in a sub-bullet for its own facts that differ by harness, such as which MCP server reaches a service.
+- Every `SKILL.md` must work in every harness. Only `name` and `description` are required.
+- Claude Code-only frontmatter, such as `model`, `context: fork` or `paths`, is allowed only when the skill still behaves correctly in Amp, which ignores it.
+- Do not depend on Claude Code's `` !`command` `` syntax. Tell the agent to run the script instead.
+- When a skill hands work to a subagent, it gives the worker everything it needs in the prompt, including the path of any worker instructions. Never put main-agent-only behavior in a file that subagents also load, because they would follow it too.
+
+## How each harness delivers skills
+
+For which visibility to give a skill, load `write-skills`.
+
+- `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
+- Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
+- A plugin's `session-context.md`, when it exists, starts every session: Claude Code's SessionStart hook prints it, and the Amp adapter adds it to the first message of each thread. Keep it to a few lines, for behavior that must hold from the first turn, such as a mode that starts on.
+- Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.
+
+## Repositories that vendor this one
+
+A repository that vendors this plugin as a submodule, such as an add-on, keeps three things in step with it. Redo each after changing its source here, and after each update of the submodule there.
+
+- The adapter: `scripts/install-adapter.sh <add-on root>` copies it unchanged. After changing `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` or `scripts/session-context.sh`, rerun it in each add-on. `--check` reports copies that are out of date.
+- The end-of-turn check: a Claude Code Stop hook in `.claude/settings.json` and an Amp plugin in `.amp/plugins/`, both running this repository's `scripts/check-sync.sh`, as this repository's own two files do.
+- The repository skills: `scripts/link-repository-skills.sh <repository root> <submodule path>` links each of them from that repository's `.agents/skills/` and `.claude/skills/`, because neither harness reliably finds skills inside a submodule. Both follow symlinked skill folders. Run it against the submodule the repository vendors directly, whose own links already cover what that one vendors. `--check` reports links that are missing or broken.
+
+## Checking a change
+
+- Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in a local orb, not directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
