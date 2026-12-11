@@ -51,6 +51,7 @@ For names in general, load `agent-stack:naming-things`. For skills:
 
 - Keep the body of a `SKILL.md`, after its frontmatter, to at most 2,800 characters, about 1,000 tokens, because the agent reads all of it every time the skill loads. Past that, move parts of it into files under its `references/` folder, such as one file per pattern, per team, per step or per cached document. `scripts/check-skill-size.sh`, which `check-sync.sh` runs, fails past the limit. Index skills and vendored skills are exempt.
   - Keep in `SKILL.md` what every use of the skill needs, and say when to read each file.
+  - A skill may stay past the limit only when every use needs all of it, after an audit recorded in `research/<skill>.md` and approved with `scripts/check-skill-size.sh --approve <skill>`. Any change to its body voids the approval.
   - Never make a reference file a skill of its own.
 - Never link a page to read in a skill or its reference files. Write what the agent needs into them instead, in your own words. An agent may fetch a link, which costs time and tokens and can fail.
   - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.
