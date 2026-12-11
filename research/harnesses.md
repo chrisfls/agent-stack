@@ -32,16 +32,21 @@ A recorded demo of Amp to a development team, on 2026-12-03, read through its no
 - A thread can message another thread, given its link, even when the two are unrelated. The other thread's orb wakes up, does the work, and replies. Until then, the skill told Amp agents to ask the user to pass work on.
 - A child thread, which the demo calls a suborb, runs in an orb of its own beside its parent.
 - An orb is an isolated Linux machine per thread that sleeps when idle. A thread can run on the user's own machine instead, as a runner.
+- Spaces, which group threads and have an agent of their own. Their thread model setting overrides the model of every thread a space starts.
 
 The skill leaves out these, because no skill needs them yet:
 
 - Boxes: always-on machines for apps that must run all month. A portal restarts its server when opened, which is enough to try a change.
 - Scheduled runs, set by asking the thread, such as every Tuesday and Thursday.
-- Spaces, which group threads and have an agent of their own. Their thread model setting overrides the model of every thread a space starts.
-- Pack, an agent above spaces that reports what is ready to review or merge.
+- Puck, an agent above spaces that starts and manages other agents, and reports what is ready to review or merge.
 - Comments that tag a person, and video calls with transcripts.
 - Artifacts: Markdown or HTML pages in a panel beside the thread, which the workspace can open.
 - Workspace and personal instructions, which a workspace administrator or each user sets.
+
+## Spaces
+
+- From https://ampcode.com/docs/spaces and https://ampcode.com/news/spaces, read on 2026-12-11: a Space is "where your team plans and directs work, usually in one Amp project"; its agent starts a thread for each piece of work. The launch post's examples are a feature, a launch and a security review. `amp spaces create "<name>"` takes `--project`, `--goal` and `--shared-with`, and `--space` on an execute-mode command starts a thread in a Space. A shared Space runs threads only in orbs or on runners shared with the workspace. The docs do not say how thread titles are set. Not yet checked in an orb.
+- One Space per ticket, from the maintainer on 2026-12-11: agents had left stray threads. Quick checks and small changes stay in threads the user starts; a ticket's work goes in a Space, or in T3 Code a thread, that an agent creates from another thread or from Puck, named `<ticket ID> · <short ticket title>`.
 
 ## T3 Code
 

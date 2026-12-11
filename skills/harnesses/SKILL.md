@@ -49,10 +49,18 @@ Follow your harness's entry. Claude Code in T3 Code follows the Claude Code entr
 - Claude Code: search the session transcripts under `~/.claude/projects/` for it.
 - Claude Code in T3 Code: `t3_thread_search`, then `t3_thread_read`.
 
+### Start a thread for a ticket
+
+Name it `<ticket ID> · <short ticket title>`, such as `ABC-123 · Hello, World`, and brief it with the user's request.
+
+- Amp: create a Space for the ticket with `amp spaces create "<name>" --project <project> --goal "<ticket title>"`, then start its first thread with the brief by passing `--space <Space>` to `amp` in execute mode. The Space's agent starts the ticket's other threads.
+- Claude Code: ask the user to start a session for it, because Claude Code cannot start one.
+- Claude Code in T3 Code: `t3_thread_launch`, with that `title` and the brief as `message`.
+
 ### Name this thread after the ticket
 
-- Amp and Claude Code: no step, because they name their threads themselves.
-- Claude Code in T3 Code: `t3_thread_update`, with the title `<ticket ID> <ticket title>`.
+- Amp and Claude Code: no step, because they name their threads themselves. In Amp, the ticket's Space carries the name.
+- Claude Code in T3 Code: `t3_thread_update`, with the title `<ticket ID> · <short ticket title>`.
 
 ### Open a pull request
 
@@ -77,7 +85,8 @@ Each thread is one chat in the user's sidebar, with its subagents inside it. A t
 
 - Keep one thread per ticket, on the repository's own checkout, not on a worktree.
 - Work on each branch in a worktree all the same: from this thread with `EnterWorktree`, or through subagents with their own worktrees.
-- Start a new top-level thread, or move this thread to a worktree, only when the user asks.
+- Start a new top-level thread only for a ticket, as `agent-stack:stay-in-your-lane` says, or when the user asks.
+- Move this thread to a worktree only when the user asks.
 
 ## Amp's orbs and runners
 
