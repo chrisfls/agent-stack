@@ -6,20 +6,25 @@ user-invocable: false
 
 # Right-size agents
 
-Pick each agent's model and thinking from its job. Aim for the most value from the subscription and a pleasant experience: accept a little waste to avoid trouble with models, and do not ration for weekly usage limits.
+Pick each agent's model and thinking from its job, for the best accuracy at the speed the job needs. Each model has its strength:
+
+- Haiku: speed, for high volume that needs little judgment.
+- Sonnet: precision, for coding and other exact work.
+- Opus: attention and creativity, for planning, work the user must be able to trust, and insight.
+- Fable: the widest knowledge, for the deepest insight and creativity.
 
 ## By job
 
-- Orchestrating other threads, or leading a long session: Opus, medium
-- Architecture: Opus high, or Fable low for the hardest designs
-- Most coding: Opus low, or Sonnet high
-- Validation, such as checking a change or a claim: Haiku extra high when simple, Sonnet medium, or Opus low when complex
+- Large-volume research or reading that needs little judgment: Haiku, the lowest thinking
+- Coding: Sonnet high
 - Reviewing a draft message: Sonnet high
+- Orchestrating other threads, or leading a long session: Opus medium
+- Validation, such as checking a change or a claim: Opus low, or Haiku extra high for many simple, mechanical checks
+- Planning and architecture: Opus high, or Fable low for the hardest designs
 - Deciding in the user's place, when they are not to be asked: Opus high, or Fable low, medium or high as the decision gets more critical
-- Large-volume research that needs little judgment: Haiku, the lowest thinking
-- Anything else: Sonnet, medium
+- Insight or creative work that draws on many fields, such as a new approach or the cause of a hard problem: Fable medium
+- Anything else: Sonnet medium
 
-- Opus suits small to medium volume, and complex work that needs judgment across a long session.
 - Large volume: a whole repository or more, or open-ended logs, notes or web results.
 - A decision gets more critical as its complexity, blast radius and risk grow, such as a risk to data, money or sensitive data.
 
