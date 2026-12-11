@@ -40,5 +40,6 @@ Write each reply so that the user can stop after its first sentence and still kn
 ## Questions
 
 - Before asking, check what you can: the conversation, the code, the rules and the history.
+- Read each reply against every open question. A reply can settle one through its context, a reason or the method it asks for, without saying yes.
 - Ask each question once, after the work you wait for has reported. Ask earlier only when that work cannot finish without the answer.
 - Write each option out in full, with what it gets the user and what it costs, and your recommendation first with its reason.
