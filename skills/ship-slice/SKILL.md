@@ -11,7 +11,7 @@ metadata:
 
 A slice is the part of a ticket, or of a change with no ticket, that one branch and its pull request hold. Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only with the `pr` flag, which the user passes, such as `ship-slice pr`, or your brief sets.
 
-1. Find where the work stopped, as `agent-stack:pick-up` says, and continue from the first step not done. Ask the user only about product behavior they leave open.
+1. Find where the work stopped, as `agent-stack:resume-work` says, and continue from the first step not done. Ask the user only about product behavior they leave open.
    - When the branch's pull request is open, address its feedback first, with `agent-stack:address-reviews`.
 2. Work only in this checkout, as `agent-stack:stay-in-your-lane` says. When the branch below in a stack has commits this one lacks, merge them first, as `agent-stack:restack` says.
 3. Before changing code, write or update the documents the project asks for, as `agent-stack:know-your-audience` says for docs.
@@ -20,7 +20,7 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
 5. Correct the text that the branch adds, in the lines of `git diff origin/<base>...HEAD`, as `agent-stack:know-your-audience` says. Then commit and push as `agent-stack:keep-work-pushed` says.
    - Leave pushed commit messages as they are, because rewriting them needs a force-push. List the ones that need a fix.
 6. Without the `pr` flag, go to step 11.
-7. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-messaging` says.
+7. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-notifying` says.
    - Add the labels that the repository's pull request guide asks for, and assign the pull request to the user.
    - In a stack, end each title with ` (N/TOTAL)`, and update every title of the stack when the total changes.
 8. Read it back with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field.

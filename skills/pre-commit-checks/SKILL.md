@@ -1,11 +1,11 @@
 ---
-name: preflight-checks
+name: pre-commit-checks
 description: Use when committing or pushing in a Git repository, to run the project's checks first.
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Preflight checks
+# Pre-commit checks
 
 Catch a broken change before it leaves this machine, and before it reaches an environment that others use.
 

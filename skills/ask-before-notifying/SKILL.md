@@ -1,10 +1,10 @@
 ---
-name: ask-before-messaging
+name: ask-before-notifying
 description: Use when drafting or sending a message to people, such as a chat message, email, ticket or pull request comment, review, post or reaction, or when taking an action that notifies people.
 user-invocable: false
 ---
 
-# Ask before messaging
+# Ask before notifying
 
 Write each draft as `agent-stack:know-your-audience` says.
 

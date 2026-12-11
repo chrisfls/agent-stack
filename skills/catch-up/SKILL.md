@@ -1,10 +1,10 @@
 ---
-name: catch-me-up
+name: catch-up
 description: Use when the user calls it to catch up on what happened in this conversation since their last message, and on what waits on them.
 disable-model-invocation: true
 ---
 
-# Catch me up
+# Catch up
 
 Tell the user what changed since the last message they wrote, and lay out every decision that waits on them, so that they can make each one from this reply alone. Assume they remember that message and nothing after it.
 

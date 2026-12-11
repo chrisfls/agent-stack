@@ -21,7 +21,7 @@ Get the agent stack changed so that the next agent cannot repeat a mistake, inst
    - When a rule already covered the mistake and nothing enforced it, the prose failed, so pick a higher level.
    - When the mistake is in one project's code, propose a lint or test in that project instead, because that change goes through the project's own review.
 4. Pick the plugin each fix belongs to: the one whose skill it changes, or, for a new rule, the most widely shared plugin whose readers may see it.
-5. Open one issue per class in that plugin's repository, the `repository` field of its `.claude-plugin/plugin.json`, as `agent-stack:ask-before-messaging` says. Give the mistake, its evidence, the level you picked and why no higher level works, and the change.
+5. Open one issue per class in that plugin's repository, the `repository` field of its `.claude-plugin/plugin.json`, as `agent-stack:ask-before-notifying` says. Give the mistake, its evidence, the level you picked and why no higher level works, and the change.
    - Name the past mistake that a new check must fail on.
    - Name each rule the change makes obsolete, so that it can be deleted.
 6. Reply with each class, its level and its issue's URL.

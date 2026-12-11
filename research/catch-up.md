@@ -1,6 +1,8 @@
-# Research for catch-me-up
+# Research for catch-up
 
-The reasoning behind `skills/catch-me-up`, and where its ideas come from. No skill names this file, so agents do not load it.
+The reasoning behind `skills/catch-up`, and where its ideas come from. No skill names this file, so agents do not load it.
+
+Renamed from `catch-me-up` on 2026-12-11, at the maintainer's request.
 
 ## Reasoning
 

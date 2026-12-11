@@ -40,4 +40,4 @@ The user, or the skill that runs this one, can name a scope. Without one, read e
 5. Mark each item as from a person or a bot. Leave out a bot's status updates, such as a linked pull request's state, or a check that only passed.
 6. Report by ticket, with its pull requests under it.
    - One line of state for each: a pull request's draft or ready state, checks, review decision and whether it can merge; a ticket's state and assignee.
-   - Then each item that waits on the user, with its link, its author, and the skill that addresses it: `agent-stack:address-reviews` for a pull request, `agent-stack:address-ticket-comments` for a ticket, or `agent-stack:address-feedback` for a ticket and its pull requests together.
+   - Then each item that waits on the user, with its link, its author, and the skill that addresses it: `agent-stack:address-reviews` for a pull request, `agent-stack:address-ticket-feedback` for a ticket, or `agent-stack:address-feedback` for a ticket and its pull requests together.

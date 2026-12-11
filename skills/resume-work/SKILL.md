@@ -1,5 +1,5 @@
 ---
-name: pick-up
+name: resume-work
 description: Use when the user asks to continue earlier work, or when starting work on a ticket or request that may have started before, such as a repeated call to ship it.
 disable-model-invocation: true
 metadata:
@@ -7,7 +7,7 @@ metadata:
   index-trigger: when continuing or restarting earlier work
 ---
 
-# Pick up
+# Resume work
 
 The user may start the same work more than once, in this thread or another. Find how far it got before doing anything, and continue from there instead of starting over.
 

@@ -1,6 +1,8 @@
-# Research for black-box-tests
+# Research for test-behavior
 
-The reasoning behind `skills/black-box-tests`, and where its ideas come from. No skill names this file, so agents do not load it.
+The reasoning behind `skills/test-behavior`, and where its ideas come from. No skill names this file, so agents do not load it.
+
+Renamed from `black-box-tests` on 2026-12-11, at the maintainer's request.
 
 ## Reasoning
 

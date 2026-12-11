@@ -1,6 +1,8 @@
-# Research for preflight-checks
+# Research for pre-commit-checks
 
-The reasoning behind the rules of `skills/preflight-checks`. No skill names this file, so agents do not load it.
+The reasoning behind the rules of `skills/pre-commit-checks`. No skill names this file, so agents do not load it.
+
+Renamed from `preflight-checks` on 2026-12-11, at the maintainer's request.
 
 ## Reasoning
 

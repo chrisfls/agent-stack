@@ -23,6 +23,6 @@ Treat every unpushed change as already lost.
 - Content that can be rebuilt needs no question.
   - Caches, build output, installed dependencies.
 - Never commit secrets.
-- Before each commit and push, run the checks that `agent-stack:preflight-checks` says.
+- Before each commit and push, run the checks that `agent-stack:pre-commit-checks` says.
 - Before your final reply, run `../../scripts/check-sync.sh --fetch` from this skill's folder, and fix everything it reports.
 - When a push fails, say so at the top of your reply, with the error.
