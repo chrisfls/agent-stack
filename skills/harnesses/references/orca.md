@@ -1,0 +1,62 @@
+# Claude Code in Orca
+
+Orca is a desktop app that runs terminal agents, such as Claude Code, in parallel worktrees, each a workspace in its sidebar. Claude Code's tools work here too.
+
+- Agents drive Orca with its command-line tool. Run the one that `ORCA_CLI_COMMAND` names when it is set, and `orca` otherwise. Below, `orca` stands for it.
+- Before the first Orca command, load the guide that matches the installed version: `orca skills get orca-cli`. Load `orca skills get orchestration` for agents that report back, and `orca skills get orca-computer-use` for a desktop app.
+- `ORCA_TERMINAL_HANDLE` is this agent's own handle, for other agents to message.
+
+## Start a subagent with a model and thinking
+
+- The Agent tool's `model` and `effort`.
+- For another agent, such as Codex, that reports back: an Orca worker, as the `orchestration` guide says, with `--model` and `--effort`. Then end the turn, and Orca wakes this agent with the result.
+
+## Start an agent on a branch in a new worktree
+
+- The Agent tool with `isolation: "worktree"`, briefed to switch to its branch.
+- To hand a branch off in its own Orca workspace, with nothing expected back: `orca worktree create --name <name> --parent-worktree active --agent claude --model <id> --effort <level> --prompt "<brief>" --json`.
+
+## Move this thread to a new worktree
+
+- `EnterWorktree`.
+
+## Hand work to another thread
+
+- Find the agent with `orca agent list --json`.
+- Send a chat agent a self-contained brief with `orca agent send <id> "<brief>" --json`. Send a terminal agent one with `orca orchestration send --to <handle> --subject "<topic>" --body "<brief>" --json`.
+
+## Find earlier sessions on a ticket or branch
+
+- `orca search "<ticket or branch>" --json`, after `orca search --index-status --json` shows that the user turned search on. Each hit names its session and a `resumeCommand`.
+- Search the session transcripts under `~/.claude/projects/` for it.
+
+## Start a thread for a ticket
+
+- `orca worktree create --name <name> --no-parent --agent claude --prompt "<brief>" --json`, then `orca worktree set --worktree id:<id> --display-name "<name>" --json`, with the `id` it printed.
+
+## Name this thread after the ticket
+
+- `orca worktree set --worktree active --display-name "<name>" --json`.
+
+## Open a pull request
+
+- `gh pr create --draft`.
+
+## Wait for CI
+
+- `gh pr checks <number> --watch`.
+
+## Run the app for the user to try
+
+- Start it on this machine, and give the user its local URL. `orca ports --json` gives a dev server's port and the URL it printed.
+
+## Drive a browser or a desktop app
+
+- Orca's browser, for a page, as `orca skills get orca-cli --reference references/browser.md` says.
+- `orca computer`, for a desktop app, as the `orca-computer-use` guide says.
+
+## Sign in to a page
+
+- A saved sign-in: Orca's browser keeps its profiles. `orca tab profile list` lists them, and `orca repo set --browser-profile <id>` opens the repository's new tabs on one.
+- Fill a secret only from standard input: `<secret reader> | orca fill --page <id> --element <ref> --value-stdin --json`, never with `--value`.
+- ⚠️ Unverified: Orca has no secret prompt of its own. Without a saved sign-in or a secret reader, ask the user to sign in themselves in Orca's browser.

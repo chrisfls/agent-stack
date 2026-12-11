@@ -114,12 +114,12 @@ When the user states a preference, correction or convention that should last, ch
 
 ## Harnesses
 
-Amp is the main harness. Claude Code is the second, on its own or inside T3 Code. Support no other harness.
+Amp is the main harness. Claude Code is the second, on its own or inside T3 Code, Paseo or Orca. Support no other harness.
 
 Every harness must behave the same way. They do not need to use the same mechanism.
 
 - Write each step with tools that work in every harness, such as Git and `gh`.
-- Name a harness, its tools or its UI only in `skills/harnesses`. A step that needs a harness's own tool names the operation and points at that skill, so that no other skill steers an agent toward a harness it is not running in. Add a missing operation there, with an entry for each harness, and a fallback for a harness that lacks the feature, such as a local URL where there is no portal.
+- Name a harness, its tools or its UI only in `skills/harnesses`. A step that needs a harness's own tool names the operation and points at that skill, so that no other skill steers an agent toward a harness it is not running in. Each harness has its own file under `skills/harnesses/references/`, with an entry for every operation under the same headings, so that an agent reads only the file for its harness. Add a missing operation to every one of those files, with a fallback for a harness that lacks the feature, such as a local URL where there is no portal. Mark an entry that no source or test confirmed with ⚠️.
   - Give Amp separate entries for an orb and a runner when the step differs, because an orb's checkout belongs to its thread alone, and a runner's checkouts are shared.
   - An add-on may name a harness in a sub-bullet for its own facts that differ by harness, such as which MCP server reaches a service.
 - Every `SKILL.md` must work in every harness. Only `name` and `description` are required.

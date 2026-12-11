@@ -1,0 +1,63 @@
+# Claude Code in Paseo
+
+Paseo is a daemon on the user's machine that runs coding agents, which the user drives from Paseo's desktop, phone or web app. It gives each agent its `mcp__paseo__*` tools and sets `PASEO_AGENT_ID` to the agent's own ID. Claude Code's tools work here too.
+
+- A workspace is a project folder or a worktree, and holds the agents that work in it.
+- An agent that this agent starts with `create_agent` is its subagent, and Paseo tells this agent when it finishes. End the turn and wait for that, instead of polling it.
+- Leave the `follow_*` tools alone, because Paseo does not document them.
+
+## Start a subagent with a model and thinking
+
+- The Agent tool's `model` and `effort`.
+- `create_agent` for another provider, with `provider` as `<provider>/<model>` and the thinking as `settings.thinkingOptionId`. `list_providers` and `list_models` list the values.
+
+## Start an agent on a branch in a new worktree
+
+- The Agent tool with `isolation: "worktree"`, briefed to switch to its branch.
+- When the user wants to see it in Paseo: `create_workspace` with `isolation: "worktree"`, `mode: "branch-off"`, `branchName` and `baseBranch`, then `create_agent` with its `workspaceId` and the brief as `initialPrompt`.
+
+## Move this thread to a new worktree
+
+- ⚠️ Unverified in Paseo: `EnterWorktree`, as in Claude Code. If it fails, `git worktree add`, then work there.
+
+## Hand work to another thread
+
+- Find the agent with `list_agents`, and send it a self-contained brief with `send_agent_prompt`.
+
+## Find earlier sessions on a ticket or branch
+
+- `list_agents`, with `cwd`, `sinceHours` or `includeArchived` to narrow it, then `get_agent_activity`.
+- Search the session transcripts under `~/.claude/projects/` for it.
+
+## Start a thread for a ticket
+
+- ⚠️ Unverified from inside an agent: start a top-level agent with the Paseo command-line tool, without this agent's variables, so that it is not a subagent of this one: `env -u PASEO_AGENT_ID -u PASEO_AGENT_CWD paseo run --no-wait --json --workspace <workspace> --provider claude/<model> --title "<name>" "<brief>"`.
+- If `paseo` is not on the `PATH`, ask the user to start the agent, with the name and the brief.
+
+## Name this thread after the ticket
+
+- `update_agent` with this agent's ID, `$PASEO_AGENT_ID`, and the name.
+- `rename_workspace` when the workspace holds only this ticket.
+
+## Open a pull request
+
+- `gh pr create --draft`.
+
+## Wait for CI
+
+- `gh pr checks <number> --watch`.
+
+## Run the app for the user to try
+
+- When the repository declares scripts, which `list_workspace_scripts` lists: `start_workspace_script`, and give the user the proxy URL it reports, which also opens from Paseo's phone app.
+- Otherwise, start it on this machine, and give the user its local URL.
+
+## Drive a browser or a desktop app
+
+- Paseo's browser, the `mcp__paseo__browser_*` tools, for a page, when the user has turned them on. They need Paseo's desktop app to be connected.
+- ⚠️ Unverified: Paseo has no tool for a desktop app. Ask the user which tool to use.
+
+## Sign in to a page
+
+- A saved sign-in: the tabs of Paseo's browser share one profile, with its cookies and sign-ins, so a sign-in the user made there holds.
+- ⚠️ Unverified: Paseo has no secret prompt. Without a saved sign-in, ask the user to sign in themselves in Paseo's browser.

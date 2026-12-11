@@ -1,0 +1,74 @@
+# Amp
+
+Each Amp thread runs in an orb or on a runner. Where the two differ, the entry says which.
+
+- An orb is a cloud machine that belongs to one thread, with its own clone of the repository, so no other thread changes its files. `AMP_ORB` is set inside one.
+- An orb pauses when its thread is idle, and wakes with its files and services when the thread gets a message.
+- A runner is an Amp process on the user's machine. Its threads share that machine's checkouts.
+
+## Start a subagent with a model and thinking
+
+- `Task` when this thread's model and thinking fit the job, because it runs on them.
+- Otherwise `create_thread`, in the agent mode from `list_agent_modes` that fits, and wait for it with `wait_for_threads`.
+- Where Amp's official plugins are installed, use their agents instead of `Task`.
+  - `finder` searches the workspace, and `librarian` reads other repositories. Both run on Haiku at the lowest thinking.
+  - `oracle` reviews code and advises on hard decisions. It runs on Opus at medium thinking.
+- Install Amp's plugins only when the user asks, with `amp plugins add @amp/<name>`, without `--auto-update`, because an update overwrites the edited model. Then set `MODEL` and `REASONING_EFFORT` at the top of each file.
+  - `amp plugins show-agent-options --json` lists the values.
+
+## Start an agent on a branch in a new worktree
+
+- In an orb: `create_thread` for a child thread in an orb, which gets its own working copy, briefed to check out its branch from its base. Wait for it with `wait_for_threads`.
+- On a runner: `create_thread` with `executor: "runner"`, the `runner_id` and a `worktree` name, so that Amp starts it in a new worktree, briefed to switch to its branch. Wait for it with `wait_for_threads`.
+
+## Move this thread to a new worktree
+
+- In an orb: create the branch in the orb's checkout, because no other thread uses it.
+- On a runner: `git worktree add`, then work there.
+
+## Hand work to another thread
+
+- Find the thread as "Find earlier sessions on a ticket or branch" says, and send it a self-contained brief with `send_thread_message`. A paused orb wakes up to run it.
+
+## Find earlier sessions on a ticket or branch
+
+- `amp threads search <ticket or branch>`, then `amp threads markdown <thread>`.
+- Read a thread whose link you have with Amp's Read Thread tool.
+
+## Start a thread for a ticket
+
+- Create a Space for the ticket with `amp spaces create "<name>" --project <project> --goal "<ticket title>"`.
+- Start its first thread with the brief by passing `--space <Space>` to `amp` in execute mode. The Space's agent starts the ticket's other threads.
+
+## Name this thread after the ticket
+
+- No step, because Amp names its threads itself, and the ticket's Space carries the name.
+
+## Open a pull request
+
+- `gh pr create --draft`.
+
+## Wait for CI
+
+- `gh pr checks <number> --watch`.
+
+## Run the app for the user to try
+
+- In an orb: a portal, a URL to a web server in the thread's orb, which people with access to the thread can open.
+  - Start the servers that the repository declares in `.amp/services.yaml` with `amp orb services ensure`. Otherwise, start one with `amp orb service start app --command '<command>' --portal --title App`.
+  - Make the server listen on `$PORT`, and start it only with `amp orb service`, because a server started with `&` or `nohup` gets no portal.
+  - Give the user the URL that the command prints, never a localhost URL.
+  - The orb pauses when idle, and the server starts again when someone opens the portal.
+- On a runner: start it on this machine, and give the user its local URL.
+
+## Drive a browser or a desktop app
+
+- In an orb: Amp's built-in `browser-use` skill, for a page. It drives the Chrome on the orb's Desktop with the `agent-browser` that Amp installs there. To test a dev server, Amp's `using-agent-browser` skill instead.
+- On a runner: ask the user which tool to use.
+
+## Sign in to a page
+
+- In an orb, a saved sign-in: an Amp Profile holds sign-ins that Amp saves for the user across orbs. `amp orb desktop ensure` names the thread's profile. Load another one that the user names with `amp profile list`, then `amp profile use "<name>"`.
+- In an orb, the orb's Chrome keeps its profile, so a sign-in the user made by hand in the Desktop tab also holds.
+- A secret prompt: Amp's secret-reading tool, `read_secret_securely`, when this thread has it, asks the user for a password or code and writes it to a file. Pass the file as `browser-use` says, such as `fill <ref> "$(cat <path>)"`.
+- In an orb, hand a CAPTCHA or a passkey prompt to the user in the Desktop tab, as `browser-use` says.
