@@ -2,7 +2,7 @@
 
 The reasoning behind `skills/recap`, and where its ideas come from. No skill names this file, so agents do not load it.
 
-Renamed from `catch-me-up` on 2026-12-11, then to `recap` the same day, so that `catch-up` could name the report on pull requests and tickets, which reads as catching up on what happened elsewhere.
+Renamed from `catch-me-up` on 2026-12-11, then to `recap` the same day, so that `catch-up` could name the report on pull requests and tickets, which reads as catching up on what happened elsewhere. Later that day `catch-up` became `whats-up`, and the two descriptions now say "thread recap" and "upstream recap", so that neither name has to carry the difference alone.
 
 ## Reasoning
 

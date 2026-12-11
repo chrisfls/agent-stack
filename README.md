@@ -23,7 +23,7 @@ claude plugin marketplace add chrisfls/agent-stack
 claude plugin install agent-stack@agent-stack
 ```
 
-In Amp, the repository is a directory plugin. Clone it into a folder named `agent-stack`, because Amp takes the plugin's name, and its skills' qualified names, from that folder:
+In Amp, the repository is a directory plugin. Clone it into a folder named `agent-stack`, because Amp takes the plugin's name, and its skills' qualified names, from that folder. Amp skips a symbolic link in its plugins folder, so a link to a clone elsewhere does not load:
 
 ```sh
 git clone https://github.com/chrisfls/agent-stack.git "${XDG_CONFIG_HOME:-$HOME/.config}/amp/plugins/agent-stack"
@@ -65,7 +65,7 @@ Shipping work:
 - `ship-slice` (command): take one branch from the request to a pushed branch, or to a pull request with `pr`.
 - `resume-work` (command): find how far earlier work got, and continue from there.
 - `restack` (command): update a stack of pull requests after a branch in it changes.
-- `catch-up` (command): report the user's pull requests, tickets and the feedback waiting on them.
+- `whats-up` (command): an upstream recap: the state of the user's pull requests and tickets, and the feedback waiting on them there.
 - `keep-work-pushed`: commit each step as soon as it works, and push right after.
 - `ask-before-notifying`: check and draft a message, or any action that notifies people, before sending it.
 - `address-reviews` (command): address the feedback on a ticket and its pull requests.
@@ -92,7 +92,7 @@ Understanding and planning:
 - `how` (command): explain how code works and where something belongs.
 - `why` (command): explain why code or a design is the way it is, with sources.
 - `teach` (command): run `how` and `why`, and combine them into one explanation.
-- `recap` (command): summarize what happened in this conversation since the user's last message, and what waits on them.
+- `recap` (command): a thread recap: what happened in this thread since the user's last message, and what waits on them.
 
 Writing:
 

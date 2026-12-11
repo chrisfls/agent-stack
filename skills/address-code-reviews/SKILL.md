@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The project's own review rules win over this skill. Where they leave a choice to the user, such as whether a fix gets a reply, take this skill's answer instead of asking.
 
-1. List the feedback that waits on the user, as `agent-stack:catch-up` says for the `pr` scope, or for `pr-humans` or `pr-bots` when the user asks for only one.
+1. List the feedback that waits on the user, as `agent-stack:whats-up` says for the `pr` scope, or for `pr-humans` or `pr-bots` when the user asks for only one.
 2. Decide each item on its merits: agree, disagree, or answer a question. Who wrote it does not change the decision.
    - Judge each claim as `agent-stack:no-false-alarms` says for a finding.
 3. Fix what you agree with, and push with `agent-stack:keep-work-pushed`. Request reviews again only as `agent-stack:no-review-nagging` says.

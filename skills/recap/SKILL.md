@@ -1,6 +1,6 @@
 ---
 name: recap
-description: Use when the user calls it to recap what happened in this conversation since their last message, and what waits on them.
+description: Use when the user calls it for a thread recap: what happened in this thread since their last message, and what waits on them.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Tell the user what changed since the last message they wrote, and lay out every 
 
 1. Keep this turn read-only: change no code, start nothing, and send nothing.
 2. Gather what happened since that message: your own work, results from subagents and other threads, notifications, and messages from other people. None of these are the user's messages.
-3. Read the state of each pull request and ticket this conversation touched, as `agent-stack:catch-up` says, and of each agent. Check each number you will report against its source.
+3. Read the state of each pull request and ticket this conversation touched, as `agent-stack:whats-up` says, and of each agent. Check each number you will report against its source.
 4. List the action items: the decisions and steps that only the user can take, including those raised before their last message that still wait.
    - Approvals, product choices, merges, steps that cannot be undone, access you lack.
    - Work you can still do yourself is not an action item. Never invent one to fill the list.

@@ -1,10 +1,10 @@
 ---
-name: catch-up
-description: Use when the user asks for the status of their work, such as their pull requests and tickets, or for the feedback that waits on them.
+name: whats-up
+description: Use when the user asks for an upstream recap: the status of their pull requests and tickets, and the feedback that waits on them there.
 disable-model-invocation: true
 ---
 
-# Catch up
+# What's up
 
 Report the state of the user's pull requests and tickets, and the feedback that waits on them. Change nothing, and send nothing.
 
@@ -17,7 +17,7 @@ The user, or the skill that runs this one, can name a scope. Without one, read e
 - `pr-humans`: the same, with feedback from people only
 - `pr-bots`: the same, with feedback from bots only
 
-- `catch-up pr-bots 1234`
+- `whats-up pr-bots 1234`: the bots' feedback on pull request 1234
 
 ## Steps
 
