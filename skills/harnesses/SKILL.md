@@ -81,7 +81,7 @@ Name it `<ticket ID> · <short ticket title>`, such as `ABC-123 · Hello, World`
 
 ### Drive a browser or a desktop app
 
-- Amp, in an orb: the orb's desktop, which runs Chrome, from `amp orb desktop ensure`.
+- Amp, in an orb: Amp's built-in `browser-use` skill, for a page. It drives the Chrome on the orb's Desktop with the `agent-browser` that Amp installs there. To test a dev server, Amp's `using-agent-browser` skill instead.
 - Amp, on a runner: ask the user which tool to use.
 - Claude Code: Claude in Chrome, the `mcp__claude-in-chrome__*` tools, for a page, in the user's Chrome with their sign-ins. Computer use, the `mcp__computer-use__*` tools, for a desktop app, where the desktop app offers it.
 - Claude Code in T3 Code: T3 Code's built-in browser, the `preview_*` tools, for a page.
