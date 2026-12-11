@@ -23,10 +23,7 @@ In a stack of pull requests, each pull request's base is the branch of the one b
    - Retarget a pull request as soon as the branch below it merges or is replaced, even when the stack is not idle.
    - Merge the branch below into a branch you are about to edit, even when the stack is not idle. The branches above that one still wait.
 3. For each branch above the change, lowest first, retarget its pull request and merge, by what happened to the branch below. Merge in a temporary worktree, so that no thread's checkout changes.
-   - The branch below got new commits: the base of the pull request above stays the same. Merge `origin/<branch below>` into the branch above.
-   - The branch below merged: the base of the pull request above becomes the default branch. Merge `origin/<default branch>` into the branch above.
-   - The branch below was replaced: the base of the pull request above becomes the replacement. Merge `origin/<replacement>` into the branch above.
-   - When a merged branch was deleted, GitHub has often retargeted the pull request above already. Read its base before changing it with `gh pr edit <number> --base <branch>`.
+   - Read `references/retarget-and-merge.md` for each case.
    - `git worktree add --detach <dir> origin/<branch>`
 4. Merge with `git -c rerere.enabled=false merge <ref>`, so that an old conflict resolution is not reused unseen.
    - Rebase instead only a branch that was never pushed and has no branch above it, because rebasing a pushed branch needs a force-push.
@@ -37,10 +34,4 @@ In a stack of pull requests, each pull request's base is the branch of the one b
 
 ## Replacing a branch
 
-A replacement takes the place of the branch it replaces. Keep this order, so that two open pull requests never share a base and fork the stack:
-
-1. Close the old pull request.
-2. Delete the old branch on the remote, then locally, with its worktree.
-3. Create the replacement from the branch below, or from the default branch when there is none or it merged.
-4. Retarget the pull request above to the replacement.
-5. Restack the branches above when step 2 of "Steps" allows it.
+Before replacing a branch, read `references/replacing-a-branch.md`.

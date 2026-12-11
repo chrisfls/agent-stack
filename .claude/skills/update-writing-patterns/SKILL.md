@@ -11,7 +11,7 @@ disable-model-invocation: true
 - Add a pattern only after it shows up in real model output.
 - Before adding a pattern, look for one that covers it, and widen that one instead.
 - Give each pattern its own file, `references/patterns/<number>-<name>.md`, with its signs, its fix and when to keep it, so that agents load only the patterns they find.
-- Link each file from one line of the `SKILL.md` list. Make that line specific enough to spot the pattern without opening the file.
+- Link each file from one line of the list in `references/pattern-list.md`. Make that line specific enough to spot the pattern without opening the file.
 - Keep a pattern's number. A removed pattern leaves a gap, and a new one takes the next number.
 - Remove a pattern when models stop producing it, or when its fixes keep damaging good text.
 - Never paste text from a source. Rewrite each idea, with new examples.

@@ -49,8 +49,8 @@ For names in general, load `agent-stack:naming-things`. For skills:
 
 ## Files of a skill
 
-- Keep a skill in its `SKILL.md`. Split parts of it into files under its `references/` folder only when `SKILL.md` would grow past about 100 lines with them, and the files divide it clearly, such as one file per pattern, per team or per cached document. Splitting a short skill saves little, and costs the agent a read and the maintainer another file.
-  - In `SKILL.md`, say when to read each file.
+- Keep the body of a `SKILL.md`, after its frontmatter, to at most 2,800 characters, about 1,000 tokens, because the agent reads all of it every time the skill loads. Past that, move parts of it into files under its `references/` folder, such as one file per pattern, per team, per step or per cached document. `scripts/check-skill-size.sh`, which `check-sync.sh` runs, fails past the limit. Index skills and vendored skills are exempt.
+  - Keep in `SKILL.md` what every use of the skill needs, and say when to read each file.
   - Never make a reference file a skill of its own.
 - Never link a page to read in a skill or its reference files. Write what the agent needs into them instead, in your own words. An agent may fetch a link, which costs time and tokens and can fail.
   - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.

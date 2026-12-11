@@ -29,28 +29,14 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 
 - Commit message: shape is the project's subject format, and the body says why. Correct with `unslop`.
 - Pull request title and body: shape is the repository's template and guide. Correct with `hard-unslop`.
-- Review reply: shape is "Done in <short SHA>" for a fix that does what the reviewer asked; otherwise what differs, or the disagreement, with its reason, or the answer. Leave out what the diff shows. Correct with `unslop`.
-- Ticket comment: shape is the outcome and where to see it, such as "Done, it's available for testing on staging again." Link the pull request. Correct with `unslop`.
-- Chat message, email: shape is short and plain, a line break where the thought changes, people named by handle. Correct with `hard-unslop`.
-- Docs: shape is "Docs" below. Correct with `hard-unslop`.
-- Code comment, docstring: shape is the reason, constraint or unit that the code cannot show, not a restatement of the code. Correct with `unslop`.
-  - When a comment would explain a surprise in code you wrote, rename or restructure the code instead, so that it needs no comment.
-- Agent instructions: an agent instruction file, a skill, a prompt, a subagent's brief. Shape is short rules, one per line, with everything the agent needs to act and nothing it would do anyway. Correct the committed ones with `unslop`.
+- Review reply: read `references/review-replies.md` for its shape. Correct with `unslop`.
+- Ticket comment: read `references/ticket-comments.md` for its shape. Correct with `unslop`.
+- Chat message, email: read `references/chat-messages.md` for their shape. Correct with `hard-unslop`.
+- Docs: read `references/docs.md` for their shape. Correct with `hard-unslop`.
+- Code comment, docstring: read `references/code-comments.md` for their shape. Correct with `unslop`.
+- Agent instructions: an agent instruction file, a skill, a prompt, a subagent's brief. Read `references/agent-instructions.md` for their shape. Correct the committed ones with `unslop`.
 
 - Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
 - Fragments are fine in commit subjects, pull request titles, headings and tables.
 - Keep emoji that a repository template requires.
 - Hurry rule: use `unslop` wherever the list says `hard-unslop`.
-
-## Docs
-
-- Say what the thing is and what the reader can do with it.
-- Give one runnable example, with its result.
-- Check every command, path and default against the code. Give each count or file tree the command that regenerates it.
-- Keep each fact on one page, and link to it from the others.
-- Describe only what the code does now. Leave out plans, and keep history to a changelog or decision record.
-- Update the docs in the same change that changes the behavior.
-- Write to the reader as "you", in the present tense and the active voice.
-- Keep each section to one kind, and shape it for that kind. Separate kinds into sections, not into new documents, because the project's rules or templates decide which documents exist.
-  - Kinds: a tutorial, steps to a goal, facts to look up, the reasons behind a design.
-- Write a procedure as numbered steps, each one command of at most about 20 words, with the common case first, and each condition or warning before the step it guards.

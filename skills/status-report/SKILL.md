@@ -29,13 +29,7 @@ The user, or the skill that runs this one, can name a scope. Without one, read e
 2. For each pull request in scope, read its state.
    - `gh pr view <number> --json url,title,state,isDraft,mergeable,reviewDecision,statusCheckRollup,baseRefName,headRefOid`
 3. Read its feedback in scope, from every place where people and bots leave it.
-   - Review threads: `gh api graphql` on `reviewThreads`, with `isResolved` and each thread's comments. A thread waits on the user when it is unresolved and its last comment is neither the user's nor yours.
-   - Review bodies and top-level comments: `gh pr view <number> --json comments,reviews`. One from a person waits on the user when nothing from the user or you came after it.
-   - A bot's review body or comment can hold findings that have no thread, such as an architecture review, or findings outside the diff. They wait on the user until a later run of the bot drops them, or the user declines them. Say when commits came after that run, because they may have fixed some.
-     - A bot that posts a new comment on each run and minimizes the old ones: read only the newest one not minimized.
-     - A bot that edits one comment on each run: read its latest text.
-   - The pull request's body, where a bot may write findings in a section that its markers show.
-   - Check runs on the head commit, whose output can hold a review: `gh api repos/<owner>/<repo>/commits/<sha>/check-runs`, with each run's `output` and annotations.
+   - Read `references/pull-request-feedback.md` for those places.
 4. For each ticket in scope, read its description, state, assignee and every comment, with the team's issue tracker tools. A comment waits on the user when it asks, requests or reports something to them or to the assignee, with no later answer from either.
 5. Mark each item as from a person or a bot. Leave out a bot's status updates, such as a linked pull request's state, or a check that only passed.
 6. Report by ticket, with its pull requests under it.

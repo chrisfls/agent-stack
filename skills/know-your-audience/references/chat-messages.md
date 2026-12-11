@@ -1,0 +1,3 @@
+# Chat messages and emails
+
+Shape is short and plain, a line break where the thought changes, people named by handle.
