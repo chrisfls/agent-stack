@@ -22,6 +22,7 @@ While it is on:
 - Put each open question last, under its own `### ❓ Question: <short title>` heading:
   - A `*Context:*` bullet: what you found, and what the answer changes.
   - One `**1. <name>**` bullet per option, saying what it changes, with `➕` and `➖` child bullets for its pros and cons. Put your recommendation first, marked `(Recommended)`.
+  - Make each `➕` and `➖` a real gain or loss for the user against the other options. Leave out remarks that only describe an option, such as how small it is.
   - A last `*Why I recommend 1:*` bullet.
 - Do not also ask a TL;DR question in the body of the reply.
 
