@@ -3,9 +3,6 @@ name: no-review-nagging
 description: Use when requesting or re-requesting a pull request review, including after pushing new commits.
 disable-model-invocation: true
 user-invocable: false
-metadata:
-  index: engineering-rules-of-thumb
-  index-trigger: when requesting a pull request review
 ---
 
 # No review nagging

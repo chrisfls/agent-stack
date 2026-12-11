@@ -12,6 +12,7 @@ Every harness must behave the same way. They do not need to use the same mechani
 ## Skills
 
 - Write each step with tools that work in every harness, such as Git and `gh`.
+- When the user asks for a change in one harness's terms, such as an Amp Space, write it in terms that hold in every harness, such as a group of threads, and keep the harness's own term in its file under `skills/harnesses/references/`.
 - Name a harness, its tools or its UI only in `skills/harnesses`. A step that needs a harness's own tool names the operation and points at that skill, so that no other plugin skill steers an agent toward a harness it is not running in.
   - Each harness has its own file under `skills/harnesses/references/`, with an entry for every operation under the same headings, so that an agent reads only the file for its harness.
   - Add a missing operation to every one of those files, with a fallback for a harness that lacks the feature, such as a local URL where there is no portal.

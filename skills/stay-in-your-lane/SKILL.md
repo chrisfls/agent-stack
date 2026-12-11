@@ -8,7 +8,7 @@ user-invocable: false
 
 Each checkout belongs to the one thread working in it. Changing it from another thread breaks that thread's work without telling it.
 
-- Keep each ticket's work in one thread of its own, named after the ticket, as `agent-stack:harnesses` says. Leave quick checks and small changes in the thread where the user asks for them.
+- Keep each ticket's work in its own thread, or its own group of threads where the harness groups them, named after the ticket, as `agent-stack:harnesses` says. Leave quick checks and small changes in the thread where the user asks for them.
   - When the user asks for a ticket's work in another thread, hand it to the ticket's thread, or start one when none exists, as `agent-stack:harnesses` says.
 - Edit, test, commit and push only in your own checkout, including through subagents.
   - Your own: the checkout your thread started in, or a worktree you created for this task.

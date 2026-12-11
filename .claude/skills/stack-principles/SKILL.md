@@ -26,7 +26,7 @@ Each fact lives in one place, and everything else points at it. A copy drifts fr
 
 - Give each skill one concern, and keep that concern out of every other skill, so that each skill has a clear distinction from the rest.
 - A skill builds on another by naming it at the step that needs it, and leaves that skill's details to it.
-  - `address-feedback` runs `address-reviews` for each pull request, and says nothing about how to read pull requests or their comments.
+  - `address-reviews` runs `address-code-reviews` for each pull request, and says nothing about how to read pull requests or their comments.
 - When two skills need the same rule, keep it in the skill whose concern it is, and have the other name that skill.
 - When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
 - An add-on names the skill or file of this plugin that holds a fact, instead of copying it. When it changes a convention, it names the source it overrides and states only the difference.

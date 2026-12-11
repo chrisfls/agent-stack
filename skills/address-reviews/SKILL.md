@@ -1,27 +1,15 @@
 ---
 name: address-reviews
-description: Use when the user asks to address the reviews of a pull request.
+description: Use when the user asks to address the feedback on their work, such as a ticket and its pull requests.
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
-  index-trigger: when addressing a pull request's reviews
+  index-trigger: when addressing the feedback on a ticket and its pull requests
 ---
 
 # Address reviews
 
-The project's own review rules win over this skill. Where they leave a choice to the user, such as whether a fix gets a reply, take this skill's answer instead of asking.
-
-1. List the feedback that waits on the user, as `agent-stack:status-report` says for the `pr` scope, or for `pr-humans` or `pr-bots` when the user asks for only one.
-2. Decide each item on its merits: agree, disagree, or answer a question. Who wrote it does not change the decision.
-   - Judge each claim as `agent-stack:no-false-alarms` says for a finding.
-3. Fix what you agree with, and push with `agent-stack:keep-work-pushed`.
-4. Answer by author. A reply about a fix names the commit that made it.
-   - A bot that resolves its own threads after a fix: say nothing, unless you decline.
-   - A bot that cannot read replies: say nothing.
-   - Any other bot: reply with what changed, or why nothing did, then resolve.
-   - A person: reply as `agent-stack:know-your-audience` says for a review reply, and get approval as `agent-stack:ask-before-notifying` says.
-   - Resolve a person's thread after the fix is pushed and the reply posted, when the fix does what they asked or differs from it only in a nit.
-     - Nits: another name, a nearby value, the same check in another place.
-     - When the feedback is itself a nit, its detail is the point, so any difference from it is more than a nit.
-   - When you disagree, or your fix differs by more than a nit, reply and leave the thread open, because the reviewer decides whether your reason holds.
-5. List it again, and report how many threads remain and whom each waits on.
+1. Collect the work and the feedback that waits on the user, as `agent-stack:status-report` says for every scope. With no ticket or pull request named, take all the user's open work.
+2. For each pull request with waiting feedback, follow `agent-stack:address-code-reviews`.
+3. Then, for each ticket with waiting comments, follow `agent-stack:address-product-reviews`, so that its replies can name the fixes from step 2.
+4. Report by ticket, with its pull requests under it: what you answered, and what still waits on whom.
