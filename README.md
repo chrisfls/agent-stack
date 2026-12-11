@@ -2,7 +2,7 @@
 
 agent-stack is a plugin of skills for coding agents in Claude Code and Amp. It holds the practices chrisfls likes to work with and to experiment with: shipping a change from request to pull request, debugging, reviewing, keeping work pushed and writing for other people.
 
-It is not a minimal setup, and it does not keep its skill count low. It adds a skill whenever one is worth trying, and keeps it out of the agent's skill list and context until something calls it, so that a new skill costs a session almost nothing.
+The plugin is not minimal in what it holds, and adds a skill whenever one is worth trying. Its main goal is to keep the agent's context free of anything the task at hand does not need. Most skills stay out of the agent's skill list and context until a skill or the user calls them, so that a new skill costs a session almost nothing.
 
 ## Context cost
 
