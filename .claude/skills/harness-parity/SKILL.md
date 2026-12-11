@@ -36,10 +36,9 @@ For which visibility to give a skill, load `write-skills`.
 
 ## Repositories that vendor this one
 
-A repository that vendors this plugin as a submodule, such as an add-on, keeps three things in step with it. Redo each after changing its source here, and after each update of the submodule there.
+A repository that vendors this plugin as a submodule, such as an add-on, keeps two things in step with it. Redo each after changing its source here, and after each update of the submodule there.
 
 - The adapter: `scripts/install-adapter.sh <add-on root>` copies it unchanged. After changing `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` or `scripts/session-context.sh`, rerun it in each add-on. `--check` reports copies that are out of date.
-- The end-of-turn check: a Claude Code Stop hook in `.claude/settings.json` and an Amp plugin in `.amp/plugins/`, both running this repository's `scripts/check-sync.sh`, as this repository's own two files do.
 - The repository skills: `scripts/link-repository-skills.sh <repository root> <submodule path>` links each of them from that repository's `.claude/skills/`, because neither harness reliably finds skills inside a submodule. Both follow symlinked skill folders. It also writes the `.amp/settings.json` that makes Amp read that folder. Run it against the submodule the repository vendors directly, whose own links already cover what that one vendors. `--check` reports links that are missing or broken.
 
 ## Checking a change
