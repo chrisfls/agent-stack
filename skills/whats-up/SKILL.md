@@ -1,6 +1,6 @@
 ---
 name: whats-up
-description: Use when the user asks for an upstream recap: the status of their pull requests and tickets, and the feedback that waits on them there.
+description: Use when the user asks for an upstream recap, of the status of their pull requests and tickets and the feedback that waits on them there.
 disable-model-invocation: true
 ---
 

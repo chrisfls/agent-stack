@@ -1,6 +1,6 @@
 ---
 name: recap
-description: Use when the user calls it for a thread recap: what happened in this thread since their last message, and what waits on them.
+description: Use when the user calls it for a thread recap, of what happened in this thread since their last message and what waits on them.
 disable-model-invocation: true
 ---
 
