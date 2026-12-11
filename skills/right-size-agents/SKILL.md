@@ -18,7 +18,7 @@ Pick each agent's model and thinking from its job, for the best accuracy at the 
 - Large-volume research or reading that needs little judgment: Haiku, the lowest thinking
 - Coding: Sonnet high
 - Reviewing a draft message: Sonnet high
-- Orchestrating other threads, or leading a long session: Opus medium
+- Orchestrating other threads, or leading a long session: Opus low or medium. An orchestrator starts each agent it needs on the model that agent's job calls for, cheaper or stronger than its own.
 - Validation, such as checking a change or a claim: Opus low, or Haiku extra high for many simple, mechanical checks
 - Planning and architecture: Opus high, or Fable low for the hardest designs
 - Deciding in the user's place, when they are not to be asked: Opus high, or Fable low, medium or high as the decision gets more critical
