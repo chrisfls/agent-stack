@@ -8,9 +8,9 @@ The plugin is not minimal in what it holds, and adds a skill whenever one is wor
 
 Only 5 of its 47 skills appear in the agent's skill list. The other 42, 27 of them commands, stay out of context until a skill or the user loads them.
 
-In Claude Code, the plugin adds about 530 input tokens to a session: about 400 for its skill list, and about 130 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
+In Claude Code, the plugin adds about 500 input tokens to a session: about 400 for its skill list, and about 100 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
 
-To measure it, run `claude -p "Reply with OK." --output-format json` in an empty folder, once with the plugin enabled and once disabled, and compare the sums of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`. The figures above come from Claude Code 2.1.337 on 2026-12-11, with no other plugin that depends on this one enabled.
+To measure it, run `claude -p "Reply with OK." --output-format json` in an empty folder, once with the plugin enabled and once disabled, and compare the sums of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`. The figures above come from Claude Code 2.1.337 on 2026-12-11, with no other plugin that depends on this one enabled. The note's figure is scaled from that measurement by the change in the note's length, and not measured again.
 
 ## Install
 
@@ -42,9 +42,14 @@ To update, run `claude plugin marketplace update agent-stack`, then `claude plug
 - Listed skills (5) appear in the agent's skill list. The agent loads one when its description fits the task.
 - Hidden skills (42) set `disable-model-invocation: true`. Another skill, or the user, names one by its qualified name, such as `agent-stack:no-guesswork`.
   - `engineering-rules-of-thumb` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each. Commands that run only when you ask for them, such as `ship-task` and the modes, stay out of it.
-  - The hidden skills that join it and are no commands live in its folder, as `skills/engineering-rules-of-thumb/<name>/`, so that `skills/` itself holds only the skills you see: listed skills, commands and the index.
   - Other skills name a hidden skill at the step that needs it.
 - Commands (27 of the hidden skills) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
+
+Skills live inside the folder of the skill they are part of, their owner, so that `skills/` itself holds only the skills that stand on their own, such as `skills/engineering-rules-of-thumb/` with its hidden skills and commands in it, or `skills/address-reviews/address-code-reviews/no-review-nagging/`. A skill declares its owner with `owner: <skill>` under `metadata:`, and a hidden skill that joins an index skill and is no command has that index skill for its owner. Names never change because of a move: the qualified name comes from the skill's `name`. `scripts/check-placement.sh` checks it all.
+
+- Claude Code registers only `skills/<name>/SKILL.md` by itself, so `.claude-plugin/plugin.json` lists the folder of each nested command under `"skills"`. A nested hidden skill that is no command needs no line.
+- The note from the SessionStart hook tells Claude Code to read a hidden skill's `SKILL.md` from the folder named after it under `skills/`, at any depth.
+- The Amp adapter registers every skill from the folder that `scripts/skills.sh` gives.
 
 Claude Code and Amp load hidden skills in different ways, which [docs/building-on-it.md](docs/building-on-it.md#how-hidden-skills-load) explains.
 
@@ -55,7 +60,7 @@ Commands are marked "(command)".
 In the agent's skill list:
 
 - `stay-in-your-lane`: keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone.
-- `safe-deletion`: ask before deleting work that no Git remote holds and that cannot be rebuilt.
+- `safe-delete`: ask before deleting work that no Git remote holds and that cannot be rebuilt.
 - `naming-things`: pick a clear name, and mark new concepts' names as provisional.
 - `right-size-agents`: pick each subagent's model and thinking from its job.
 - `engineering-rules-of-thumb`: the index that points the agent to hidden skills, such as `no-guesswork` and `stop-digging`, when their situations come up.
@@ -109,7 +114,7 @@ Modes, which you turn on and off with their command. Each stays on until you tur
 - `autonomous-mode` (command): let the agent finish a task without the user, and keep it from harm that no later step can undo.
 - `hurry-mode` (command): skip the slow checks that a later step still catches.
 - `tldr-mode` (command): end long replies with a short digest.
-- `push-often-mode` (command): follow `keep-work-pushed` for every change.
+- `always-push-mode` (command): follow `keep-work-pushed` for every change.
 - `draft-first-mode` (command): follow `ask-before-notifying` for every message and notification.
 - `straight-answers-mode` (command): follow `straight-answers` for every reply.
 
