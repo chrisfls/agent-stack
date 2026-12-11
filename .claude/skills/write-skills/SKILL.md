@@ -74,9 +74,9 @@ Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote the
 
 ## Repository skills
 
-Skills that only maintain a repository, such as `cache-docs`, live in its `.agents/skills/`, where Amp reads them, each linked from `.claude/skills/`, where Claude Code reads it. The plugin ships only `skills/`, so its users never get them.
+Skills that only maintain a repository, such as `cache-docs`, live in its `.claude/skills/`. Claude Code reads that folder, and Amp reads it because the repository's `.amp/settings.json` sets `amp.skills.path` to it. The plugin ships only `skills/`, so its users never get them.
 
-- Give one that the user starts by hand `disable-model-invocation: true`, as `cache-docs` has. To follow a hidden one, read `.agents/skills/<name>/SKILL.md`.
+- Give one that the user starts by hand `disable-model-invocation: true`, as `cache-docs` has. To follow a hidden one, read `.claude/skills/<name>/SKILL.md`.
 - Give the others no visibility fields, so that agents find them by their description.
 - For how a repository that vendors this one links them, load `harness-parity`.
 

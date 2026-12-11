@@ -30,6 +30,7 @@ For which visibility to give a skill, load `write-skills`.
 - `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
 - Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
 - A plugin's `session-context.md`, when it exists, starts every session: Claude Code's SessionStart hook prints it, and the Amp adapter adds it to the first message of each thread. Keep it to a few lines, for behavior that must hold from the first turn, such as a mode that starts on.
+- Keep repository skills in `.claude/skills/` only, which Claude Code reads. Amp reads it only through `amp.skills.path` in the repository's `.amp/settings.json`, because a user may turn off Amp's reading of Claude Code's folders. Never add a `.agents/skills/` copy.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp.
 
 ## Repositories that vendor this one
@@ -38,7 +39,7 @@ A repository that vendors this plugin as a submodule, such as an add-on, keeps t
 
 - The adapter: `scripts/install-adapter.sh <add-on root>` copies it unchanged. After changing `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` or `scripts/session-context.sh`, rerun it in each add-on. `--check` reports copies that are out of date.
 - The end-of-turn check: a Claude Code Stop hook in `.claude/settings.json` and an Amp plugin in `.amp/plugins/`, both running this repository's `scripts/check-sync.sh`, as this repository's own two files do.
-- The repository skills: `scripts/link-repository-skills.sh <repository root> <submodule path>` links each of them from that repository's `.agents/skills/` and `.claude/skills/`, because neither harness reliably finds skills inside a submodule. Both follow symlinked skill folders. Run it against the submodule the repository vendors directly, whose own links already cover what that one vendors. `--check` reports links that are missing or broken.
+- The repository skills: `scripts/link-repository-skills.sh <repository root> <submodule path>` links each of them from that repository's `.claude/skills/`, because neither harness reliably finds skills inside a submodule. Both follow symlinked skill folders. It also writes the `.amp/settings.json` that makes Amp read that folder. Run it against the submodule the repository vendors directly, whose own links already cover what that one vendors. `--check` reports links that are missing or broken.
 
 ## Checking a change
 

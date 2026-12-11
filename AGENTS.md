@@ -18,7 +18,7 @@ This repository is meant to be public.
 
 ## Repository skills
 
-The rules for developing this repository live in repository skills, in `.agents/skills/`, where Amp reads them, each linked from `.claude/skills/`, where Claude Code reads it. The plugin ships only `skills/`, so its users never get them. Load the one for a change before making it:
+The rules for developing this repository live in repository skills, in `.claude/skills/`, where Claude Code reads them and Amp reads them through `.amp/settings.json`. The plugin ships only `skills/`, so its users never get them. Load the one for a change before making it:
 
 - `stack-principles`: deciding what to add, change or remove, and where it belongs.
 - `write-skills`: a skill, a template or an index skill.
