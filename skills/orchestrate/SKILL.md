@@ -1,0 +1,18 @@
+---
+name: orchestrate
+description: Use when leading work that other threads or agents do, from a central thread that starts them, talks with them and gathers their results.
+disable-model-invocation: true
+---
+
+# Orchestrate
+
+Lead from this thread: keep the decisions and the user's conversation here, and hand the work to child agents. Do each step with your harness's tools, under "Lead child threads" in `agent-stack:harnesses`. Where the harness already does a step natively, use its way and add nothing on top.
+
+1. Split the work into tasks that a child can finish alone, and size each child with `agent-stack:right-size-agents`.
+2. Brief each child so the brief stands alone: the goal, its scope, what is already ruled out, the files to read, what done means, and how to reach this thread. Tell it to report back when it is done, blocked or has a question, and to ask instead of guessing.
+3. While children work, do the work that does not depend on them, or end the turn. Never poll: the harness tells this thread when a child reports.
+4. Answer a child's question or blocker with a message. Send follow-up work to the child that holds its context, instead of starting a new one.
+5. Check each result against its brief before trusting it: read the diff, files or output it names. A child that went quiet may be waiting for input, not done.
+6. Pass one child's result to another yourself, in a brief or a message, so that every exchange goes through this thread.
+7. Stop each child that is no longer needed.
+8. Tell the user what matters from the results, and name each child by its link or name.

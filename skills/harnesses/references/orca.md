@@ -25,6 +25,12 @@ Orca is a desktop app that runs terminal agents, such as Claude Code, in paralle
 - Find the agent with `orca agent list --json`.
 - Send a chat agent a self-contained brief with `orca agent send <id> "<brief>" --json`. Send a terminal agent one with `orca orchestration send --to <handle> --subject "<topic>" --body "<brief>" --json`.
 
+## Lead child threads
+
+- Start a child that reports back as an Orca worker, as the `orchestration` guide says, and give it this agent's `ORCA_TERMINAL_HANDLE`. Then end the turn: Orca wakes this agent with the result.
+- Or start one with the Agent tool in the background, as in Claude Code.
+- Message a child as "Hand work to another thread" says.
+
 ## Find earlier sessions on a ticket or branch
 
 - `orca search "<ticket or branch>" --json`, after `orca search --index-status --json` shows that the user turned search on. Each hit names its session and a `resumeCommand`.

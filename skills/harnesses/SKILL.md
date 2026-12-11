@@ -27,6 +27,7 @@ In any of the Claude Code harnesses, also read `references/claude-code-features.
 - Start an agent on a branch in a new worktree
 - Move this thread to a new worktree
 - Hand work to another thread
+- Lead child threads, for `agent-stack:orchestrate`
 - Find earlier sessions on a ticket or branch
 - Start a thread for a ticket
 - Name this thread after the ticket

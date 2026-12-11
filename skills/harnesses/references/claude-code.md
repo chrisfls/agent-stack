@@ -18,6 +18,12 @@ Claude Code's terminal or desktop app, on its own. When one of its optional feat
 
 - Find the session with `ListAgents`, and send it a self-contained brief with `SendMessage`.
 
+## Lead child threads
+
+- Start a child with the Agent tool and `run_in_background: true`. Its final report arrives on its own when it ends, so end the turn instead of polling.
+- A child cannot message this session before it ends, so brief it to end its run with its question or blocker. Answer by continuing it with `SendMessage` to its ID, which keeps its context.
+- Stop a child with `TaskStop`.
+
 ## Find earlier sessions on a ticket or branch
 
 - Search the session transcripts under `~/.claude/projects/` for it.

@@ -6,7 +6,7 @@ The plugin is not minimal in what it holds, and adds a skill whenever one is wor
 
 ## Context cost
 
-Only 5 of its 46 skills appear in the agent's skill list. The other 41, 26 of them commands, stay out of context until a skill or the user loads them.
+Only 5 of its 47 skills appear in the agent's skill list. The other 42, 27 of them commands, stay out of context until a skill or the user loads them.
 
 In Claude Code, the plugin adds about 530 input tokens to a session: about 400 for its skill list, and about 130 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
 
@@ -40,11 +40,11 @@ To update, run `claude plugin marketplace update agent-stack`, then `claude plug
 `scripts/skills.sh` prints each skill's visibility.
 
 - Listed skills (5) appear in the agent's skill list. The agent loads one when its description fits the task.
-- Hidden skills (41) set `disable-model-invocation: true`. Another skill, or the user, names one by its qualified name, such as `agent-stack:no-guesswork`.
+- Hidden skills (42) set `disable-model-invocation: true`. Another skill, or the user, names one by its qualified name, such as `agent-stack:no-guesswork`.
   - `engineering-rules-of-thumb` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each. Commands that run only when you ask for them, such as `ship-task` and the modes, stay out of it.
   - The hidden skills that join it and are no commands live in its folder, as `skills/engineering-rules-of-thumb/<name>/`, so that `skills/` itself holds only the skills you see: listed skills, commands and the index.
   - Other skills name a hidden skill at the step that needs it.
-- Commands (26 of the hidden skills) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
+- Commands (27 of the hidden skills) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
 
 Claude Code and Amp load hidden skills in different ways, which [docs/building-on-it.md](docs/building-on-it.md#how-hidden-skills-load) explains.
 
@@ -93,6 +93,7 @@ Understanding and planning:
 - `how` (command): explain how code works and where something belongs.
 - `why` (command): explain why code or a design is the way it is, with sources.
 - `teach` (command): run `how` and `why`, and combine them into one explanation.
+- `orchestrate` (command): lead work that other threads do from one thread that starts them, talks with them and gathers their results.
 - `recap` (command): a thread recap: what happened in this thread since the user's last message, and what waits on them.
 
 Writing:
