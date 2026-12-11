@@ -79,6 +79,6 @@ while IFS= read -r sub; do
 done < <(git -C "$root" submodule foreach --quiet --recursive 'echo "$displaypath"')
 
 if ((problems)); then
-  echo "Before finishing, commit and push each repository from the innermost submodule outward, and record each new submodule commit in its parent."
+  echo "Fix only what your own changes caused: commit and push them from the innermost submodule outward, and record each new submodule commit in its parent. Leave changes that another session made, and name them in your reply."
   exit 1
 fi

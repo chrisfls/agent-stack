@@ -20,5 +20,5 @@ Treat every unpushed change as already lost.
 - Before deleting anything, follow `agent-stack:safe-deletion`.
 - Never commit secrets.
 - Before each commit and push, run the checks that `agent-stack:pre-commit-checks` says.
-- Before your final reply, run `../../scripts/check-sync.sh --fetch` from this skill's folder, and fix everything it reports.
+- Before your final reply, run `../../scripts/check-sync.sh --fetch` from this skill's folder. Fix what your own changes caused, and name the rest in your reply, such as files that another session changed.
 - When a push fails, say so at the top of your reply, with the error.
