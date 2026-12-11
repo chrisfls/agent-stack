@@ -1,6 +1,6 @@
 ---
 name: engineering-rules-of-thumb
-description: Use when addressing the feedback on a ticket and its pull requests; addressing a pull request's reviews; addressing a ticket's comments; turning autonomous mode on or off; measuring performance, or before reporting a speedup or regression; checking what a change could break outside its diff; the user corrects a mistake the stack should have prevented; the user turns hurry mode on or off; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; requesting a pull request review; a stacked branch changes, or the user asks to restack; continuing or restarting earlier work; taking a change to a pushed branch or pull request; asked to ship a ticket or a change; the user states a preference that should last; asked for the status of the user's work; two attempts based on the same idea have failed; writing, changing or keeping a test; or asked why code or a design was built the way it is.
+description: Use when addressing the feedback on a ticket and its pull requests; addressing a pull request's reviews; addressing a ticket's comments; turning autonomous mode on or off; measuring performance, or before reporting a speedup or a regression; checking what a change could break outside its diff; the user corrects a mistake the stack should have prevented; the user turns hurry mode on or off; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; requesting a pull request review; a stacked branch changes, or the user asks to restack; continuing or restarting earlier work; taking a change to a pushed branch or pull request; asked to ship a ticket or a change; the user states a preference that should last; asked for the status of the user's work; two attempts based on the same idea have failed; writing, changing or keeping a test; or asked why code or a design was built the way it is.
 user-invocable: false
 ---
 
@@ -14,7 +14,7 @@ When one of these situations comes up, read its skill and follow it.
 - `agent-stack:address-reviews`: Use when the user asks to address the reviews of a pull request.
 - `agent-stack:address-ticket-feedback`: Use when the user asks to address the feedback on a ticket, such as the questions and requests in its comments.
 - `agent-stack:autonomous-mode`: Use when the user turns autonomous mode on or off.
-- `agent-stack:benchmark-checklist`: Use when measuring performance, or before reporting a speedup or regression.
+- `agent-stack:benchmarking`: Use when measuring performance, or before reporting a speedup or a regression.
 - `agent-stack:blast-radius`: Use when checking what a change could break outside its diff.
 - `agent-stack:correct`: Use when the user corrects an agent for a mistake that the agent stack should have prevented, or asks to find the mistakes agents keep repeating.
 - `agent-stack:hurry-mode`: Use when the user turns hurry mode on or off.
