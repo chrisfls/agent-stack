@@ -1,15 +1,15 @@
-# Research for catch-up
+# Research for recap
 
-The reasoning behind `skills/catch-up`, and where its ideas come from. No skill names this file, so agents do not load it.
+The reasoning behind `skills/recap`, and where its ideas come from. No skill names this file, so agents do not load it.
 
-Renamed from `catch-me-up` on 2026-12-11, at the maintainer's request.
+Renamed from `catch-me-up` on 2026-12-11, then to `recap` the same day, so that `catch-up` could name the report on pull requests and tickets, which reads as catching up on what happened elsewhere.
 
 ## Reasoning
 
 - The user returns to a long session, often with several threads running, and needs the decisions waiting on them more than the story of the work. The reply spends its words on those decisions.
 - Each decision carries enough to make it from the reply alone: the pick, the evidence, the effect on users and the risk. Dropping items to stay short defeats the purpose.
-- The turn is read-only, so that catching up never changes what the user is catching up on.
-- The reply shape stays with `straight-answers`. This skill states only where a catch-up differs from it.
+- The turn is read-only, so that a recap never changes what it reports.
+- The reply shape stays with `straight-answers`. This skill states only where a recap differs from it.
 
 ## Sources
 

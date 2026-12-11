@@ -1,6 +1,7 @@
 ---
 name: keep-work-pushed
 description: Use when you change files in a Git repository.
+disable-model-invocation: true
 user-invocable: false
 ---
 

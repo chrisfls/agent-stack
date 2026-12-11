@@ -11,7 +11,7 @@ metadata:
 
 The team's own rules for its issue tracker win over this skill.
 
-1. List the comments that wait on the user, as `agent-stack:status-report` says for the `ticket` scope. Skip those from bots and integrations.
+1. List the comments that wait on the user, as `agent-stack:catch-up` says for the `ticket` scope. Skip those from bots and integrations.
 2. Decide each one on its merits, as `agent-stack:address-code-reviews` says.
 3. Do the work. For code, push with `agent-stack:keep-work-pushed`.
 4. Answer each in its thread, where the tracker has threads, with a reply or a reaction, as `agent-stack:know-your-audience` says for a ticket comment, and get approval as `agent-stack:ask-before-notifying` says.

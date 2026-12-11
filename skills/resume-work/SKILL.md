@@ -13,7 +13,7 @@ The user may start the same work more than once, in this thread or another. Find
 
 1. Read every source that can show progress:
    - Branches, local and remote, that name the ticket or the change, with their commits and whether they are pushed, and the worktrees that hold them: `git branch -a`, `git worktree list`.
-   - Their pull requests, with their state and the feedback that waits on them, as `agent-stack:status-report` says.
+   - Their pull requests, with their state and the feedback that waits on them, as `agent-stack:catch-up` says.
    - The ticket's state, assignee and comments, with the team's issue tracker tools.
    - Earlier agent sessions on the same ticket or branch, found as `agent-stack:harnesses` says.
    - The agent's memory and the user's notes, such as daily notes, when a tool can search them.

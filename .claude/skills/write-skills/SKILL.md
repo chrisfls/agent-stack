@@ -29,7 +29,7 @@ Give each skill the narrowest visibility that still lets it be found. Most skill
 
 - Hidden, the default: `disable-model-invocation: true` and `user-invocable: false`. It costs no context until it is loaded, and an index skill, another skill or the bootstrap names it.
 - Command: only `disable-model-invocation: true`, for a workflow or a toggle that the user would start by hand, such as `ship-task` or `hurry-mode`.
-- Listed: only `user-invocable: false`, for a skill of general use that the agent must load from the context at any time, without being told, such as `keep-work-pushed`, or an index skill.
+- Listed: only `user-invocable: false`, for a skill of general use that the agent must load from the context at any time, without being told, such as `safe-deletion`, or an index skill.
 
 ## Names and descriptions
 
