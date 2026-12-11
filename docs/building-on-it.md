@@ -17,7 +17,7 @@ An override is a skill that changes what a skill of another plugin says.
 
 ## How hidden skills load
 
-Hidden skills come from poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), which keeps the agent's context small by hiding most of its skills until a skill or the user names one. A hidden skill sets `disable-model-invocation: true`, which keeps it out of the agent's skill list. Each harness needs its own way to load one by name.
+Hidden skills come from poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack), which keeps the agent's context small by hiding skills until a skill or the user names one. A hidden skill sets `disable-model-invocation: true`, which keeps it out of the agent's skill list. Each harness needs its own way to load one by name.
 
 - Claude Code's Skill tool refuses hidden skills. The SessionStart hook in `hooks/hooks.json` runs `scripts/session-context.sh`, which tells the agent to read a hidden skill's `SKILL.md` by its path instead, from the folder named after the skill under `skills/`, at any depth, and to pass that path to a subagent that needs the skill. Reading a file outside the session's folder needs permission: Claude Code asks for it unless the permission mode or settings allow it, and `claude -p` refuses it without `--add-dir`.
 - The Amp adapter, `amp/index.ts`, registers each skill from the folder that `scripts/skills.sh` gives, and each hidden one with `listed: false`. Amp keeps it out of the skill list, and its skill tool still loads it by its qualified name.
