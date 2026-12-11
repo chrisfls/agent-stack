@@ -4,6 +4,7 @@ description: Use when a branch in a stack of pull requests gets new commits, mer
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when a stacked branch changes, or the user asks to restack
 ---
 
 # Restack

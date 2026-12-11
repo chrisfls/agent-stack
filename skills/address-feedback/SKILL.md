@@ -4,6 +4,7 @@ description: Use when the user asks to address the feedback on their work, such 
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when addressing the feedback on a ticket and its pull requests
 ---
 
 # Address feedback

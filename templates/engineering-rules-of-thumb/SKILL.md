@@ -1,6 +1,6 @@
 ---
 name: engineering-rules-of-thumb
-description: Use {{triggers}}.
+description: Use when {{triggers}}.
 user-invocable: false
 ---
 

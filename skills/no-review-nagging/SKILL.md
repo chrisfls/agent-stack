@@ -5,6 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when requesting a pull request review
 ---
 
 # No review nagging

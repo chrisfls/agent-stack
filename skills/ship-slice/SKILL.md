@@ -4,6 +4,7 @@ description: Use when taking a change from the request to a pushed branch, or to
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when taking a change to a pushed branch or pull request
 ---
 
 # Ship slice

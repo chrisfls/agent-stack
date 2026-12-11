@@ -4,6 +4,7 @@ description: Use when the user corrects an agent for a mistake that the agent st
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when the user corrects a mistake the stack should have prevented
 ---
 
 # Correct

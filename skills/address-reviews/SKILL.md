@@ -4,6 +4,7 @@ description: Use when the user asks to address the reviews of a pull request.
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when addressing a pull request's reviews
 ---
 
 # Address reviews

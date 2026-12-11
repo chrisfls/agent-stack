@@ -4,6 +4,7 @@ description: Use when the user asks for the status of their work, such as their 
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when asked for the status of the user's work
 ---
 
 # Status report

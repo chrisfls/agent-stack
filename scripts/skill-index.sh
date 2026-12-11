@@ -5,11 +5,15 @@
 # templates/<name>/SKILL.md, and this script writes skills/<name>/SKILL.md from it,
 # replacing two placeholders:
 #   {{index}}     one line per skill that joins it: "- `<plugin>:<skill>`: <description>"
-#   {{triggers}}  the same descriptions, each without its leading "Use " and final period,
-#                 joined with "; ", and with "or " before the last
+#   {{triggers}}  each joining skill's trigger, without its leading "when" and final period,
+#                 joined with "; ", and with "or " before the last. Write "Use when {{triggers}}."
+#                 The trigger is the skill's "index-trigger:", or else its description after "Use".
 # A skill joins an index with these lines in its frontmatter:
 #   metadata:
 #     index: <index skill name>
+#     index-trigger: when <a shorter trigger, for the index's description>   (optional)
+# An index skill's description may be at most 1024 characters, the Agent Skills limit. Past it,
+# this script fails: give the longest triggers a shorter index-trigger.
 # A vendored skill, which cannot be edited, joins with a row in vendor/index.tsv instead:
 #   <skill> TAB <index skill name> TAB <description, in the form "Use when ...">
 # Never edit a generated SKILL.md by hand. Edit its template, and run this script again.
@@ -49,26 +53,28 @@ description() {
   printf '%s' "$value"
 }
 
-# Print the index a skill joins, from "index:" under "metadata:".
-joins() {
-  frontmatter "$1" | awk '
+# Print the value of key $2 under "metadata:".
+metadata() {
+  frontmatter "$1" | awk -v key="$2" '
     /^metadata:[[:space:]]*$/ { inside = 1; next }
     inside && /^[^[:space:]]/ { inside = 0 }
-    inside && /^[[:space:]]+index:/ { sub(/^[[:space:]]+index:[[:space:]]*/, ""); print; exit }'
+    inside && $1 == key ":" { sub(/^[[:space:]]+[^:]+:[[:space:]]*/, ""); print; exit }'
 }
 
-# Print "<skill> TAB <description>" for each skill that joins index $1, sorted by skill.
+# Print "<skill> TAB <description> TAB <trigger>" for each skill that joins index $1, sorted by skill.
 members() {
-  local file name
+  local file name text trigger
   {
     for file in "$root"/skills/*/SKILL.md; do
       [[ -e "$file" ]] || continue
-      [[ "$(joins "$file")" == "$1" ]] || continue
+      [[ "$(metadata "$file" index)" == "$1" ]] || continue
       name="$(basename "$(dirname "$file")")"
-      printf '%s\t%s\n' "$name" "$(description "$file")"
+      text="$(description "$file")"
+      trigger="$(metadata "$file" index-trigger)"
+      printf '%s\t%s\t%s\n' "$name" "$text" "${trigger:-${text#Use }}"
     done
     if [[ -f "$root/vendor/index.tsv" ]]; then
-      awk -F '\t' -v index_name="$1" '$1 !~ /^#/ && $2 == index_name { print $1 "\t" $3 }' "$root/vendor/index.tsv"
+      awk -F '\t' -v index_name="$1" '$1 !~ /^#/ && $2 == index_name { t = $3; sub(/^Use /, "", t); print $1 "\t" $3 "\t" t }' "$root/vendor/index.tsv"
     fi
   } | sort
 }
@@ -81,15 +87,14 @@ for template in "$root"/templates/*/SKILL.md; do
 
   index=""
   triggers=()
-  while IFS=$'\t' read -r skill text; do
+  while IFS=$'\t' read -r skill text trigger; do
     [[ -n "$skill" ]] || continue
     if [[ ! -f "$root/skills/$skill/SKILL.md" ]]; then
       echo "skill-index: $skill joins $name but has no skills/$skill/SKILL.md" >&2
       exit 2
     fi
     index+="- \`$plugin:$skill\`: $text"$'\n'
-    trigger="${text%.}"
-    triggers+=("${trigger#Use }")
+    triggers+=("${trigger%.}")
   done < <(members "$name")
   if [[ -z "$index" ]]; then
     echo "skill-index: no skill joins $name" >&2
@@ -100,15 +105,16 @@ for template in "$root"/templates/*/SKILL.md; do
   if grep -qF '{{triggers}}' "$template"; then
     for i in "${!triggers[@]}"; do
       if [[ "${triggers[$i]}" != when\ * ]]; then
-        echo "skill-index: $name lists triggers, so each description it lists must start with \"Use when\"" >&2
+        echo "skill-index: $name lists triggers, so each trigger it lists must start with \"when\": ${triggers[$i]}" >&2
         exit 2
       fi
+      trigger="${triggers[$i]#when }"
       if ((i == 0)); then
-        joined="${triggers[$i]}"
+        joined="$trigger"
       elif ((i == ${#triggers[@]} - 1)); then
-        joined+="; or ${triggers[$i]}"
+        joined+="; or $trigger"
       else
-        joined+="; ${triggers[$i]}"
+        joined+="; $trigger"
       fi
     done
   fi
@@ -126,6 +132,12 @@ for template in "$root"/templates/*/SKILL.md; do
       new+=$'\n'"<!-- Generated from templates/$name/SKILL.md by skill-index.sh. Edit the template, not this file. -->"$'\n'
     fi
   done <"$template"
+
+  length="$(printf '%s' "$new" | awk 'NR > 1 && /^---$/ { exit } /^description:/ { sub(/^description:[[:space:]]*/, ""); print length($0); exit }')"
+  if ((${length:-0} > 1024)); then
+    echo "skill-index: $name's description has $length characters, past the limit of 1024; give the longest triggers a shorter index-trigger" >&2
+    exit 2
+  fi
 
   if [[ -f "$target" ]] && cmp -s <(printf '%s' "$new") "$target"; then continue; fi
   if ((check)); then

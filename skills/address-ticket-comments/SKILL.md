@@ -4,6 +4,7 @@ description: Use when the user asks to address the comments on a ticket.
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when addressing a ticket's comments
 ---
 
 # Address ticket comments

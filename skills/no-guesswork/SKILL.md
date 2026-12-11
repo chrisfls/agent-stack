@@ -5,6 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when a test fails or code misbehaves
 ---
 
 # No guesswork

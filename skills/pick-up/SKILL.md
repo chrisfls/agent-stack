@@ -4,6 +4,7 @@ description: Use when the user asks to continue earlier work, or when starting w
 disable-model-invocation: true
 metadata:
   index: engineering-rules-of-thumb
+  index-trigger: when continuing or restarting earlier work
 ---
 
 # Pick up
