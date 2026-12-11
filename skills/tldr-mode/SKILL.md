@@ -6,25 +6,22 @@ disable-model-invocation: true
 
 # TL;DR mode
 
-TL;DR mode ends each turn with a short digest. It starts off, unless the session's context turns it on, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
+TL;DR mode ends a long reply with a short digest. It starts off, unless the session's context turns it on, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
 
 While it is on:
 
-- End the last message of each turn in which you did work or asked a question with a `**TL;DR**` section. Write nothing after it.
-- Skip it when the whole reply is three lines or fewer and asks nothing.
-- Skip it while work you are waiting for still runs. End with one or two sentences on what runs and what you will do when it reports.
-  - A background command, a subagent.
-- Write it as bullets only:
-  - One to four outcome bullets first, each starting with `🔄 **Changed:**`, `🔎 **Found:**`, `❌ **Failed:**` or `➡️ **Next:**`.
-  - Under each, at most three child bullets of evidence, with `file:line` for code.
+- End the last message of a turn with a `**TL;DR**` section only when the user would not read all of it: it reports several changes, findings or decisions, and runs past about 25 lines. Write nothing after it.
+  - Leave it out of a short reply, a single result or a plain answer, even after a lot of work, because it would only repeat the reply.
+  - Leave it out while work you wait for still runs.
+- Write it as one to four bullets, each starting with `🔄 **Changed:**`, `🔎 **Found:**`, `❌ **Failed:**` or `➡️ **Next:**`, each with at most two child bullets of evidence, with `file:line` for code.
 - Make each bullet clear without the rest of the reply, so never "see above".
-- Keep it to about 12 lines, not counting questions.
-- Put each open question last, under its own `### ❓ Question: <short title>` heading:
+- Keep it to about 8 lines.
+- Put each open question at the end of the reply, after any TL;DR, under its own `### ❓ Question: <short title>` heading:
   - A `*Context:*` bullet: what you found, and what the answer changes.
   - One `**1. <name>**` bullet per option, saying what it changes, with `➕` and `➖` child bullets for its pros and cons. Put your recommendation first, marked `(Recommended)`.
   - Make each `➕` and `➖` a real gain or loss for the user against the other options. Leave out remarks that only describe an option, such as how small it is.
   - A last `*Why I recommend 1:*` bullet.
-- Do not also ask a TL;DR question in the body of the reply.
+- Ask each question only there, not also earlier in the reply.
 
 Example:
 
