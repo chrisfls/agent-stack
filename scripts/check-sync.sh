@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check that a repository and all of its submodules are committed, pushed and up to date,
-# and that their skill indexes are current (see skill-index.sh).
+# that their skill indexes are current (see skill-index.sh), and that their overrides are declared
+# (see check-overrides.sh).
 #
 # Usage: check-sync.sh [--fetch] [path]
 #   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
@@ -30,11 +31,15 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index overrides
   [[ "$path" == . ]] && dir="$root"
 
   if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
     report "$path" "$index"
+  fi
+
+  if [[ -f "$dir/.claude-plugin/plugin.json" ]] && ! overrides="$("$here/check-overrides.sh" "$dir" "$root" 2>&1)"; then
+    report "$path" "$overrides"
   fi
 
   changes="$(git -C "$dir" status --porcelain --ignore-submodules=none)"
