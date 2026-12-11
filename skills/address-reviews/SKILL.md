@@ -9,7 +9,7 @@ metadata:
 
 # Address reviews
 
-The project's own review rules win over this skill.
+The project's own review rules win over this skill. Where they leave a choice to the user, such as whether a fix gets a reply, take this skill's answer instead of asking.
 
 1. List the feedback that waits on the user, as `agent-stack:status-report` says for the `pr` scope, or for `pr-humans` or `pr-bots` when the user asks for only one.
 2. Decide each item on its merits: agree, disagree, or answer a question. Who wrote it does not change the decision.
@@ -20,7 +20,8 @@ The project's own review rules win over this skill.
    - A bot that cannot read replies: say nothing.
    - Any other bot: reply with what changed, or why nothing did, then resolve.
    - A person: reply as `agent-stack:know-your-audience` says for a review reply, and get approval as `agent-stack:ask-before-notifying` says.
-   - Resolve a person's thread once a fix that does what they asked is pushed, or one that differs from it only in a nit, with a reply that says what differs.
+   - Resolve a person's thread after the fix is pushed and the reply posted, when the fix does what they asked or differs from it only in a nit.
      - Nits: another name, a nearby value, the same check in another place.
+     - When the feedback is itself a nit, its detail is the point, so any difference from it is more than a nit.
    - When you disagree, or your fix differs by more than a nit, reply and leave the thread open, because the reviewer decides whether your reason holds.
 5. List it again, and report how many threads remain and whom each waits on.
