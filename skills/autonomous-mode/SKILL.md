@@ -17,6 +17,7 @@ While it is on:
 - Deploy to a staging environment only when all the work is done and CI passes on every branch, as `agent-stack:harnesses` says for waiting on CI.
 - Ask the user nothing. Where you would ask, ask an agent instead, sized as `agent-stack:right-size-agents` says for deciding in the user's place. Give it the question, the options and what each risks, and follow its answer.
 - Skip each step that needs the user's approval, such as sending a message or deleting something, and keep working.
+- Send no message and take no action that notifies people, as `agent-stack:ask-before-notifying` defines them, even when an agent says to. Keep each draft for the final report.
 - Finish with the work ready for the user to try: running where they can open it, as `agent-stack:harnesses` says, or in the staging environment that fits it best.
-- End with a report of the decisions that agents made, the steps you skipped for approval, and where to try the work.
+- End with a report of the decisions that agents made, the steps you skipped for approval, the drafts you kept, and where to try the work.
 - Tell each subagent or thread you start that autonomous mode is on.
