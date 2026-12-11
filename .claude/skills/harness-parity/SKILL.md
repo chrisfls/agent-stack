@@ -26,10 +26,10 @@ Every harness must behave the same way. They do not need to use the same mechani
 
 ## How each harness delivers skills
 
-For which visibility to give a skill, load `write-skills`.
+For which visibility to give a skill, load `writing-skills`.
 
 - `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
-- A skill lives in its owner's folder, at any depth, as `write-skills` says. Claude Code registers only `skills/<name>/SKILL.md` by itself, so `.claude-plugin/plugin.json` lists the folder of each nested command or listed skill under `"skills"`. It needs no line for a hidden skill that is no command, which the SessionStart note sends the agent to by path. The Amp adapter registers each skill from the folder that `scripts/skills.sh` gives, at any depth.
+- A skill lives in its owner's folder, at any depth, as `writing-skills` says. Claude Code registers only `skills/<name>/SKILL.md` by itself, so `.claude-plugin/plugin.json` lists the folder of each nested command or listed skill under `"skills"`. It needs no line for a hidden skill that is no command, which the SessionStart note sends the agent to by path. The Amp adapter registers each skill from the folder that `scripts/skills.sh` gives, at any depth.
 - Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
 - The SessionStart hook's note on hidden skills is fixed text: read the `SKILL.md` in the folder named `<name>` under the plugin's `skills/`, which may be nested. Keep it short, because it costs tokens in every session, and keep it free of paths that depend on where a skill lives.
 - A plugin's `session-context.md`, when it exists, starts every session: Claude Code's SessionStart hook prints it, and the Amp adapter adds it to the first message of each thread. Keep it to a few lines, for behavior that must hold from the first turn, such as a mode that starts on.

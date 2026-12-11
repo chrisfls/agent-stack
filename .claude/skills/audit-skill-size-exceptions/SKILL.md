@@ -1,9 +1,9 @@
 ---
-name: audit-size-exception
+name: audit-skill-size-exceptions
 description: Use when a skill's body is past the size limit, or a split skill makes every use read the same reference file, and it may need a size exception.
 ---
 
-# Audit a size exception
+# Audit skill size exceptions
 
 A skill may stay past the size limit only when every use needs its whole body. Three subagents decide it, each on its own model, so that no single agent both argues and decides. Do not do their work yourself. Start each subagent with its model and thinking as `agent-stack:harnesses` says, one after the other, and give each the full brief, because none of them loads this skill.
 

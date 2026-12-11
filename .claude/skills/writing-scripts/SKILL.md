@@ -1,9 +1,9 @@
 ---
-name: write-scripts
+name: writing-scripts
 description: Use when writing or changing a script, command-line tool or plugin code in this repository, or when choosing a language for one.
 ---
 
-# Write scripts
+# Writing scripts
 
 ## Languages
 

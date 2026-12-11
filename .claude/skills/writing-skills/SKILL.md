@@ -1,9 +1,9 @@
 ---
-name: write-skills
+name: writing-skills
 description: Use when creating, renaming, splitting or changing a skill, its description, its references, an index skill or a template, or when marking a check for hurry mode.
 ---
 
-# Write skills
+# Writing skills
 
 ## Types
 
@@ -52,7 +52,7 @@ For names in general, load `agent-stack:naming-things`. For skills:
 
 - Keep the body of a `SKILL.md`, after its frontmatter, to at most 2,800 characters, about 1,000 tokens, because the agent reads all of it every time the skill loads. Past that, move parts of it into files under its `references/` folder, such as one file per pattern, per team, per step or per cached document. `scripts/check-skill-size.sh`, which `check-sync.sh` runs, fails past the limit. Index skills and vendored skills are exempt.
   - Keep in `SKILL.md` what every use of the skill needs, and say when to read each file.
-  - A skill may stay past the limit only when every use needs all of it, after an audit with the `audit-size-exception` repository skill. Any change to its body voids the approval.
+  - A skill may stay past the limit only when every use needs all of it, after an audit with the `audit-skill-size-exceptions` repository skill. Any change to its body voids the approval.
   - Never make a reference file a skill of its own.
 - Never link a page to read in a skill or its reference files. Write what the agent needs into them instead, in your own words. An agent may fetch a link, which costs time and tokens and can fail.
   - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.
@@ -91,8 +91,7 @@ Vendored skills, listed in `vendor/sources.tsv`, stay as their authors wrote the
 
 Skills that only maintain a repository, such as `cache-docs`, live in its `.claude/skills/`. Claude Code reads that folder, and Amp reads it because the repository's `.amp/settings.json` sets `amp.skills.path` to it. The plugin ships only `skills/`, so its users never get them.
 
-- Give one that the user starts by hand `disable-model-invocation: true`, as `cache-docs` has. To follow a hidden one, read `.claude/skills/<name>/SKILL.md`.
-- Give the others no visibility fields, so that agents find them by their description.
+- Give them no visibility fields, so that agents find them by their description. They load only in their repository, so they cost no context elsewhere.
 - For how a repository that vendors this one links them, load `harness-parity`.
 
 ## Hurry marks

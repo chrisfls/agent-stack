@@ -1,7 +1,6 @@
 ---
 name: update-writing-patterns
 description: Use when adding, changing or removing a pattern of skills/ai-writing-patterns, or when checking its sources for new patterns.
-disable-model-invocation: true
 ---
 
 # Update writing patterns

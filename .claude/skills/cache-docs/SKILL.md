@@ -1,7 +1,6 @@
 ---
 name: cache-docs
 description: Use when the user asks to cache or refresh an outside document that a skill needs, such as a runbook, or to remove links from skills.
-disable-model-invocation: true
 ---
 
 # Cache docs
