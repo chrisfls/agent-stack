@@ -15,7 +15,7 @@ When one of these situations comes up, read its skill and follow it.
 - `agent-stack:address-reviews`: Use when the user asks to address the feedback on their work, such as a ticket and its pull requests.
 - `agent-stack:autonomous-mode`: Use when the user turns autonomous mode on or off.
 - `agent-stack:benchmarking`: Use when measuring performance, or before reporting a speedup or a regression.
-- `agent-stack:blast-radius`: Use when checking what a change could break outside its diff.
+- `agent-stack:blast-radius`: Use when checking what a change could break outside its diff, such as before shipping a risky change or reviewing a small diff you don't trust.
 - `agent-stack:correct`: Use when the user corrects an agent for a mistake that the agent stack should have prevented, or asks to find the mistakes agents keep repeating.
 - `agent-stack:hurry-mode`: Use when the user turns hurry mode on or off.
 - `agent-stack:no-false-alarms`: Use when reviewing code, a diff, a design or a pull request, when judging someone else's review finding, or when stating that a review found nothing.
@@ -30,5 +30,3 @@ When one of these situations comes up, read its skill and follow it.
 - `agent-stack:stop-digging`: Use when two attempts based on the same idea have failed.
 - `agent-stack:test-behavior`: Use when writing, changing or keeping a test.
 - `agent-stack:why`: Use when asked why code or a design was built the way it is.
-
-- Skip the `arena` step of `agent-stack:blast-radius`, because this plugin does not include `arena`.
