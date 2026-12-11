@@ -3,8 +3,8 @@ name: stop-digging
 description: Use when two attempts based on the same idea have failed.
 disable-model-invocation: true
 metadata:
-  owner: engineering-rules-of-thumb
-  index: engineering-rules-of-thumb
+  owner: engineering
+  index: engineering
 ---
 
 # Stop digging

@@ -41,11 +41,11 @@ To update, run `claude plugin marketplace update agent-stack`, then `claude plug
 
 - Listed skills (5) appear in the agent's skill list. The agent loads one when its description fits the task.
 - Hidden skills (42) set `disable-model-invocation: true`. Another skill, or the user, names one by its qualified name, such as `agent-stack:no-guesswork`.
-  - `engineering-rules-of-thumb` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each. Commands that run only when you ask for them, such as `ship-task` and the modes, stay out of it.
+  - `engineering` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each. Commands that run only when you ask for them, such as `ship-task` and the modes, stay out of it.
   - Other skills name a hidden skill at the step that needs it.
 - Commands (27 of the hidden skills) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
 
-Skills live inside the folder of the skill they are part of, their owner, so that `skills/` itself holds only the skills that stand on their own, such as `skills/engineering-rules-of-thumb/` with its hidden skills and commands in it, or `skills/address-reviews/address-code-reviews/no-review-nagging/`. A skill declares its owner with `owner: <skill>` under `metadata:`, and a hidden skill that joins an index skill and is no command has that index skill for its owner. Names never change because of a move: the qualified name comes from the skill's `name`. `scripts/check-placement.sh` checks it all.
+Skills live inside the folder of the skill they are part of, their owner, so that `skills/` itself holds only the skills that stand on their own, such as `skills/engineering/` with its hidden skills and commands in it, or `skills/address-reviews/address-code-reviews/no-review-nagging/`. A skill declares its owner with `owner: <skill>` under `metadata:`, and a hidden skill that joins an index skill and is no command has that index skill for its owner. Names never change because of a move: the qualified name comes from the skill's `name`. `scripts/check-placement.sh` checks it all.
 
 - Claude Code registers only `skills/<name>/SKILL.md` by itself, so `.claude-plugin/plugin.json` lists the folder of each nested command under `"skills"`. A nested hidden skill that is no command needs no line.
 - The note from the SessionStart hook tells Claude Code to read a hidden skill's `SKILL.md` from the folder named after it under `skills/`, at any depth.
@@ -63,7 +63,7 @@ In the agent's skill list:
 - `safe-delete`: ask before deleting work that no Git remote holds and that cannot be rebuilt.
 - `naming-things`: pick a clear name, and mark new concepts' names as provisional.
 - `right-size-agents`: pick each subagent's model and thinking from its job.
-- `engineering-rules-of-thumb`: the index that points the agent to hidden skills, such as `no-guesswork` and `stop-digging`, when their situations come up.
+- `engineering`: the index that points the agent to hidden skills, such as `no-guesswork` and `stop-digging`, when their situations come up.
 
 Shipping work:
 

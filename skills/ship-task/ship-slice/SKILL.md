@@ -4,7 +4,7 @@ description: Use when taking a change from the request to a pushed branch, or to
 disable-model-invocation: true
 metadata:
   owner: ship-task
-  index: engineering-rules-of-thumb
+  index: engineering
   index-trigger: when taking a change to a pushed branch or pull request
 ---
 

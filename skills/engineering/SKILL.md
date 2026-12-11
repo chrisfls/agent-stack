@@ -1,10 +1,10 @@
 ---
-name: engineering-rules-of-thumb
+name: engineering
 description: Use when measuring performance, or before reporting a speedup or a regression; checking what a change could break outside its diff; the user corrects a mistake the stack should have prevented; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes, or the user asks to restack; continuing or restarting earlier work; taking a change to a pushed branch or pull request; the user states a preference that should last; two attempts based on the same idea have failed; writing, changing or keeping a test; or asked why code or a design was built the way it is.
 user-invocable: false
 ---
 
-<!-- Generated from templates/engineering-rules-of-thumb/SKILL.md by skill-index.sh. Edit the template, not this file. -->
+<!-- Generated from templates/engineering/SKILL.md by skill-index.sh. Edit the template, not this file. -->
 
 # Engineering rules of thumb
 

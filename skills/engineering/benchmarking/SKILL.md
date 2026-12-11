@@ -4,7 +4,7 @@ description: Use when measuring performance, or before reporting a speedup or a 
 disable-model-invocation: true
 user-invocable: false
 metadata:
-  index: engineering-rules-of-thumb
+  index: engineering
 ---
 
 <!-- Adapted from pstack's benchmark-checklist skill, by poteto, MIT licensed: see LICENSE and research/benchmarking.md. -->

@@ -3,8 +3,8 @@ name: resume-work
 description: Use when the user asks to continue earlier work, or when starting work on a ticket or request that may have started before, such as a repeated call to ship it.
 disable-model-invocation: true
 metadata:
-  owner: engineering-rules-of-thumb
-  index: engineering-rules-of-thumb
+  owner: engineering
+  index: engineering
   index-trigger: when continuing or restarting earlier work
 ---
 

@@ -3,8 +3,8 @@ name: blast-radius
 description: Use when checking what a change could break outside its diff, such as before shipping a risky change or reviewing a small diff you don't trust.
 disable-model-invocation: true
 metadata:
-  owner: engineering-rules-of-thumb
-  index: engineering-rules-of-thumb
+  owner: engineering
+  index: engineering
   index-trigger: when checking what a change could break outside its diff
 ---
 

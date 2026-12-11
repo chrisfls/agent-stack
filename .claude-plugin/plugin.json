@@ -8,12 +8,12 @@
   "skills": [
     "./skills/address-reviews/address-code-reviews",
     "./skills/address-reviews/address-product-reviews",
-    "./skills/engineering-rules-of-thumb/blast-radius",
-    "./skills/engineering-rules-of-thumb/correct",
-    "./skills/engineering-rules-of-thumb/restack",
-    "./skills/engineering-rules-of-thumb/resume-work",
-    "./skills/engineering-rules-of-thumb/stop-digging",
-    "./skills/engineering-rules-of-thumb/why",
+    "./skills/engineering/blast-radius",
+    "./skills/engineering/correct",
+    "./skills/engineering/restack",
+    "./skills/engineering/resume-work",
+    "./skills/engineering/stop-digging",
+    "./skills/engineering/why",
     "./skills/hard-unslop/unslop",
     "./skills/naming-things/settle-names",
     "./skills/ship-task/ship-slice"

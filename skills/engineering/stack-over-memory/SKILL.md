@@ -4,7 +4,7 @@ description: Use when the user states a preference or convention that should las
 disable-model-invocation: true
 user-invocable: false
 metadata:
-  index: engineering-rules-of-thumb
+  index: engineering
   index-trigger: when the user states a preference that should last
 ---
 

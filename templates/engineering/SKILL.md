@@ -1,5 +1,5 @@
 ---
-name: engineering-rules-of-thumb
+name: engineering
 description: Use when {{triggers}}.
 user-invocable: false
 ---

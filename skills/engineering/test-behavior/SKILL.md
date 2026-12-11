@@ -4,7 +4,7 @@ description: Use when writing, changing or keeping a test.
 disable-model-invocation: true
 user-invocable: false
 metadata:
-  index: engineering-rules-of-thumb
+  index: engineering
 ---
 
 <!-- Adapted from pstack's principle-test-behavior-not-implementation skill, by poteto, MIT licensed: see LICENSE and research/test-behavior.md. -->

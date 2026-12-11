@@ -4,7 +4,7 @@ description: Use when a test fails, a bug is reported, or code behaves unexpecte
 disable-model-invocation: true
 user-invocable: false
 metadata:
-  index: engineering-rules-of-thumb
+  index: engineering
   index-trigger: when a test fails or code misbehaves
 ---
 

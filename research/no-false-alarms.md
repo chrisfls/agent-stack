@@ -1,6 +1,6 @@
 # Research for no-false-alarms
 
-The reasoning behind the rules of `skills/engineering-rules-of-thumb/no-false-alarms`. No skill names this file, so agents do not load it.
+The reasoning behind the rules of `skills/engineering/no-false-alarms`. No skill names this file, so agents do not load it.
 
 ## Reasoning
 

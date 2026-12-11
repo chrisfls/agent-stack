@@ -3,8 +3,8 @@ name: restack
 description: Use when a branch in a stack of pull requests gets new commits, merges or is replaced, or when the user asks to restack.
 disable-model-invocation: true
 metadata:
-  owner: engineering-rules-of-thumb
-  index: engineering-rules-of-thumb
+  owner: engineering
+  index: engineering
   index-trigger: when a stacked branch changes, or the user asks to restack
 ---
 

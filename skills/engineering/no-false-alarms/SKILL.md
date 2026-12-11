@@ -4,7 +4,7 @@ description: Use when reviewing code, a diff, a design or a pull request, when j
 disable-model-invocation: true
 user-invocable: false
 metadata:
-  index: engineering-rules-of-thumb
+  index: engineering
   index-trigger: when reviewing code, or judging or reporting review findings
 ---
 

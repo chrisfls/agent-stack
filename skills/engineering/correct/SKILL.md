@@ -3,8 +3,8 @@ name: correct
 description: Use when the user corrects an agent for a mistake that the agent stack should have prevented, or asks to find the mistakes agents keep repeating.
 disable-model-invocation: true
 metadata:
-  owner: engineering-rules-of-thumb
-  index: engineering-rules-of-thumb
+  owner: engineering
+  index: engineering
   index-trigger: when the user corrects a mistake the stack should have prevented
 ---
 
