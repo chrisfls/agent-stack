@@ -12,7 +12,7 @@ plugin="$(sed -n 's/^[[:space:]]*"name":[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.
 # Not a pipe: grep -q exits at the first match, and pipefail turns skills.sh's SIGPIPE into a failure.
 if [[ "${1:-}" != amp ]] && grep -q $'\thidden\t' <<<"$("$root/scripts/skills.sh")"; then
   cat <<TEXT
-The $plugin plugin has hidden skills. When a skill or the user tells you to use one, named \`$plugin:<name>\`, read \`$root/skills/<name>/SKILL.md\` and follow it. Do not call the Skill tool for it, because the Skill tool refuses hidden skills. When a subagent needs one, put that path in its prompt.
+To use a hidden skill \`$plugin:<name>\`, read \`$root/skills/<name>/SKILL.md\` and follow it, because the Skill tool refuses it. Give a subagent that needs one this path.
 TEXT
 fi
 

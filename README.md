@@ -8,7 +8,7 @@ The plugin is not minimal in what it holds, and adds a skill whenever one is wor
 
 Only 5 of its 46 skills appear in the agent's skill list. The other 41, 26 of them commands, stay out of context until a skill or the user loads them.
 
-In Claude Code, the plugin adds about 580 input tokens to a session: about 400 for its skill list, and about 180 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
+In Claude Code, the plugin adds about 530 input tokens to a session: about 400 for its skill list, and about 130 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
 
 To measure it, run `claude -p "Reply with OK." --output-format json` in an empty folder, once with the plugin enabled and once disabled, and compare the sums of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`. The figures above come from Claude Code 2.1.337 on 2026-12-11, with no other plugin that depends on this one enabled.
 
