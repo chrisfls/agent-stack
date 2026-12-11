@@ -16,6 +16,7 @@ Write text that other people read for its reader and its destination. Replies to
 - Add a sentence only for what went wrong, what differs from the request, or what the reader must still do.
 - Leave no sentence open to two readings.
   - Put "only" and "not" next to the word they change. Point "this" and "which" at one noun, never at a whole clause. Leave out slashes, "(s)" and Latin abbreviations, such as "e.g.". Write link text that says where the link goes.
+- Back each claim the reader cannot check in the diff with a link to its source: the code's lines at a pushed commit, never at a branch, or the ticket, doc or message that sets a business rule.
 - Do not cite rule files, skills, private notes or local paths. The reader cannot open them, and the reason must stand on its own.
 - Write for the reader: their role, their team, whether they own the code.
 - When a team skill or a repository file sets rules for a destination, read it first. It wins over this skill.
@@ -29,7 +30,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 
 - Commit message: shape is the project's subject format, and the body says why. Correct with `unslop`.
 - Pull request title and body: shape is the repository's template and guide. Correct with `hard-unslop`.
-- Review reply: read `references/review-replies.md` for its shape. Correct with `unslop`.
+- Review reply: read `references/review-replies.md` for its shape. Correct with `hard-unslop`.
 - Ticket comment: read `references/ticket-comments.md` for its shape. Correct with `unslop`.
 - Chat message, email: read `references/chat-messages.md` for their shape. Correct with `hard-unslop`.
 - Docs: read `references/docs.md` for their shape. Correct with `hard-unslop`.
