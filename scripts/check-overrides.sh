@@ -24,9 +24,10 @@ root_of() { awk -F '\t' -v n="$1" '$1 == n { print $2; exit }' <<<"$plugins"; }
 
 self="$(name_of "$plugin/.claude-plugin/plugin.json")"
 problems=0
-for file in "$plugin"/skills/*/SKILL.md; do
+for file in "$plugin"/skills/*/SKILL.md "$plugin"/skills/*/*/SKILL.md; do
   [[ -f "$file" && ! -L "$(dirname "$file")" ]] || continue
-  skill="skills/$(basename "$(dirname "$file")")"
+  skill="${file#"$plugin"/}"
+  skill="${skill%/SKILL.md}"
   declared="$(awk '/^---$/ { n++; next } n == 1 && /^  overrides: / { print $2 }' "$file")"
   followed="$(awk '/^---$/ { n++; next } n >= 2' "$file" \
     | grep -oE '^Follow `[a-z0-9-]+:[a-z0-9-]+`, with' | head -n 1 | sed -E 's/^Follow `([^`]*)`.*/\1/')"
@@ -41,7 +42,8 @@ for file in "$plugin"/skills/*/SKILL.md; do
   if [[ -z "$target_root" ]]; then
     echo "$skill: overrides $declared, but no plugin named ${declared%%:*} is under $search"
     problems=$((problems + 1))
-  elif [[ ! -f "$target_root/skills/${declared#*:}/SKILL.md" ]]; then
+  elif ! compgen -G "$target_root/skills/${declared#*:}/SKILL.md" >/dev/null \
+    && ! compgen -G "$target_root/skills/*/${declared#*:}/SKILL.md" >/dev/null; then
     echo "$skill: overrides $declared, which does not exist; it was renamed or removed"
     problems=$((problems + 1))
   fi

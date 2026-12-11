@@ -29,6 +29,7 @@ Every harness must behave the same way. They do not need to use the same mechani
 For which visibility to give a skill, load `write-skills`.
 
 - `disable-model-invocation: true` hides a skill in both harnesses: the model does not pick it on its own. Other skills name it by its qualified name, `agent-stack:<name>`. In Claude Code, the plugin's SessionStart hook tells the agent to read hidden skills by path, because the Skill tool refuses them. In Amp, the adapter registers them with `listed: false`, so the skill tool still loads them by name.
+- Claude Code registers only `skills/<name>/`, not a skill nested in an index skill's folder, so only a hidden skill that is no command may live there. The Amp adapter registers each skill from the folder that `scripts/skills.sh` gives.
 - Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
 - A plugin's `session-context.md`, when it exists, starts every session: Claude Code's SessionStart hook prints it, and the Amp adapter adds it to the first message of each thread. Keep it to a few lines, for behavior that must hold from the first turn, such as a mode that starts on.
 - Keep repository rules in `AGENTS.md`, which Amp reads. Claude Code reads `CLAUDE.md` instead, so keep `CLAUDE.md` as the single line `@AGENTS.md`, with no rules of its own.

@@ -42,6 +42,7 @@ To update, run `claude plugin marketplace update agent-stack`, then `claude plug
 - Listed skills (5) appear in the agent's skill list. The agent loads one when its description fits the task.
 - Hidden skills (41) set `disable-model-invocation: true`. Another skill, or the user, names one by its qualified name, such as `agent-stack:no-guesswork`.
   - `engineering-rules-of-thumb` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each. Commands that run only when you ask for them, such as `ship-task` and the modes, stay out of it.
+  - The hidden skills that join it and are no commands live in its folder, as `skills/engineering-rules-of-thumb/<name>/`, so that `skills/` itself holds only the skills you see: listed skills, commands and the index.
   - Other skills name a hidden skill at the step that needs it.
 - Commands (26 of the hidden skills) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
 

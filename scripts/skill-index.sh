@@ -14,6 +14,9 @@
 #     index-trigger: when <a shorter trigger, for the index's description>   (optional)
 # An index skill's description may be at most 1024 characters, the Agent Skills limit. Past it,
 # this script fails: give the longest triggers a shorter index-trigger.
+# A skill that joins an index, is hidden and is no command lives in skills/<index>/<name>, so that
+# the skills/ folder holds only the skills people see: listed skills, commands and index skills.
+# Every other skill lives in skills/<name>. This script fails when a skill is in the wrong place.
 # A vendored skill, which cannot be edited, joins with a row in vendor/index.tsv instead:
 #   <skill> TAB <index skill name> TAB <description, in the form "Use when ...">
 # Never edit a generated SKILL.md by hand. Edit its template, and run this script again.
@@ -65,7 +68,7 @@ metadata() {
 members() {
   local file name text trigger
   {
-    for file in "$root"/skills/*/SKILL.md; do
+    for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
       [[ -e "$file" ]] || continue
       [[ "$(metadata "$file" index)" == "$1" ]] || continue
       name="$(basename "$(dirname "$file")")"
@@ -79,6 +82,30 @@ members() {
   } | sort
 }
 
+# Exit 2 when a skill is not where the header says it belongs.
+misplaced=0
+for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
+  [[ -e "$file" ]] || continue
+  folder="${file#"$root"/}"
+  folder="${folder%/SKILL.md}"
+  name="$(basename "$folder")"
+  index="$(metadata "$file" index)"
+  nest=0
+  if [[ -n "$index" && -f "$root/templates/$index/SKILL.md" ]] \
+    && frontmatter "$file" | grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' \
+    && frontmatter "$file" | grep -Eq '^user-invocable:[[:space:]]*false[[:space:]]*$'; then
+    nest=1
+  fi
+  if ((nest)) && [[ "$folder" != "skills/$index/$name" ]]; then
+    echo "skill-index: $folder joins $index, is hidden and is no command, so move it to skills/$index/$name" >&2
+    misplaced=1
+  elif ((!nest)) && [[ "$folder" != "skills/$name" ]]; then
+    echo "skill-index: only a hidden skill that joins $(basename "$(dirname "$folder")") and is no command belongs in $(dirname "$folder"); move $folder to skills/$name" >&2
+    misplaced=1
+  fi
+done
+((misplaced)) && exit 2
+
 stale=0
 for template in "$root"/templates/*/SKILL.md; do
   [[ -e "$template" ]] || continue
@@ -89,7 +116,7 @@ for template in "$root"/templates/*/SKILL.md; do
   triggers=()
   while IFS=$'\t' read -r skill text trigger; do
     [[ -n "$skill" ]] || continue
-    if [[ ! -f "$root/skills/$skill/SKILL.md" ]]; then
+    if [[ ! -f "$root/skills/$skill/SKILL.md" && ! -f "$root/skills/$name/$skill/SKILL.md" ]]; then
       echo "skill-index: $skill joins $name but has no skills/$skill/SKILL.md" >&2
       exit 2
     fi

@@ -11,7 +11,7 @@ set -euo pipefail
 
 root="$(cd "${1:-.}" && pwd)"
 status=0
-for file in "$root"/skills/*/SKILL.md; do
+for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
   [[ -f "$file" ]] || continue
   awk -v file="${file#"$root"/}" '
     NR == 1 && $0 != "---" { exit }

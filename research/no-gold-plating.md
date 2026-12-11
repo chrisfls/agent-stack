@@ -1,6 +1,6 @@
 # Research for no-gold-plating
 
-The reasoning behind the rules of `skills/no-gold-plating`, and where its ideas come from. No skill names this file, so agents do not load it.
+The reasoning behind the rules of `skills/engineering-rules-of-thumb/no-gold-plating`, and where its ideas come from. No skill names this file, so agents do not load it.
 
 ## Reasoning
 

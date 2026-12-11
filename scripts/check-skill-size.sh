@@ -12,7 +12,7 @@
 # Usage: check-skill-size.sh [plugin root]
 #   Prints one line per problem and exits 1 when there is any, 0 otherwise.
 # Usage: check-skill-size.sh --approve <skill> [plugin root]
-#   Writes the size exception for skills/<skill>, which must be past the limit, into its frontmatter,
+#   Writes the size exception for the skill named <skill>, which must be past the limit, into its frontmatter,
 #   and prints the heading to write its audit under. Exits 1 when it refuses.
 #
 # The plugin root defaults to the current directory.
@@ -43,16 +43,19 @@ exempt() {
 }
 
 if [[ -n "$approve" ]]; then
-  name="${approve#skills/}"
+  name="$(basename "$approve")"
   file="$root/skills/$name/SKILL.md"
-  [[ -f "$file" ]] || { echo "check-skill-size: no skill at $file" >&2; exit 1; }
-  if exempt "$file" "skills/$name"; then
-    echo "check-skill-size: skills/$name is an index or vendored skill, exempt from the limit; it needs no size exception" >&2
+  [[ -f "$file" ]] || file="$(compgen -G "$root/skills/*/$name/SKILL.md" | head -n 1)"
+  [[ -f "$file" ]] || { echo "check-skill-size: no skill named $name in $root/skills" >&2; exit 1; }
+  skill="${file#"$root"/}"
+  skill="${skill%/SKILL.md}"
+  if exempt "$file" "$skill"; then
+    echo "check-skill-size: $skill is an index or vendored skill, exempt from the limit; it needs no size exception" >&2
     exit 1
   fi
   size="$(size_of "$file")"
   if ((size <= limit)); then
-    echo "check-skill-size: skills/$name/SKILL.md has $size characters, within the limit of $limit; it needs no size exception" >&2
+    echo "check-skill-size: $skill/SKILL.md has $size characters, within the limit of $limit; it needs no size exception" >&2
     exit 1
   fi
   end="$(awk '/^---$/ { n++; if (n == 2) { print NR; exit } }' "$file")"
@@ -74,7 +77,7 @@ if [[ -n "$approve" ]]; then
   [[ "$(hash_of "$tmp")" == "$hash" ]] || { echo "check-skill-size: writing the field changed the body of $file; left it unchanged" >&2; exit 1; }
   mv "$tmp" "$file" || exit 1
   trap - EXIT
-  echo "Wrote size-exception: sha256:$hash into skills/$name/SKILL.md."
+  echo "Wrote size-exception: sha256:$hash into $skill/SKILL.md."
   echo "Write the audit, why every use of the skill needs its whole body, in research/$name.md under this heading, replacing any older \"## Size exception\" heading:"
   echo "## Size exception (sha256:$hash)"
   exit 0
@@ -85,10 +88,11 @@ report() {
   echo "$1"
   problems=$((problems + 1))
 }
-for file in "$root"/skills/*/SKILL.md; do
+for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
   [[ -f "$file" && ! -L "$(dirname "$file")" ]] || continue
   name="$(basename "$(dirname "$file")")"
-  skill="skills/$name"
+  skill="${file#"$root"/}"
+  skill="${skill%/SKILL.md}"
   exempt "$file" "$skill" && continue
   size="$(size_of "$file")"
   field="$(field_of "$file")"
