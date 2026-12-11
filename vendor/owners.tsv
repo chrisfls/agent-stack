@@ -1,0 +1,4 @@
+# Vendored skills that another skill owns, because they cannot carry "owner:" in their own frontmatter. See scripts/check-placement.sh.
+# Columns, separated by tabs: skill, owner skill. The skill lives in its owner's folder.
+why	engineering-rules-of-thumb
+unslop	hard-unslop

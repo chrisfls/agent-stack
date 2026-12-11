@@ -11,8 +11,7 @@ set -euo pipefail
 
 root="$(cd "${1:-.}" && pwd)"
 status=0
-for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
-  [[ -f "$file" ]] || continue
+while IFS= read -r file; do
   awk -v file="${file#"$root"/}" '
     NR == 1 && $0 != "---" { exit }
     NR > 1 && $0 == "---" { exit }
@@ -27,5 +26,5 @@ for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
     }
     END { exit bad }
   ' "$file" || status=1
-done
+done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 exit "$status"

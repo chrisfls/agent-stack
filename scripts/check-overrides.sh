@@ -24,8 +24,7 @@ root_of() { awk -F '\t' -v n="$1" '$1 == n { print $2; exit }' <<<"$plugins"; }
 
 self="$(name_of "$plugin/.claude-plugin/plugin.json")"
 problems=0
-for file in "$plugin"/skills/*/SKILL.md "$plugin"/skills/*/*/SKILL.md; do
-  [[ -f "$file" && ! -L "$(dirname "$file")" ]] || continue
+while IFS= read -r file; do
   skill="${file#"$plugin"/}"
   skill="${skill%/SKILL.md}"
   declared="$(awk '/^---$/ { n++; next } n == 1 && /^  overrides: / { print $2 }' "$file")"
@@ -42,11 +41,10 @@ for file in "$plugin"/skills/*/SKILL.md "$plugin"/skills/*/*/SKILL.md; do
   if [[ -z "$target_root" ]]; then
     echo "$skill: overrides $declared, but no plugin named ${declared%%:*} is under $search"
     problems=$((problems + 1))
-  elif ! compgen -G "$target_root/skills/${declared#*:}/SKILL.md" >/dev/null \
-    && ! compgen -G "$target_root/skills/*/${declared#*:}/SKILL.md" >/dev/null; then
+  elif [[ -z "$(find "$target_root/skills" -path "*/${declared#*:}/SKILL.md" -type f 2>/dev/null | head -n 1)" ]]; then
     echo "$skill: overrides $declared, which does not exist; it was renamed or removed"
     problems=$((problems + 1))
   fi
-done
+done < <(find "$plugin/skills" -name SKILL.md -type f 2>/dev/null | sort)
 
 ((problems == 0))

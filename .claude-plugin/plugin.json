@@ -4,5 +4,18 @@
   "version": "0.1.0",
   "author": { "name": "chrisfls", "url": "https://github.com/chrisfls" },
   "homepage": "https://github.com/chrisfls/agent-stack",
-  "repository": "https://github.com/chrisfls/agent-stack"
+  "repository": "https://github.com/chrisfls/agent-stack",
+  "skills": [
+    "./skills/address-reviews/address-code-reviews",
+    "./skills/address-reviews/address-product-reviews",
+    "./skills/engineering-rules-of-thumb/blast-radius",
+    "./skills/engineering-rules-of-thumb/correct",
+    "./skills/engineering-rules-of-thumb/restack",
+    "./skills/engineering-rules-of-thumb/resume-work",
+    "./skills/engineering-rules-of-thumb/stop-digging",
+    "./skills/engineering-rules-of-thumb/why",
+    "./skills/hard-unslop/unslop",
+    "./skills/naming-things/settle-names",
+    "./skills/ship-task/ship-slice"
+  ]
 }

@@ -44,8 +44,7 @@ exempt() {
 
 if [[ -n "$approve" ]]; then
   name="$(basename "$approve")"
-  file="$root/skills/$name/SKILL.md"
-  [[ -f "$file" ]] || file="$(compgen -G "$root/skills/*/$name/SKILL.md" | head -n 1)"
+  file="$(find "$root/skills" -path "*/$name/SKILL.md" -type f 2>/dev/null | head -n 1)"
   [[ -f "$file" ]] || { echo "check-skill-size: no skill named $name in $root/skills" >&2; exit 1; }
   skill="${file#"$root"/}"
   skill="${skill%/SKILL.md}"
@@ -88,8 +87,7 @@ report() {
   echo "$1"
   problems=$((problems + 1))
 }
-for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
-  [[ -f "$file" && ! -L "$(dirname "$file")" ]] || continue
+while IFS= read -r file; do
   name="$(basename "$(dirname "$file")")"
   skill="${file#"$root"/}"
   skill="${skill%/SKILL.md}"
@@ -113,6 +111,6 @@ for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
   elif ! grep -qxF "## Size exception ($field)" "$root/research/$name.md" 2>/dev/null; then
     report "$skill/SKILL.md: its size exception $field has no audit; write why every use needs the whole body in research/$name.md, under the heading \"## Size exception ($field)\"."
   fi
-done
+done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 
 ((problems == 0))

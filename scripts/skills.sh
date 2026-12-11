@@ -2,16 +2,15 @@
 # List the plugin's skills, one per line: name, "hidden" or "listed", "command" or "none", then the
 # skill's folder relative to the plugin root, separated by tabs. A skill is hidden when its frontmatter
 # sets `disable-model-invocation: true`, and is a command unless it sets `user-invocable: false`.
-# A skill lives in skills/<name>, or in skills/<index>/<name> when it joins the index skill <index>
-# and is hidden and no command; skill-index.sh checks where each one belongs.
+# A skill lives in skills/<name>, or inside the folder of the skill that owns it, at any depth;
+# check-placement.sh checks where each one belongs.
 # Exits 1 when a skill has no frontmatter, or its `name` differs from its folder name.
 # Reads no environment variables.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 status=0
-for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
-  [[ -e "$file" ]] || continue
+while IFS= read -r file; do
   folder="${file#"$root"/}"
   folder="${folder%/SKILL.md}"
   dir="$(basename "$folder")"
@@ -26,5 +25,5 @@ for file in "$root"/skills/*/SKILL.md "$root"/skills/*/*/SKILL.md; do
   grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$frontmatter" && visibility=hidden
   grep -Eq '^user-invocable:[[:space:]]*false[[:space:]]*$' <<<"$frontmatter" && command=none
   printf '%s\t%s\t%s\t%s\n' "$name" "$visibility" "$command" "$folder"
-done
+done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 exit "$status"

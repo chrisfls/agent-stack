@@ -12,11 +12,9 @@ plugin="$(sed -n 's/^[[:space:]]*"name":[[:space:]]*"\([^"]*\)".*/\1/p' "$root/.
 # Not a pipe: grep -q exits at the first match, and pipefail turns skills.sh's SIGPIPE into a failure.
 skills="$("$root/scripts/skills.sh")"
 if [[ "${1:-}" != amp ]] && grep -q $'\thidden\t' <<<"$skills"; then
-  # A hidden skill that joins an index skill, and is no command, lives in skills/<index>/<name>.
-  nested="$(awk -F '\t' -v root="$root" '{ n = split($4, part, "/") } n == 3 && !seen[part[2]]++ {
-    printf "%s `%s/skills/%s/<name>/SKILL.md`", (count++ ? " or" : ", or, when that does not exist,"), root, part[2] }' <<<"$skills")"
+  # A skill may sit at any depth under skills/, in the folder of the skill that owns it.
   cat <<TEXT
-To use a hidden skill \`$plugin:<name>\`, read \`$root/skills/<name>/SKILL.md\`$nested, and follow it, because the Skill tool refuses it. Give a subagent that needs one this path.
+To use a hidden skill \`$plugin:<name>\`, read the \`SKILL.md\` in the folder named \`<name>\` under \`$root/skills/\`, which may be nested, and follow it, because the Skill tool refuses it. Give a subagent that needs one its path.
 TEXT
 fi
 

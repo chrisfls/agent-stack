@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Check that a repository and all of its submodules are committed, pushed and up to date,
-# that their skill indexes are current (see skill-index.sh), that their overrides are declared
-# (see check-overrides.sh), that their skills are within the size limit (see check-skill-size.sh),
-# and that their skills' frontmatter parses in Amp (see check-frontmatter.sh).
+# that their skill indexes are current (see skill-index.sh), that their skills live where their owners
+# put them (see check-placement.sh), that their overrides are declared (see check-overrides.sh), that
+# their skills are within the size limit (see check-skill-size.sh), and that their skills' frontmatter
+# parses in Amp (see check-frontmatter.sh).
 #
 # Usage: check-sync.sh [--fetch] [path]
 #   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
@@ -32,11 +33,15 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index overrides size frontmatter
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter
   [[ "$path" == . ]] && dir="$root"
 
   if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
     report "$path" "$index"
+  fi
+
+  if [[ -f "$dir/.claude-plugin/plugin.json" ]] && ! placement="$("$here/check-placement.sh" "$dir" 2>&1)"; then
+    report "$path" "$placement"
   fi
 
   if [[ -f "$dir/.claude-plugin/plugin.json" ]] && ! overrides="$("$here/check-overrides.sh" "$dir" "$root" 2>&1)"; then

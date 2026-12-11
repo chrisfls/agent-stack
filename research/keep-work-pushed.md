@@ -8,4 +8,4 @@ The reasoning behind the rules of `skills/keep-work-pushed`. No skill names this
 
 ## Visibility
 
-- Listed until 2026-12-11, then hidden behind `push-often-mode`, which starts off. Committing and pushing every step is more than many users want by default, and a listed skill costs context in every session. `ask-before-notifying` and `straight-answers` moved behind `draft-first-mode` and `straight-answers-mode` on the same day, for the same reasons. Workflows still name all three at the steps that need them.
+- Listed until 2026-12-11, then hidden behind `always-push-mode`, which starts off. Committing and pushing every step is more than many users want by default, and a listed skill costs context in every session. `ask-before-notifying` and `straight-answers` moved behind `draft-first-mode` and `straight-answers-mode` on the same day, for the same reasons. Workflows still name all three at the steps that need them.
