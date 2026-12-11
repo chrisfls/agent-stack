@@ -44,4 +44,4 @@ A repository that vendors this plugin as a submodule, such as an add-on, keeps t
 
 ## Checking a change
 
-- Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in a local orb, not directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
+- Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in an isolated environment, such as an orb, not directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
