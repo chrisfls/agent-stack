@@ -7,6 +7,8 @@ metadata:
   index-trigger: when the user corrects a mistake the stack should have prevented
 ---
 
+<!-- Adapted from pstack's correct skill, by poteto, MIT licensed: see LICENSE and research/correct.md. -->
+
 # Correct
 
 Get the agent stack changed so that the next agent cannot repeat a mistake, instead of only fixing it this once. Assume that agent reads only the skills it loads, copies the nearest example, and takes the shortest path.

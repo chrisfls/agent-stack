@@ -7,6 +7,8 @@ metadata:
   index: engineering-rules-of-thumb
 ---
 
+<!-- Adapted from pstack's principle-test-behavior-not-implementation skill, by poteto, MIT licensed: see LICENSE and research/test-behavior.md. -->
+
 # Test behavior
 
 A test checks what the users of the layer under test can observe, through that layer's public interface. Who the users are depends on the test:

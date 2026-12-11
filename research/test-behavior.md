@@ -12,3 +12,4 @@ Renamed from `black-box-tests` on 2026-12-11, at the maintainer's request.
 
 - pstack's `principle-test-behavior-not-implementation` skill, by poteto, at commit b5e70a6cd5086d029e369b7c46c1852b396912a5: https://github.com/cursor/plugins/blob/b5e70a6cd5086d029e369b7c46c1852b396912a5/pstack/skills/principle-test-behavior-not-implementation/SKILL.md
   - Vendored briefly, then rewritten in the stack's words at the maintainer's request.
+  - `skills/test-behavior/LICENSE` keeps pstack's MIT license, and the skill names its source in a comment.

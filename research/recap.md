@@ -15,3 +15,4 @@ Renamed from `catch-me-up` on 2026-12-11, then to `recap` the same day, so that 
 
 - pstack's `ketchup` skill, by poteto, at commit b5e70a6cd5086d029e369b7c46c1852b396912a5: https://github.com/cursor/plugins/blob/b5e70a6cd5086d029e369b7c46c1852b396912a5/pstack/skills/ketchup/SKILL.md
   - Rewritten instead of vendored, because the maintainer wanted another name, and because `ketchup` loads pstack's `bro` skill and draws charts with Cursor's `/visualize`, which neither harness has.
+  - `skills/recap/LICENSE` keeps pstack's MIT license, and the skill names its source in a comment.

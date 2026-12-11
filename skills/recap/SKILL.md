@@ -4,6 +4,8 @@ description: Use when the user calls it to recap what happened in this conversat
 disable-model-invocation: true
 ---
 
+<!-- Adapted from pstack's ketchup skill, by poteto, MIT licensed: see LICENSE and research/recap.md. -->
+
 # Recap
 
 Tell the user what changed since the last message they wrote, and lay out every decision that waits on them, so that they can make each one from this reply alone. Assume they remember that message and nothing after it.
