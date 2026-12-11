@@ -1,6 +1,6 @@
 ---
 name: engineering-rules-of-thumb
-description: Use when addressing the feedback on a ticket and its pull requests; addressing a pull request's reviews; addressing a ticket's comments; turning autonomous mode on or off; measuring performance, or before reporting a speedup or regression; writing, changing or keeping a test; checking what a change could break outside its diff; the user corrects a mistake the stack should have prevented; the user turns hurry mode on or off; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; requesting a pull request review; continuing or restarting earlier work; a stacked branch changes, or the user asks to restack; taking a change to a pushed branch or pull request; asked to ship a ticket or a change; asked for the status of the user's work; two attempts based on the same idea have failed; or asked why code or a design was built the way it is.
+description: Use when addressing the feedback on a ticket and its pull requests; addressing a pull request's reviews; addressing a ticket's comments; turning autonomous mode on or off; measuring performance, or before reporting a speedup or regression; writing, changing or keeping a test; checking what a change could break outside its diff; the user corrects a mistake the stack should have prevented; the user turns hurry mode on or off; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; requesting a pull request review; continuing or restarting earlier work; a stacked branch changes, or the user asks to restack; taking a change to a pushed branch or pull request; asked to ship a ticket or a change; the user states a preference that should last; asked for the status of the user's work; two attempts based on the same idea have failed; or asked why code or a design was built the way it is.
 user-invocable: false
 ---
 
@@ -27,6 +27,7 @@ When one of these situations comes up, read its skill and follow it.
 - `agent-stack:restack`: Use when a branch in a stack of pull requests gets new commits, merges or is replaced, or when the user asks to restack.
 - `agent-stack:ship-slice`: Use when taking a change from the request to a pushed branch, or to a pull request with the `pr` flag, or when correcting the writing that a branch or its pull request adds.
 - `agent-stack:ship-task`: Use when the user asks to ship a ticket, or a change that has no ticket.
+- `agent-stack:stack-over-memory`: Use when the user states a preference or convention that should last, before saving anything to agent memory.
 - `agent-stack:status-report`: Use when the user asks for the status of their work, such as their pull requests and tickets, or for the feedback that waits on them.
 - `agent-stack:stop-digging`: Use when two attempts based on the same idea have failed.
 - `agent-stack:why`: Use when asked why code or a design was built the way it is.
