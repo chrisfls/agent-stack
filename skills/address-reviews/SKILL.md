@@ -2,9 +2,6 @@
 name: address-reviews
 description: Use when the user asks to address the feedback on their work, such as a ticket and its pull requests.
 disable-model-invocation: true
-metadata:
-  index: engineering-rules-of-thumb
-  index-trigger: when addressing the feedback on a ticket and its pull requests
 ---
 
 # Address reviews

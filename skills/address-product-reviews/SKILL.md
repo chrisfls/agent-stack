@@ -2,9 +2,6 @@
 name: address-product-reviews
 description: Use when the user asks to address the feedback on a ticket, such as the questions and requests in its comments.
 disable-model-invocation: true
-metadata:
-  index: engineering-rules-of-thumb
-  index-trigger: when addressing a ticket's comments
 ---
 
 # Address product reviews

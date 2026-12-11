@@ -18,10 +18,13 @@ This repository is meant to be public.
 
 ## Repository skills
 
-The rules for developing this repository live in repository skills, in `.claude/skills/`, where Claude Code reads them and Amp reads them through `.amp/settings.json`. The plugin ships only `skills/`, so its users never get them. Load the one for a change before making it:
+The rules for developing this repository live in repository skills, in `.claude/skills/`, where Claude Code reads them and Amp reads them through `.amp/settings.json`. The plugin loads only the skills in `skills/`, so its users never get these. Load the one for a change before making it:
 
 - `stack-principles`: deciding what to add, change or remove, and where it belongs.
 - `write-skills`: a skill, a template or an index skill.
 - `write-scripts`: a script, a command-line tool or plugin code.
 - `override-skills`: a skill that changes a skill of another plugin, or a split that lets one do so.
 - `harness-parity`: anything that differs between Amp and Claude Code, an adapter, a hook, or vendoring this repository.
+- `audit-size-exception`: a skill past the size limit, or a split skill whose every use reads the same reference file.
+- `update-writing-patterns`: a pattern of `skills/ai-writing-patterns`, or a check of its sources for new ones.
+- `cache-docs`: caching or refreshing an outside document that a skill needs, or removing links from skills.

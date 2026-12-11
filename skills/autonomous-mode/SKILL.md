@@ -2,9 +2,6 @@
 name: autonomous-mode
 description: Use when the user turns autonomous mode on or off.
 disable-model-invocation: true
-metadata:
-  index: engineering-rules-of-thumb
-  index-trigger: when turning autonomous mode on or off
 ---
 
 # Autonomous mode

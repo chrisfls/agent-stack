@@ -1,8 +1,16 @@
 # agent-stack
 
-agent-stack is a plugin of skills for coding agents in Claude Code and Amp. The skills cover how an agent ships a change from request to pull request, debugs, reviews, keeps its work pushed and writes for other people.
+agent-stack is a plugin of skills for coding agents in Claude Code and Amp. It holds the practices chrisfls likes to work with and to experiment with: shipping a change from request to pull request, debugging, reviewing, keeping work pushed and writing for other people.
 
-It adds few tokens to a session. Only 5 of its 46 skills appear in the agent's skill list, and the other 41, commands included, stay out of context until something loads them. In Claude Code a short note on how to load hidden skills adds about 150 tokens more. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
+It is not a minimal setup, and it does not keep its skill count low. It adds a skill whenever one is worth trying, and keeps it out of the agent's skill list and context until something calls it, so that a new skill costs a session almost nothing.
+
+## Context cost
+
+Only 5 of its 46 skills appear in the agent's skill list. The other 41, 26 of them commands, stay out of context until a skill or the user loads them.
+
+In Claude Code, the plugin adds about 580 input tokens to a session: about 400 for its skill list, and about 180 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
+
+To measure it, run `claude -p "Reply with OK." --output-format json` in an empty folder, once with the plugin enabled and once disabled, and compare the sums of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`. The figures above come from Claude Code 2.1.337 on 2026-12-11, with no other plugin that depends on this one enabled.
 
 ## Install
 
@@ -21,7 +29,7 @@ In Amp, the repository is a directory plugin. Clone it into a folder named `agen
 git clone https://github.com/chrisfls/agent-stack.git "${XDG_CONFIG_HOME:-$HOME/.config}/amp/plugins/agent-stack"
 ```
 
-Then run `thread: reload configuration` from the command palette, or restart Amp. To install it for one project only, clone it into that project's `.amp/plugins/agent-stack` instead, and add that folder to the project's `.gitignore`. Amp plugins run code on your machine, so read a plugin before you install it.
+Then run Reload Configuration from the command palette, `thread: reload configuration` in the CLI, or restart Amp. To install it for one project only, clone it into that project's `.amp/plugins/agent-stack` instead, and add that folder to the project's `.gitignore`. Amp plugins run code on your machine, so read a plugin before you install it.
 
 To try it without side effects, run `/agent-stack:how <question>` in Claude Code, or choose "Use how" in Amp's command palette, add the question and send. For real work, start with `ship-task`.
 
@@ -33,11 +41,11 @@ To update, run `claude plugin marketplace update agent-stack`, then `claude plug
 
 - Listed skills (5) appear in the agent's skill list. The agent loads one when its description fits the task.
 - Hidden skills (41) set `disable-model-invocation: true`. Another skill, or the user, names one by its qualified name, such as `agent-stack:no-guesswork`.
-  - `engineering-rules-of-thumb` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each.
+  - `engineering-rules-of-thumb` is an index skill: a listed skill whose description gathers the triggers of the hidden skills that join it, and which points the agent to each. Commands that run only when you ask for them, such as `ship-task` and the modes, stay out of it.
   - Other skills name a hidden skill at the step that needs it.
-- Commands (26) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
+- Commands (26 of the hidden skills) are the skills you can start yourself. A skill that sets `user-invocable: false` is not one. Claude Code offers them as `/agent-stack:<name>`. In Amp, "Use <name>" in the command palette writes the start of a prompt that names the skill, for you to finish and send.
 
-The harnesses reach hidden skills in different ways. Claude Code's Skill tool refuses them, so the plugin's SessionStart hook tells the agent to read them by path. The Amp adapter registers them unlisted, so Amp's skill tool loads them by name.
+Claude Code and Amp load hidden skills in different ways, which [docs/building-on-it.md](docs/building-on-it.md#how-hidden-skills-load) explains.
 
 ## Skills
 
@@ -49,7 +57,7 @@ In the agent's skill list:
 - `safe-deletion`: ask before deleting work that no Git remote holds and that cannot be rebuilt.
 - `naming-things`: pick a clear name, and mark new concepts' names as provisional.
 - `right-size-agents`: pick each subagent's model and thinking from its job.
-- `engineering-rules-of-thumb`: the index that points the agent to hidden skills, such as `ship-task` and `no-guesswork`, when their situations come up.
+- `engineering-rules-of-thumb`: the index that points the agent to hidden skills, such as `no-guesswork` and `stop-digging`, when their situations come up.
 
 Shipping work:
 
@@ -121,5 +129,4 @@ agent-stack was deeply inspired by [pstack](https://github.com/cursor/plugins/tr
 `vendor/sources.tsv` lists the files copied from other repositories, each at a pinned commit.
 
 - `unslop`, `why`, `how` and `teach` come unchanged from pstack, in https://github.com/cursor/plugins, under the MIT License. Each keeps a copy of it in its `LICENSE` file.
-- `restate`, `benchmarking` and `blast-radius` are rewritten from pstack's `in-your-own-words`, `benchmark-checklist` and `blast-radius` skills, and keep its MIT License in their `LICENSE` files.
-- `recap`, `correct` and `test-behavior` are rewritten from pstack's `ketchup`, `correct` and `principle-test-behavior-not-implementation` skills.
+- `restate`, `benchmarking`, `blast-radius`, `recap`, `correct` and `test-behavior` are rewritten from pstack's `in-your-own-words`, `benchmark-checklist`, `blast-radius`, `ketchup`, `correct` and `principle-test-behavior-not-implementation` skills, and keep its MIT License in their `LICENSE` files.

@@ -14,3 +14,11 @@ An override is a skill that changes what a skill of another plugin says.
 - Declare the overridden skill under `metadata:` in the frontmatter, such as `overrides: agent-stack:know-your-audience`.
 - Open the body with "Follow `agent-stack:<skill>`, with these differences.", then list only the differences.
 - Run `scripts/check-overrides.sh <plugin root> [search root]`. It fails when a skill follows another plugin's skill without declaring it, or declares a skill that does not exist. The search root is where it looks for the other plugins, by their `.claude-plugin/plugin.json`, and defaults to the plugin root.
+
+## How hidden skills load
+
+A hidden skill sets `disable-model-invocation: true`, which keeps it out of the agent's skill list. Each harness needs its own way to load one by name.
+
+- Claude Code's Skill tool refuses hidden skills. The SessionStart hook in `hooks/hooks.json` runs `scripts/session-context.sh`, which tells the agent to read a hidden skill's `SKILL.md` by its path instead, and to pass that path to a subagent that needs the skill.
+- The Amp adapter, `amp/index.ts`, registers each hidden skill with `listed: false`. Amp keeps it out of the skill list, and its skill tool still loads it by its qualified name.
+- A plugin can put a `session-context.md` at its root. Claude Code's hook prints it at the start of each session, and the Amp adapter adds it to the first message of each thread.

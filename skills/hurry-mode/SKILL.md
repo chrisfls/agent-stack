@@ -2,8 +2,6 @@
 name: hurry-mode
 description: Use when the user turns hurry mode on or off.
 disable-model-invocation: true
-metadata:
-  index: engineering-rules-of-thumb
 ---
 
 # Hurry mode

@@ -2,9 +2,6 @@
 name: catch-up
 description: Use when the user asks for the status of their work, such as their pull requests and tickets, or for the feedback that waits on them.
 disable-model-invocation: true
-metadata:
-  index: engineering-rules-of-thumb
-  index-trigger: when asked for the status of the user's work
 ---
 
 # Catch up

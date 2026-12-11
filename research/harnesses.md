@@ -93,18 +93,18 @@ Read on 2026-12-11 from `claude --help` and `claude agents --help` of Claude Cod
 
 ## Paseo
 
-Paseo was uninstalled from the maintainer's machine on 2026-12-11, so its facts come from its documentation at https://paseo.sh/docs, read on 2026-12-11, from the Paseo skills and configuration left on that machine, and from about 10,900 transcripts of Claude Code sessions that Paseo ran.
+Paseo was not installed for this research, so its facts come from its documentation at https://paseo.sh/docs, read on 2026-12-11, from the skills and configuration of an earlier Paseo install, and from transcripts of Claude Code sessions that Paseo ran.
 
 - Paseo is a self-hosted daemon that runs coding agents, Claude Code among them, driven from its desktop, phone and web apps or its command-line tool. It injects its MCP server, named `paseo`, into its agents.
 - The transcripts show Claude Code's own `Agent`, `SendMessage` and `ListAgents` tools working inside Paseo, and `isolation: "worktree"`. They show no `EnterWorktree` call, so that entry is marked unverified.
 - Tools seen in use with their inputs: `create_agent` (`title`, `provider` as `claude/<model>`, `workspaceId`, `initialPrompt`, `settings` with `modeId` and `thinkingOptionId`), `create_workspace` (`isolation` `local` or `worktree`, `mode: "branch-off"`, `branchName`, `baseBranch`, `worktreeSlug`, `title`), `list_agents` (`cwd`, `sinceHours`), `send_agent_prompt`, `get_agent_activity`, `get_agent_status`, `update_agent`, `rename_workspace`, `archive_workspace`, `list_providers`, `list_models`, and the `browser_*` tools.
 - The documentation says an agent's `create_agent` makes a subagent that notifies its parent when it finishes, that workspace scripts report a port and a proxy URL, and that the browser tools are opt-in, need the desktop app connected, and share one browser profile with its cookies and sign-ins.
 - `follow_*` tools appear in the transcripts, such as `follow_wait_for_checks`, but not in the documentation, so the skill leaves them out.
-- `env -u PASEO_AGENT_ID -u PASEO_AGENT_CWD paseo run --no-wait --json ...` comes from the maintainer's own launch script, which ran outside an agent. Running it from inside an agent is not verified.
+- `env -u PASEO_AGENT_ID -u PASEO_AGENT_CWD paseo run --no-wait --json ...` comes from a launch script that ran outside an agent. Running it from inside an agent is not verified.
 
 ## Orca
 
-Orca, https://github.com/stablyai/orca, is MIT-licensed. Its `orca-cli`, `orchestration` and `orca-computer-use` skill stubs and the version-matched guides they load, with the browser reference, were read through `gh api` on 2026-12-11. Orca is not installed on the maintainer's machine, so nothing here was run.
+Orca, https://github.com/stablyai/orca, is MIT-licensed. Its `orca-cli`, `orchestration` and `orca-computer-use` skill stubs and the version-matched guides they load, with the browser reference, were read through `gh api` on 2026-12-11. Orca was not installed for this research, so nothing here was run.
 
 - Orca is a desktop app that runs terminal agents, Claude Code among them, in parallel worktrees, with a built-in browser and computer use. Because it runs the `claude` command in a terminal, Claude Code's own tools work inside it.
 - The stubs resolve the command-line tool from `ORCA_CLI_COMMAND`, and load the guide that matches the installed version with `orca skills get <name>`.
