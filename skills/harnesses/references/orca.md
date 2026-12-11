@@ -50,11 +50,6 @@ Orca is a desktop app that runs terminal agents, such as Claude Code, in paralle
 
 - Start it on this machine, and give the user its local URL. `orca ports --json` gives a dev server's port and the URL it printed.
 
-## Drive a browser or a desktop app
-
-- Orca's browser, for a page, as `orca skills get orca-cli --reference references/browser.md` says.
-- `orca computer`, for a desktop app, as the `orca-computer-use` guide says.
-
 ## Sign in to a page
 
 - A saved sign-in: Orca's browser keeps its profiles. `orca tab profile list` lists them, and `orca repo set --browser-profile <id>` opens the repository's new tabs on one.

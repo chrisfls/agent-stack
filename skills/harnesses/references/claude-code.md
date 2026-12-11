@@ -42,11 +42,6 @@ Claude Code's terminal or desktop app, on its own. When one of its optional feat
 
 - Start it on this machine, and give the user its local URL.
 
-## Drive a browser or a desktop app
-
-- A browser tool or computer use, when one is on, as `claude-code-features.md` says.
-- Otherwise, ask the user which tool to use.
-
 ## Sign in to a page
 
 - A saved sign-in: the user's own Chrome through Claude in Chrome, or the desktop app's browser, as `claude-code-features.md` says.

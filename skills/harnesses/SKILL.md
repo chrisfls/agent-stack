@@ -7,7 +7,7 @@ user-invocable: false
 
 # Harnesses
 
-Find the harness you run in, then read only its file under `references/`. Each file has an entry for every operation below, under the same heading.
+Find the harness you run in, then read only its file under `references/`. Each file has an entry for every operation below, under the same heading, except one that names another skill.
 
 ## Which harness you run in
 
@@ -33,7 +33,7 @@ In any of the Claude Code harnesses, also read `references/claude-code-features.
 - Open a pull request
 - Wait for CI
 - Run the app for the user to try
-- Drive a browser or a desktop app
+- Drive a browser or a desktop app: `agent-stack:browser-and-desktop` says how, for every harness.
 - Sign in to a page
 
 ## Rules for every harness

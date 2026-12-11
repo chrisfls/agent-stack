@@ -5,19 +5,16 @@ Read on top of your harness's file. Each feature says how to tell that it is on,
 ## Claude in Chrome
 
 - On when you have `mcp__claude-in-chrome__*` tools. Before they are turned on, there may be only an `enable__mcp__claude-in-chrome` tool. `claude --chrome` starts a session with it.
-- Drive a browser or a desktop app: use it for a page. It acts in the user's own Chrome, with their sign-ins. Read Anthropic's `chrome-browser` skill before the first step, where it is installed.
 - Sign in to a page: the user's saved sign-ins in their Chrome are a safe means.
 
 ## The desktop app's browser
 
 - On when you have `mcp__Claude_Browser__*` tools, or `mcp__remote-devices__Claude_Browser__*` in a cloud session linked to the user's computer.
-- Drive a browser or a desktop app: use it for a page. Read Anthropic's `built-in-browser` skill before the first step, where it is installed.
 - Sign in to a page: its sign-ins persist, so a sign-in the user made there is a safe means.
 
 ## Computer use
 
 - On when you have `mcp__computer-use__*` tools in the desktop app, or `mcp__remote-devices__computer_*` in a cloud session linked to the user's computer. Before it is turned on, there may be only an `enable__mcp__remote-devices__computer` tool.
-- Drive a browser or a desktop app: use it for a desktop app, never for a page. Read Anthropic's `computer-use` skill before the first step, where it is installed.
 
 ## Plan mode
 

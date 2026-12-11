@@ -55,11 +55,6 @@ Each thread is one chat in the user's sidebar, with its subagents inside it. A t
 
 - Start it on this machine, and give the user its local URL.
 
-## Drive a browser or a desktop app
-
-- T3 Code's built-in browser, the `preview_*` tools, for a page.
-- For a desktop app, ask the user which tool to use.
-
 ## Sign in to a page
 
 - A secret prompt: `request_secret` asks the user in a private card. Use `delivery: "file"` for a command, and read the file only inside that command, such as `"$(cat <file>)"`. The default, a one-use `secretRef`, is for a T3 Code tool that takes one.

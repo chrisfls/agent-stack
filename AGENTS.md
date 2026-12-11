@@ -23,4 +23,5 @@ The rules for developing this repository live in repository skills, in `.claude/
 - `stack-principles`: deciding what to add, change or remove, and where it belongs.
 - `write-skills`: a skill, a template or an index skill.
 - `write-scripts`: a script, a command-line tool or plugin code.
+- `override-skills`: a skill that changes a skill of another plugin, or a split that lets one do so.
 - `harness-parity`: anything that differs between Amp and Claude Code, an adapter, a hook, or vendoring this repository.

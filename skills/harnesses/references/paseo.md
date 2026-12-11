@@ -52,11 +52,6 @@ Paseo is a daemon on the user's machine that runs coding agents, which the user 
 - When the repository declares scripts, which `list_workspace_scripts` lists: `start_workspace_script`, and give the user the proxy URL it reports, which also opens from Paseo's phone app.
 - Otherwise, start it on this machine, and give the user its local URL.
 
-## Drive a browser or a desktop app
-
-- Paseo's browser, the `mcp__paseo__browser_*` tools, for a page, when the user has turned them on. They need Paseo's desktop app to be connected.
-- ⚠️ Unverified: Paseo has no tool for a desktop app. Ask the user which tool to use.
-
 ## Sign in to a page
 
 - A saved sign-in: the tabs of Paseo's browser share one profile, with its cookies and sign-ins, so a sign-in the user made there holds.

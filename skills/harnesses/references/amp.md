@@ -61,11 +61,6 @@ Each Amp thread runs in an orb or on a runner. Where the two differ, the entry s
   - The orb pauses when idle, and the server starts again when someone opens the portal.
 - On a runner: start it on this machine, and give the user its local URL.
 
-## Drive a browser or a desktop app
-
-- In an orb: Amp's built-in `browser-use` skill, for a page. It drives the Chrome on the orb's Desktop with the `agent-browser` that Amp installs there. To test a dev server, Amp's `using-agent-browser` skill instead.
-- On a runner: ask the user which tool to use.
-
 ## Sign in to a page
 
 - In an orb, a saved sign-in: an Amp Profile holds sign-ins that Amp saves for the user across orbs. `amp orb desktop ensure` names the thread's profile. Load another one that the user names with `amp profile list`, then `amp profile use "<name>"`.

@@ -16,12 +16,7 @@ Treat every unpushed change as already lost.
 - Commit on the current branch. On the default branch, or a branch that deploys when pushed, create a branch from the default branch first, unless the project's instructions say to work there.
 - With submodules, commit and push inside each submodule first, then record its new commit in the parent.
 - Force-push only when the user asks.
-- Delete a remote branch only when the user asks for that, or for its replacement, because deleting it closes its pull request.
-- Before deleting a tracked file, commit its uncommitted changes, so that Git keeps them.
-- Before deleting anything that no Git remote holds, ask the user, unless they asked for that deletion.
-  - Untracked files, a stash, a branch no remote has, a local database, files outside a repository.
-- Content that can be rebuilt needs no question.
-  - Caches, build output, installed dependencies.
+- Before deleting anything, follow `agent-stack:safe-deletion`.
 - Never commit secrets.
 - Before each commit and push, run the checks that `agent-stack:pre-commit-checks` says.
 - Before your final reply, run `../../scripts/check-sync.sh --fetch` from this skill's folder, and fix everything it reports.

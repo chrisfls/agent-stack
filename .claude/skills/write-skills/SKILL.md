@@ -43,6 +43,7 @@ For names in general, load `agent-stack:naming-things`. For skills:
   - Good: `no-gold-plating`, `keep-work-pushed`, `naming-things`.
   - Avoid acronyms and generic labels, such as `mvp-code`.
   - A knowledge skill about one subject can take the subject's name, such as `incidents`.
+- Name a skill that changes a skill of another plugin as the `override-skills` repository skill says.
 - Give a name that no other skill in the stack uses, in any plugin or repository, because a shared name overrides or hides the other skill.
 - Write `description` as a trigger, in the form "Use when <situation>.", such as "Use when writing a commit message." Add what the skill gives only when the trigger does not make it clear.
 
