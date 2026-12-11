@@ -15,3 +15,4 @@ user-invocable: false
 - Ask first only when a name is hard to change later.
   - Hard to change later: a public API.
 - Rename what the user named only when asked.
+- A name may not mean what it seems to. Never infer what a thing is or does from its name alone. Check the code, the docs or the thing itself, above all for a provisional name.
