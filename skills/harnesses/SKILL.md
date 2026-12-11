@@ -1,6 +1,6 @@
 ---
 name: harnesses
-description: Use when a step needs a harness's own tool, such as starting an agent or a thread, naming a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, or running the app for the user to try.
+description: Use when a step needs a harness's own tool, such as starting an agent or a thread, naming a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, running the app for the user to try, or driving a browser or a desktop app.
 disable-model-invocation: true
 user-invocable: false
 ---
@@ -78,6 +78,15 @@ Name it `<ticket ID> · <short ticket title>`, such as `ABC-123 · Hello, World`
 
 - Amp, in an orb: a portal, as "Amp's portals" says.
 - Amp on a runner, Claude Code, and Claude Code in T3 Code: start it on this machine, and give the user its local URL.
+
+### Drive a browser or a desktop app
+
+- Amp, in an orb: the orb's desktop, which runs Chrome, from `amp orb desktop ensure`.
+- Amp, on a runner: ask the user which tool to use.
+- Claude Code: Claude in Chrome, the `mcp__claude-in-chrome__*` tools, for a page, in the user's Chrome with their sign-ins. Computer use, the `mcp__computer-use__*` tools, for a desktop app, where the desktop app offers it.
+- Claude Code in T3 Code: T3 Code's built-in browser, the `preview_*` tools, for a page.
+- Where your harness has no tool that fits, ask the user which to use, and ask before installing one.
+- When a page asks for a sign-in, stop and ask the user. Never enter credentials.
 
 ## T3 Code's threads
 
