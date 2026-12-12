@@ -2,7 +2,7 @@
 
 agent-stack is a set of skills for coding agents in Claude Code and Amp. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
-A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 500 input tokens to a Claude Code session. [Context cost](wiki/context-cost.md) shows how to measure it.
+A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 500 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/agent-stack/wiki/Context-cost) shows how to measure it.
 
 ## Install
 
@@ -74,7 +74,7 @@ Each skill is one of three kinds. In [Skills](#skills), each group lists its lis
 
 `engineering` is an index skill: a listed skill that points the agent to the skills of everyday engineering when their situation comes up. Some of them are commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
 
-`scripts/skills.sh` prints each skill's kind. [How skills load](wiki/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.
+`scripts/skills.sh` prints each skill's kind. [How skills load](https://github.com/chrisfls/agent-stack/wiki/How-skills-load) explains how each harness loads hidden skills, and where a skill's folder goes.
 
 ## Skills
 
@@ -167,8 +167,8 @@ Each name links to the skill's instructions.
 
 ## Building on it
 
-Another plugin can depend on agent-stack, add its own skills, and override agent-stack's. [Building on agent-stack](wiki/building-on-it.md) says how.
+Another plugin can depend on agent-stack, add its own skills, and override agent-stack's. [Building on agent-stack](https://github.com/chrisfls/agent-stack/wiki/Building-on-it) says how.
 
 ## Credits
 
-agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack). Some skills come from pstack, as [the credits](wiki/credits.md) list. agent-stack is MIT licensed; see [LICENSE](LICENSE).
+agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack). Some skills come from pstack, as [the credits](https://github.com/chrisfls/agent-stack/wiki/Credits) list. agent-stack is MIT licensed; see [LICENSE](LICENSE).
