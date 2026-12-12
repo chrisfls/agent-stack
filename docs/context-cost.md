@@ -1,16 +1,29 @@
 # Context cost
 
-Only 6 of agent-stack's 47 skills are in the agent's skill list. The other 41 stay out of context until a skill or the user loads them.
+Hidden skills stay out of the agent's skill list, so you pay only for the listed skills and the note that tells the agent how to load the rest. `scripts/skills.sh` prints which skills are listed.
 
-In Claude Code, the plugin adds about 500 input tokens to a session: about 400 for its skill list, and about 100 for a note from its SessionStart hook on how to load hidden skills. `claude plugin details` estimates more, because it also counts the hidden skills.
+| Part | Claude Code | Amp |
+| --- | --- | --- |
+| Skill list | about 400 tokens | not measured |
+| Note from the SessionStart hook | about 100 tokens | none |
+| Total per session | about 500 tokens | not measured |
 
-Amp gets no note, and its cost has not been measured.
+`claude plugin details` estimates more, because it also counts the hidden skills.
 
-## Measuring it
+## Measure it
 
-1. In an empty folder, with no other plugin enabled, run `claude -p "Reply with OK." --output-format json`.
-2. Run `claude plugin disable agent-stack@agent-stack`, run the same command again, then run `claude plugin enable agent-stack@agent-stack`.
-3. For each run, add up `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. The difference is the plugin's cost.
-4. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`.
+1. Disable every other plugin, and open an empty folder.
+2. Print the session's input tokens:
+
+   ```sh
+   claude -p "Reply with OK." --output-format json \
+     | jq '.usage | .input_tokens + .cache_creation_input_tokens + .cache_read_input_tokens'
+   ```
+
+3. Disable the plugin: `claude plugin disable agent-stack@agent-stack`.
+4. Run step 2 again. The difference between the two numbers is the plugin's cost.
+5. Enable the plugin again: `claude plugin enable agent-stack@agent-stack`.
+
+To measure the skill list without the note, add `--settings '{"disableAllHooks": true}'` to both runs.
 
 The figures above come from Claude Code 2.1.337 on 2026-12-11. The note's 100 tokens are an estimate: the note changed after that measurement, and its figure was scaled by the change in its length.

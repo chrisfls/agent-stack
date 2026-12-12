@@ -103,7 +103,7 @@ Follow `agent-stack:know-your-audience`, with these differences.
 - The agent finds the override as it finds any skill. Give it a description that fits the same situation, or name it in a listed skill or in the [session context](#add-session-context).
 - Nothing picks between two add-ons that override the same skill. The agent loads each one whose description fits.
 - Indent `overrides:` by two spaces under `metadata:`, and start a line of the body with "Follow `<plugin>:<skill>`, with". `check-overrides.sh` matches that text.
-- Override a whole skill. To change only one part, ask for that part to become a skill of its own in agent-stack, then override the new skill. Until then, override the whole skill.
+- Override a whole skill. To change only one part, ask for that part to become a skill of its own in agent-stack, then override the new skill.
 - Name an override for what it changes, such as `team-voice`.
 
 ## Add session context

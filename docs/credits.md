@@ -2,7 +2,19 @@
 
 agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack).
 
-`vendor/sources.tsv` lists the files copied from other repositories, each at a pinned commit.
+These skills come from pstack, which is MIT licensed. Each keeps a copy of pstack's license in its `LICENSE` file.
 
-- `unslop`, `why`, `how` and `teach` come unchanged from pstack, in https://github.com/cursor/plugins, under the MIT License. Each keeps a copy of it in its `LICENSE` file.
-- `restate`, `benchmarking`, `blast-radius`, `recap`, `correct` and `test-behavior` are rewritten from pstack's `in-your-own-words`, `benchmark-checklist`, `blast-radius`, `ketchup`, `correct` and `principle-test-behavior-not-implementation` skills, and keep its MIT License in their `LICENSE` files.
+| Skill | pstack skill | How |
+| --- | --- | --- |
+| `unslop` | `unslop` | copied unchanged |
+| `why` | `why` | copied unchanged |
+| `how` | `how` | copied unchanged |
+| `teach` | `teach` | copied unchanged |
+| `restate` | `in-your-own-words` | rewritten |
+| `benchmarking` | `benchmark-checklist` | rewritten |
+| `blast-radius` | `blast-radius` | rewritten |
+| `recap` | `ketchup` | rewritten |
+| `correct` | `correct` | rewritten |
+| `test-behavior` | `principle-test-behavior-not-implementation` | rewritten |
+
+`vendor/sources.tsv` lists the copied files, each at a pinned commit of [cursor/plugins](https://github.com/cursor/plugins). `scripts/vendor-fetch.sh` copies them again.
