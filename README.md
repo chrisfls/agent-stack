@@ -151,7 +151,7 @@ Each name links to the skill's instructions.
 
 | Skill | What it does |
 | --- | --- |
-| ⌨️ [`autonomous-mode`](skills/autonomous-mode/SKILL.md) | Let the agent finish a task without you. It asks an agent instead of you, sends no messages, skips each step that needs your approval, and reports what it skipped. |
+| ⌨️ [`autonomous-mode`](skills/autonomous-mode/SKILL.md) | Let the agent finish a task without you. It asks an agent instead of you, sends no messages, and postpones each step that needs your approval to the end, where it asks you. |
 | ⌨️ [`hurry-mode`](skills/hurry-mode/SKILL.md) | Skip the slow checks that a later step still catches. |
 | ⌨️ [`tldr-mode`](skills/tldr-mode/SKILL.md) | End long replies with a short digest. |
 | ⌨️ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
