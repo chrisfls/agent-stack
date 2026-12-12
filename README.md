@@ -158,7 +158,7 @@ Each name links to the skill's instructions.
 | ✨ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
 | ✨ [`draft-first-mode`](skills/draft-first-mode/SKILL.md) | Follow `ask-before-notifying` for every message and notification. |
 | ✨ [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) | Follow `straight-answers` for every reply. |
-| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | Turn on the TL;DR, straight-answers, always-push and draft-first modes together, and write replies without AI writing patterns. |
+| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR, straight-answers, always-push and draft-first modes together, and write replies without AI writing patterns. |
 
 ### Lasting corrections and preferences
 
