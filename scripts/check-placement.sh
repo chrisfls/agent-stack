@@ -24,7 +24,7 @@
 #     that holds none;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
 #     from that file's folder;
-#   - a relative link in README.md or a Markdown file under docs/, such as [x](docs/y.md#z), does
+#   - a relative link in README.md or a Markdown file under wiki/, such as [x](wiki/y.md#z), does
 #     not resolve from that file's folder, or its anchor names no heading of the Markdown file it
 #     points to;
 #   - a destination in vendor/sources.tsv does not exist, or vendor/owners.tsv names a skill that
@@ -215,7 +215,7 @@ anchors() {
     }' "$1"
 }
 
-# Relative links in the README and the docs, resolved from the file's folder, and their anchors.
+# Relative links in the README and the wiki, resolved from the file's folder, and their anchors.
 # Skills are left out, because their templates hold placeholder links such as [title](url).
 while IFS= read -r file; do
   dir="$(dirname "$file")"
@@ -241,7 +241,7 @@ while IFS= read -r file; do
   done < <(grep -noE '\]\([^) ]+\)' "$file")
 done < <({
   [[ -f "$root/README.md" ]] && echo "$root/README.md"
-  find "$root/docs" -name '*.md' -type f 2>/dev/null
+  find "$root/wiki" -name '*.md' -type f 2>/dev/null
 } | sort)
 
 ((problems == 0))
