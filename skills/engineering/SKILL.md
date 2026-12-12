@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a change; the user states a preference that should last; two attempts at one idea failed; writing, changing or keeping a test; or asked why code or a design is built as it is.
+description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a change; two attempts at one idea failed; writing, changing or keeping a test; or asked why code or a design is built as it is.
 user-invocable: false
 ---
 
@@ -18,7 +18,6 @@ When one of these situations comes up, read its skill and follow it.
 - [[skill:restack]]: Use when a branch in a stack of pull requests gets new commits, merges or is replaced, or when the user asks to restack.
 - [[skill:resume-work]]: Use when the user asks to continue earlier work, or when starting work on a ticket or request that may have started before, such as a repeated call to ship it.
 - [[skill:ship-slice]]: Use when taking a change from the request to a pushed branch, or to a pull request with the `pr` flag, or when correcting the writing that a branch or its pull request adds.
-- [[skill:stack-over-memory]]: Use when the user states a preference or convention that should last, before saving anything to agent memory.
 - [[skill:stop-digging]]: Use when two attempts based on the same idea have failed.
 - [[skill:test-behavior]]: Use when writing, changing or keeping a test.
 - [[skill:why]]: Use when asked why code or a design is built as it is.
