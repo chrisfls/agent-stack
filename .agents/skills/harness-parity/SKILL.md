@@ -48,4 +48,6 @@ A repository that vendors this plugin as a submodule, such as an add-on, keeps t
 
 ## Checking a change
 
-- Check each change for real in both harnesses. Run every check that starts a model, such as a `claude` or `amp` session, in an isolated environment, such as an orb, not directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
+- Test behavior, such as whether a skill triggers or changes the outcome, only in Claude Code, such as with `claude plugin eval`. Never run tests or evals in Amp.
+- In Amp, check only that the pieces the plugin needs there work: it installs, its skills register, and the session context arrives.
+- Run every check that starts a model, such as a `claude` or `amp` session, in an isolated environment, such as an orb or the eval sandbox, not directly on the host. Orbs see only what is in Git or in Amp's hosted repositories, which also shows whether the change reaches them.
