@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   owner: ship-task
   index: engineering
-  index-trigger: when taking a change to a pushed branch or pull request
+  index-trigger: when shipping a change
 ---
 
 # Ship slice

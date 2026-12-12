@@ -1,6 +1,6 @@
 ---
 name: safe-delete
-description: Use when deleting anything that no Git remote holds, such as untracked files, a stash, a branch no remote has, a local database, or files outside a repository, or when deleting a tracked file or a remote branch.
+description: Use when deleting anything, such as files, a stash, a branch or a local database.
 user-invocable: false
 ---
 

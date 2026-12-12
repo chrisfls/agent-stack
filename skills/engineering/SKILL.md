@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when measuring performance, or before reporting a speedup or a regression; checking what a change could break outside its diff; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes, or the user asks to restack; continuing or restarting earlier work; taking a change to a pushed branch or pull request; the user states a preference that should last; two attempts based on the same idea have failed; writing, changing or keeping a test; or asked why code or a design was built the way it is.
+description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a change; the user states a preference that should last; two attempts at one idea failed; writing, changing or keeping a test; or asked why code or a design is built as it is.
 user-invocable: false
 ---
 
@@ -21,4 +21,4 @@ When one of these situations comes up, read its skill and follow it.
 - [[skill:stack-over-memory]]: Use when the user states a preference or convention that should last, before saving anything to agent memory.
 - [[skill:stop-digging]]: Use when two attempts based on the same idea have failed.
 - [[skill:test-behavior]]: Use when writing, changing or keeping a test.
-- [[skill:why]]: Use when asked why code or a design was built the way it is.
+- [[skill:why]]: Use when asked why code or a design is built as it is.

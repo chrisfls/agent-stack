@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Use when the user corrects an agent for a mistake that the agent stack should have prevented, or asks to find the mistakes agents keep repeating.
+description: Use when the user corrects a mistake that the agent stack should have prevented, or asks which mistakes agents repeat.
 user-invocable: false
 ---
 

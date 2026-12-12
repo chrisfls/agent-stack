@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   owner: engineering
   index: engineering
-  index-trigger: when a stacked branch changes, or the user asks to restack
+  index-trigger: when a stacked branch changes
 ---
 
 # Restack

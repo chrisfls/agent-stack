@@ -5,7 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 metadata:
   index: engineering
-  index-trigger: when reviewing code, or judging or reporting review findings
+  index-trigger: when reviewing code or review findings
 ---
 
 # No false alarms

@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   owner: engineering
   index: engineering
-  index-trigger: when checking what a change could break outside its diff
+  index-trigger: when checking what a change could break
 ---
 
 <!-- Adapted from pstack's blast-radius skill, by poteto, MIT licensed: see LICENSE. -->

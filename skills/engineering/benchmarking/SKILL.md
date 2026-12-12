@@ -5,6 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 metadata:
   index: engineering
+  index-trigger: when measuring or reporting performance
 ---
 
 <!-- Adapted from pstack's benchmark-checklist skill, by poteto, MIT licensed: see LICENSE. -->
