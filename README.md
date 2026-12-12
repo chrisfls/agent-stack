@@ -1,6 +1,6 @@
 # agent-stack
 
-agent-stack is a plugin of skills for coding agents in Claude Code and Amp. It holds the practices chrisfls likes to work with and to experiment with: shipping a change from request to pull request, debugging, reviewing, keeping work pushed and writing for other people.
+agent-stack is a plugin of skills for coding agents in Claude Code and Amp. It holds practices for shipping a change from request to pull request, debugging, reviewing, keeping work pushed and writing for other people.
 
 The plugin is not minimal in what it holds, and adds a skill whenever one is worth trying. Its main goal is to keep the agent's context free of anything the task at hand does not need. Most skills stay out of the agent's skill list and context until a skill or the user calls them, so that a new skill costs a session almost nothing.
 
@@ -10,7 +10,7 @@ Only 6 of its 47 skills appear in the agent's skill list. The other 41, 26 of th
 
 In Claude Code, the plugin adds about 500 input tokens to a session: about 400 for its skill list, and about 100 for a note from its SessionStart hook on how to load hidden skills. Amp gets no note. `claude plugin details` estimates more, because it also counts the hidden skills.
 
-To measure it, run `claude -p "Reply with OK." --output-format json` in an empty folder, once with the plugin enabled and once disabled, and compare the sums of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`. The figures above come from Claude Code 2.1.337 on 2026-12-11, with no other plugin that depends on this one enabled. The note's figure is scaled from that measurement by the change in the note's length, and not measured again.
+To measure it, run `claude -p "Reply with OK." --output-format json` in an empty folder, once with the plugin enabled and once disabled, and compare the sums of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` in `usage`. To separate the note from the skill list, repeat both runs with `--settings '{"disableAllHooks": true}'`. The figures above come from Claude Code 2.1.337 on 2026-12-11, with no other plugin enabled. The note's figure is scaled from that measurement by the change in the note's length, and not measured again.
 
 ## Install
 

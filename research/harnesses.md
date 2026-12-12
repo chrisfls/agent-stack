@@ -60,7 +60,7 @@ Read from T3 Code's tool descriptions and session instructions in a Claude Code 
 
 ## One file per harness
 
-From the maintainer on 2026-12-11. The skill had grown to one entry per harness for every operation, and every agent loaded all of them, though it needs only its own. `SKILL.md` now says how to tell the harness apart and holds the rules for every harness, and each harness's entries live in its own file under `references/`, with the same headings in the same order. The support grew at the same time to Claude Code inside Paseo and inside Orca, which the maintainer uses.
+From the maintainer on 2026-12-11. The skill had grown to one entry per harness for every operation, and every agent loaded all of them, though it needs only its own. `SKILL.md` now says how to tell the harness apart and holds the rules for every harness, and each harness's entries live in its own file under `references/`, with the same headings in the same order. The support grew at the same time to Claude Code inside Paseo and inside Orca.
 
 Signals that tell the harnesses apart, read in sessions on 2026-12-11:
 

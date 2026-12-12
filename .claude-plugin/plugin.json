@@ -1,6 +1,6 @@
 {
   "name": "agent-stack",
-  "description": "chrisfls's agent stack for Claude Code and Amp: the skills he likes to work with.",
+  "description": "Skills for coding agents in Claude Code and Amp: shipping changes, debugging, reviewing and writing for people.",
   "version": "0.1.0",
   "author": { "name": "chrisfls", "url": "https://github.com/chrisfls" },
   "homepage": "https://github.com/chrisfls/agent-stack",
