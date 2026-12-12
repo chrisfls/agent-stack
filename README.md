@@ -163,7 +163,7 @@ Each name links to the skill's instructions.
 | Skill | What it does |
 | --- | --- |
 | 🌐 [`correct`](skills/correct/SKILL.md) | Open an issue for each class of mistake that agents repeat, with the fix that stops it. |
-| [`stack-over-memory`](skills/engineering/stack-over-memory/SKILL.md) | Record a lasting preference in a plugin instead of agent memory. |
+| [`stack-over-memory`](skills/engineering/stack-over-memory/SKILL.md) | Record a lasting preference in a plugin you maintain, or open an issue for one you do not, instead of only agent memory. |
 
 ## Building on it
 
