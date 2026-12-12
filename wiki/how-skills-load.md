@@ -4,8 +4,8 @@ A hidden skill sets `disable-model-invocation: true`, which keeps it out of the 
 
 ```mermaid
 flowchart LR
-  agent([Agent]) -->|"its description fits the task"| listed["📋 Listed skill"]
-  you([You]) -->|"/plugin:name, or Use name"| command["⌨️ Command"]
+  agent([Agent]) -->|"its description fits the task"| listed["✨ Listed skill"]
+  you([You]) -->|"/plugin:name, or Use name"| command["☝️ Command"]
   listed -->|names| command
   listed -->|names| hidden["Hidden skill"]
   command -->|names| hidden
