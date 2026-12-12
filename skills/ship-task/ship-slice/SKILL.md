@@ -21,11 +21,10 @@ A slice is the part of a ticket, or of a change with no ticket, that one branch 
 5. Correct the text that the branch adds, in the lines of `git diff origin/<base>...HEAD`, as `agent-stack:know-your-audience` says. Then commit and push as `agent-stack:keep-work-pushed` says.
    - Leave pushed commit messages as they are, because rewriting them needs a force-push. List the ones that need a fix.
 6. Without the `pr` flag, go to step 11.
-7. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-notifying` says.
+7. Unless in a hurry, decide whether the pull request deserves a demo video, as `references/demo-video.md` says. Write or rewrite the title and body as `agent-stack:know-your-audience` says. Open the pull request as `agent-stack:harnesses` says, or update the open one, as `agent-stack:ask-before-notifying` says.
    - Add the labels that the repository's pull request guide asks for, and assign the pull request to the user.
-   - Unless in a hurry, decide whether the pull request deserves a demo video, as `references/demo-video.md` says.
    - In a stack, end each title with ` (N/TOTAL)`, and update every title of the stack when the total changes.
 8. Read it back with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field.
 9. Wait for CI, as `agent-stack:harnesses` says. Fix the failures this branch causes, and push. Report the ones it does not cause.
 10. Restack the branches above this one, as `agent-stack:restack` says.
-11. End with one line another thread can read: `Branch <name>, head <SHA>`, or `PR <full URL>, head <SHA>, checks <state>, reviews <state>`, then the next step.
+11. End with one line another thread can read: `Branch <name>, head <SHA>`, or `PR <full URL>, head <SHA>, checks <state>, reviews <state>`, then the demo video's path when you recorded one, then the next step.
