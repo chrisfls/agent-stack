@@ -40,9 +40,9 @@ Start a command with `/agent-stack:<name>` in Claude Code, or with "Use <name>" 
 
 ## How the skills load
 
-- Listed skills (6) are in the agent's skill list. The agent loads one when its description fits the task.
-- Hidden skills (41) stay out of the skill list, in both Claude Code and Amp. A skill or the user names one when it is needed.
-- Commands (26, all hidden) are the skills you can start yourself.
+- Listed skills are in the agent's skill list. The agent loads one when its description fits the task.
+- Hidden skills stay out of the skill list, in both Claude Code and Amp. A skill or the user names one when it is needed.
+- Commands are the hidden skills you can start yourself.
 - `engineering` is an index skill: a listed skill that points the agent to the hidden skills of everyday engineering when their situation comes up. Some of them are also commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
 
 `scripts/skills.sh` prints each skill's visibility. [docs/how-skills-load.md](docs/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.

@@ -1,8 +1,6 @@
 # Credits
 
-agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack).
-
-These skills come from pstack, which is MIT licensed. Each keeps a copy of pstack's license in its `LICENSE` file.
+These skills come from [pstack](https://github.com/cursor/plugins/tree/main/pstack), which is MIT licensed. Each keeps a copy of pstack's license in its `LICENSE` file.
 
 | Skill | pstack skill | How |
 | --- | --- | --- |
