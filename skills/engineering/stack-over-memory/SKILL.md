@@ -19,4 +19,4 @@ Agent memory stays in one harness on one machine. The agent stack, the plugins o
 - Record only what will still hold in six months.
 - Make the change in a checkout of the plugin's repository, as its `AGENTS.md` says. The `repository` field of its `.claude-plugin/plugin.json` names it.
 - Keep agent memory for notes that matter only on the machine the agent runs on, such as local paths and installed tools, and for users who maintain no plugin of the stack.
-- For a correction of a mistake the stack should have prevented, follow `agent-stack:correct` instead.
+- For a correction of a mistake the stack should have prevented, follow `chrisfls-stack:correct` instead.

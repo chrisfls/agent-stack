@@ -47,4 +47,4 @@ Level 4 is usually one small script that imports the library the app ships, and 
 - What you checked and cleared, and why.
 - The cheapest test or reproduction that catches the real bug before merging, with the script you wrote.
 
-Write it as `agent-stack:know-your-audience` says, and leave out anything private before it goes anywhere public.
+Write it as `chrisfls-stack:know-your-audience` says, and leave out anything private before it goes anywhere public.

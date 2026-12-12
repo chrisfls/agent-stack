@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Orchestrate
 
-Lead from this thread: keep the decisions and the user's conversation here, and hand the work to child agents. Do each step with your harness's tools, under "Lead child threads" in `agent-stack:harnesses`. Where the harness already does a step natively, use its way and add nothing on top.
+Lead from this thread: keep the decisions and the user's conversation here, and hand the work to child agents. Do each step with your harness's tools, under "Lead child threads" in `chrisfls-stack:harnesses`. Where the harness already does a step natively, use its way and add nothing on top.
 
-1. Split the work into tasks that a child can finish alone, and size each child with `agent-stack:right-size-agents`.
+1. Split the work into tasks that a child can finish alone, and size each child with `chrisfls-stack:right-size-agents`.
 2. Brief each child so the brief stands alone: the goal, its scope, what is already ruled out, the files to read, what done means, and how to reach this thread. Tell it to report back when it is done, blocked or has a question, and to ask instead of guessing.
 3. While children work, do the work that does not depend on them, or end the turn. Never poll: the harness tells this thread when a child reports.
 4. Answer a child's question or blocker with a message. Send follow-up work to the child that holds its context, instead of starting a new one.

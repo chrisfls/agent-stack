@@ -8,7 +8,7 @@ Each thread is one chat in the user's sidebar, with its subagents inside it. A t
 
 - Keep one thread per ticket, on the repository's own checkout, not on a worktree.
 - Work on each branch in a worktree all the same: from this thread with `EnterWorktree`, or through subagents with their own worktrees.
-- Start a new top-level thread only for a ticket, as `agent-stack:stay-in-your-lane` says, or when the user asks.
+- Start a new top-level thread only for a ticket, as `chrisfls-stack:stay-in-your-lane` says, or when the user asks.
 - Move this thread to a worktree only when the user asks.
 
 ## Start a subagent with a model and thinking

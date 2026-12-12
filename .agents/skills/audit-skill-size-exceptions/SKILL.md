@@ -5,7 +5,7 @@ description: Use when a skill's body is past the size limit, or a split skill ma
 
 # Audit skill size exceptions
 
-A skill may stay past the size limit only when every use needs its whole body. Three subagents decide it, each on its own model, so that no single agent both argues and decides. Do not do their work yourself. Start each subagent with its model and thinking as `agent-stack:harnesses` says, one after the other, and give each the full brief, because none of them loads this skill.
+A skill may stay past the size limit only when every use needs its whole body. Three subagents decide it, each on its own model, so that no single agent both argues and decides. Do not do their work yourself. Start each subagent with its model and thinking as `chrisfls-stack:harnesses` says, one after the other, and give each the full brief, because none of them loads this skill.
 
 1. Collect, for the skill: the path of its `SKILL.md`, its `references/` files, and the skills that name it, from a search of `skills/` across the layers.
 2. Auditor subagent, on Opus at high thinking. Brief it to:

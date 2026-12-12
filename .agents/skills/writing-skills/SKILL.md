@@ -33,7 +33,7 @@ Give each skill the narrowest visibility that still lets it be found. Most skill
 
 ## Names and descriptions
 
-For names in general, load `agent-stack:naming-things`. For skills:
+For names in general, load `chrisfls-stack:naming-things`. For skills:
 
 - Name a command, a skill that the user calls, with a short imperative phrase that is quick to type.
   - Good: `settle-names`, `sync-thoughts`.

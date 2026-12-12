@@ -10,15 +10,15 @@ metadata:
 
 The project's own review rules win over this skill. Where they leave a choice to the user, such as whether a fix gets a reply, take this skill's answer instead of asking.
 
-1. List the feedback that waits on the user, as `agent-stack:whats-up` says for the `pr` scope, or for `pr-humans` or `pr-bots` when the user asks for only one.
+1. List the feedback that waits on the user, as `chrisfls-stack:whats-up` says for the `pr` scope, or for `pr-humans` or `pr-bots` when the user asks for only one.
 2. Decide each item on its merits: agree, disagree, or answer a question. Who wrote it does not change the decision.
-   - Judge each claim as `agent-stack:no-false-alarms` says for a finding.
-3. Fix what you agree with, and push with `agent-stack:keep-work-pushed`. Request reviews again only as `agent-stack:no-review-nagging` says.
+   - Judge each claim as `chrisfls-stack:no-false-alarms` says for a finding.
+3. Fix what you agree with, and push with `chrisfls-stack:keep-work-pushed`. Request reviews again only as `chrisfls-stack:no-review-nagging` says.
 4. Answer by author. A reply about a fix names the commit that made it.
    - A bot that resolves its own threads after a fix: say nothing, unless you decline.
    - A bot that cannot read replies: say nothing.
    - Any other bot: reply with what changed, or why nothing did, then resolve.
-   - A person: reply as `agent-stack:know-your-audience` says for a review reply, and get approval as `agent-stack:ask-before-notifying` says.
+   - A person: reply as `chrisfls-stack:know-your-audience` says for a review reply, and get approval as `chrisfls-stack:ask-before-notifying` says.
    - Resolve a person's thread after the fix is pushed and the reply posted, when the fix does what they asked or differs from it only in a nit.
      - Nits: another name, a nearby value, the same check in another place.
      - When the feedback is itself a nit, its detail is the point, so any difference from it is more than a nit.

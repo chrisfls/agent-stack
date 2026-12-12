@@ -9,7 +9,7 @@ user-invocable: false
 - Pick a clear name and move on, instead of stalling the work on it.
 - Mark a name you invent as provisional only when it names a new concept or abstraction. Mark it in your reply, and with a `provisional name` comment where the format allows.
   - New concepts and abstractions: a module, type, skill, command or feature.
-  - To settle provisional names later, the user runs `agent-stack:settle-names`.
+  - To settle provisional names later, the user runs `chrisfls-stack:settle-names`.
 - Leave small local names unmarked. Name them clearly and move on.
   - Small local names: variables, parameters and private helpers.
 - Ask first only when a name is hard to change later.

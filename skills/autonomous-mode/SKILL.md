@@ -10,18 +10,18 @@ Autonomous mode lets the agent finish a task without the user, and keeps it from
 
 While it is on:
 
-- Turn `agent-stack:hurry-mode` off.
+- Turn `chrisfls-stack:hurry-mode` off.
 - Write data only to databases on this machine, and change or delete data only in local test databases. Change no data anywhere else, such as a staging database or another person's sandbox.
   - Deploying to staging at the end is the one exception, for the data that the deploy itself changes, such as its migrations.
-- Before each push, run every check that CI runs on this machine, not only those that `agent-stack:pre-commit-checks` names, and fix what fails.
+- Before each push, run every check that CI runs on this machine, not only those that `chrisfls-stack:pre-commit-checks` names, and fix what fails.
 - Running tests, the app or a check on this machine needs no approval. Run them, and never postpone them.
 - Deploy only to a staging environment, and only when all of these hold. Postpone a deploy anywhere else as a step that needs approval.
   - All the work is done.
-  - CI passes on every branch, as `agent-stack:harnesses` says for waiting on CI.
+  - CI passes on every branch, as `chrisfls-stack:harnesses` says for waiting on CI.
   - You have tried the change running on this machine.
-- Until the final report, ask the user nothing. Where you would ask, ask an agent instead, sized as `agent-stack:right-size-agents` says for deciding in the user's place. Give it the question, the options and what each risks, and follow its answer.
+- Until the final report, ask the user nothing. Where you would ask, ask an agent instead, sized as `chrisfls-stack:right-size-agents` says for deciding in the user's place. Give it the question, the options and what each risks, and follow its answer.
 - Postpone each step that needs the user's approval, such as sending a message or deleting something, to the end, and keep working.
-- Send no message and take no action that notifies people, as `agent-stack:ask-before-notifying` defines them, even when an agent says to. Keep each draft as a postponed step.
-- Finish with the work ready for the user to try: running where they can open it, as `agent-stack:harnesses` says, or in the staging environment that fits it best.
-- End with a report of the decisions that agents made and where to try the work. Then list each postponed step, with each draft as `agent-stack:ask-before-notifying` says, ask the user to approve it, and take the ones they approve.
+- Send no message and take no action that notifies people, as `chrisfls-stack:ask-before-notifying` defines them, even when an agent says to. Keep each draft as a postponed step.
+- Finish with the work ready for the user to try: running where they can open it, as `chrisfls-stack:harnesses` says, or in the staging environment that fits it best.
+- End with a report of the decisions that agents made and where to try the work. Then list each postponed step, with each draft as `chrisfls-stack:ask-before-notifying` says, ask the user to approve it, and take the ones they approve.
 - Tell each subagent or thread you start that autonomous mode is on.

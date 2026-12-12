@@ -1,8 +1,8 @@
-# agent-stack
+# chrisfls-stack
 
-agent-stack is a set of skills for coding agents in Claude Code and Amp. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
+chrisfls-stack is a set of skills for coding agents in Claude Code and Amp. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
-A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 500 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/agent-stack/wiki/Context-cost) shows how to measure it.
+A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 500 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
 
 ## Install
 
@@ -18,39 +18,39 @@ A skill is added when it is worth trying, so the set is broad rather than minima
 ### Claude Code
 
 ```sh
-claude plugin marketplace add chrisfls/agent-stack
-claude plugin install agent-stack@agent-stack
+claude plugin marketplace add chrisfls/chrisfls-stack
+claude plugin install chrisfls-stack@chrisfls-stack
 ```
 
 ### Amp
 
 > [!IMPORTANT]
-> Amp takes the plugin's name from its folder, so keep the folder name `agent-stack`. Amp skips a symbolic link in its plugins folder, so a link to a clone elsewhere does not load.
+> Amp takes the plugin's name from its folder, so keep the folder name `chrisfls-stack`. Amp skips a symbolic link in its plugins folder, so a link to a clone elsewhere does not load.
 
 1. Clone the repository into Amp's plugins folder:
 
    ```sh
-   git clone https://github.com/chrisfls/agent-stack.git "${XDG_CONFIG_HOME:-$HOME/.config}/amp/plugins/agent-stack"
+   git clone https://github.com/chrisfls/chrisfls-stack.git "${XDG_CONFIG_HOME:-$HOME/.config}/amp/plugins/chrisfls-stack"
    ```
 
 2. Run Reload Configuration from the command palette, `thread: reload configuration` in the CLI, or restart Amp.
 
 > [!TIP]
-> To install it for one project only, clone it into that project's `.amp/plugins/agent-stack` instead, and add that folder to the project's `.gitignore`.
+> To install it for one project only, clone it into that project's `.amp/plugins/chrisfls-stack` instead, and add that folder to the project's `.gitignore`.
 
 ### Update or remove
 
 | | Claude Code | Amp |
 | --- | --- | --- |
-| Update | Run `claude plugin marketplace update agent-stack`, then `claude plugin update agent-stack@agent-stack`, and restart Claude Code. | Run `git pull` in the clone, and reload the configuration. |
-| Remove | Run `claude plugin uninstall agent-stack@agent-stack`, then `claude plugin marketplace remove agent-stack`. | Delete the clone. |
+| Update | Run `claude plugin marketplace update chrisfls-stack`, then `claude plugin update chrisfls-stack@chrisfls-stack`, and restart Claude Code. | Run `git pull` in the clone, and reload the configuration. |
+| Remove | Run `claude plugin uninstall chrisfls-stack@chrisfls-stack`, then `claude plugin marketplace remove chrisfls-stack`. | Delete the clone. |
 
 ## Quick start
 
-Start a command with `/agent-stack:<name>` in Claude Code, or with `Use <name>` in Amp's command palette, which writes the start of a prompt for you to finish and send. For example, this explains where a project reads its settings, without changing anything:
+Start a command with `/chrisfls-stack:<name>` in Claude Code, or with `Use <name>` in Amp's command palette, which writes the start of a prompt for you to finish and send. For example, this explains where a project reads its settings, without changing anything:
 
 ```text
-/agent-stack:how where does this project read its settings?
+/chrisfls-stack:how where does this project read its settings?
 ```
 
 | To | Run |
@@ -69,12 +69,12 @@ Each skill is one of three kinds. In [Skills](#skills), each group lists its lis
 | | Kind | In the agent's skill list | Loaded by |
 | --- | --- | --- | --- |
 | 🌐 | Listed | Yes | The agent, when the skill's description fits the task |
-| ✨ | Command | No | You, with `/agent-stack:<name>` in Claude Code or `Use <name>` in Amp, or a skill that names it |
+| ✨ | Command | No | You, with `/chrisfls-stack:<name>` in Claude Code or `Use <name>` in Amp, or a skill that names it |
 | | Hidden | No | A skill that names it, or you |
 
 `engineering` is an index skill: a listed skill that points the agent to the skills of everyday engineering when their situation comes up. Some of them are commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
 
-`scripts/skills.sh` prints each skill's kind. [How skills load](https://github.com/chrisfls/agent-stack/wiki/How-skills-load) explains how each harness loads hidden skills, and where a skill's folder goes.
+`scripts/skills.sh` prints each skill's kind. [How skills load](https://github.com/chrisfls/chrisfls-stack/wiki/How-skills-load) explains how each harness loads hidden skills, and where a skill's folder goes.
 
 ## Skills
 
@@ -167,8 +167,8 @@ Each name links to the skill's instructions.
 
 ## Building on it
 
-Another plugin can depend on agent-stack, add its own skills, and override agent-stack's. [Building on agent-stack](https://github.com/chrisfls/agent-stack/wiki/Building-on-it) says how.
+Another plugin can depend on chrisfls-stack, add its own skills, and override chrisfls-stack's. [Building on chrisfls-stack](https://github.com/chrisfls/chrisfls-stack/wiki/Building-on-it) says how.
 
 ## Credits
 
-agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack). Some skills come from pstack, as [the credits](https://github.com/chrisfls/agent-stack/wiki/Credits) list. agent-stack is MIT licensed; see [LICENSE](LICENSE).
+chrisfls-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack). Some skills come from pstack, as [the credits](https://github.com/chrisfls/chrisfls-stack/wiki/Credits) list. chrisfls-stack is MIT licensed; see [LICENSE](LICENSE).

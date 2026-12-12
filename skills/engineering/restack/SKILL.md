@@ -28,7 +28,7 @@ In a stack of pull requests, each pull request's base is the branch of the one b
    - `git worktree add --detach <dir> origin/<branch>`
 4. Merge with `git -c rerere.enabled=false merge <ref>`, so that an old conflict resolution is not reused unseen.
    - Rebase instead only a branch that was never pushed and has no branch above it, because rebasing a pushed branch needs a force-push.
-5. Check and push each branch as `agent-stack:keep-work-pushed` says, before moving to the next one. Then remove its temporary worktree.
+5. Check and push each branch as `chrisfls-stack:keep-work-pushed` says, before moving to the next one. Then remove its temporary worktree.
    - `git push origin HEAD:<branch>`, then `git worktree remove <dir>`.
 6. Request no reviews for the restack. It does not change what each pull request adds.
 7. Report each branch, what it took in, its base, and what is still pending. Name each branch where you resolved a conflict, because that changed what it adds.

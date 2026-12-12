@@ -7,7 +7,7 @@ user-invocable: false
 
 # Know your audience
 
-Write text that other people read for its reader and its destination. Replies to the user follow `agent-stack:straight-answers` instead.
+Write text that other people read for its reader and its destination. Replies to the user follow `chrisfls-stack:straight-answers` instead.
 
 ## Every destination
 
@@ -23,7 +23,7 @@ Write text that other people read for its reader and its destination. Replies to
 
 ## Destinations
 
-Correct all text of a change once, just before it ships, with `agent-stack:unslop` or `agent-stack:hard-unslop`, as its item below says.
+Correct all text of a change once, just before it ships, with `chrisfls-stack:unslop` or `chrisfls-stack:hard-unslop`, as its item below says.
 
 - Shipping: a commit, a push, a pull request, a message sent.
 - Correct a message before showing the draft for approval.
@@ -37,7 +37,7 @@ Correct all text of a change once, just before it ships, with `agent-stack:unslo
 - Code comment, docstring: shape is in `references/code-comments.md`. Correct with `unslop`.
 - Agent instructions: an agent instruction file, a skill, a prompt, a subagent's brief. Shape is in `references/agent-instructions.md`. Correct the committed ones with `unslop`.
 
-- Do not correct code, quotes, generated and vendored files, or text written by someone other than the user or you.
+- Do not correct code, quotes, generated and vendored files, or text by someone other than the user or you.
 - Fragments are fine in commit subjects, pull request titles, headings and tables.
 - Keep emoji that a repository template requires.
 - Hurry rule: use `unslop` wherever the list says `hard-unslop`.

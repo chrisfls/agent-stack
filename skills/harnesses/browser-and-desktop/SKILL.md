@@ -9,7 +9,7 @@ metadata:
 
 # Browser and desktop
 
-Find the harness you run in as `agent-stack:harnesses` says, then use its tool. Sign in to a page only as `harnesses` says.
+Find the harness you run in as `chrisfls-stack:harnesses` says, then use its tool. Sign in to a page only as `harnesses` says.
 
 - Amp in an orb: Amp's built-in `browser-use` skill, for a page. It drives the Chrome on the orb's Desktop with the `agent-browser` that Amp installs there. To test a dev server, Amp's `using-agent-browser` skill instead.
 - Amp on a runner: ask the user which tool to use.

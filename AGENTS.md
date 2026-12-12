@@ -1,4 +1,4 @@
-# Developing agent-stack
+# Developing chrisfls-stack
 
 This repository is a plugin that installs a set of skills, and the few pieces that deliver them, into Claude Code and Amp. These guidelines are for agents that work on the repository. They are not part of what the plugin installs.
 
