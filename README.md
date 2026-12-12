@@ -68,7 +68,7 @@ Each skill is one of three kinds. In [Skills](#skills), each group lists its lis
 
 | | Kind | In the agent's skill list | Loaded by |
 | --- | --- | --- | --- |
-| 🌍 | Listed | Yes | The agent, when the skill's description fits the task |
+| 🌐 | Listed | Yes | The agent, when the skill's description fits the task |
 | ✨ | Command | No | You, with `/agent-stack:<name>` in Claude Code or `Use <name>` in Amp, or a skill that names it |
 | | Hidden | No | A skill that names it, or you |
 
@@ -84,8 +84,8 @@ Each name links to the skill's instructions.
 
 | Skill | What it does |
 | --- | --- |
-| 🌍 [`stay-in-your-lane`](skills/stay-in-your-lane/SKILL.md) | Keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone. |
-| 🌍 [`safe-delete`](skills/safe-delete/SKILL.md) | Ask before deleting work that no Git remote holds and that cannot be rebuilt. |
+| 🌐 [`stay-in-your-lane`](skills/stay-in-your-lane/SKILL.md) | Keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone. |
+| 🌐 [`safe-delete`](skills/safe-delete/SKILL.md) | Ask before deleting work that no Git remote holds and that cannot be rebuilt. |
 | ✨ [`ship-task`](skills/ship-task/SKILL.md) | Ship a ticket, or a change without one, through every branch it needs. |
 | ✨ [`ship-slice`](skills/ship-task/ship-slice/SKILL.md) | Take one branch from the request to a pushed branch, or to a pull request with the `pr` flag. |
 | ✨ [`resume-work`](skills/engineering/resume-work/SKILL.md) | Find how far earlier work got, and continue from there. |
@@ -103,7 +103,7 @@ Each name links to the skill's instructions.
 
 | Skill | What it does |
 | --- | --- |
-| 🌍 [`engineering`](skills/engineering/SKILL.md) | Point the agent to the skills in this group, and to a few skills of other groups. |
+| 🌐 [`engineering`](skills/engineering/SKILL.md) | Point the agent to the skills in this group, and to a few skills of other groups. |
 | ✨ [`stop-digging`](skills/engineering/stop-digging/SKILL.md) | After two failed attempts based on one idea, test the idea before trying again. |
 | ✨ [`blast-radius`](skills/engineering/blast-radius/SKILL.md) | Find what a change could break outside its diff. |
 | [`no-gold-plating`](skills/engineering/no-gold-plating/SKILL.md) | Build the smallest change that solves the problem. |
@@ -127,7 +127,7 @@ Each name links to the skill's instructions.
 
 | Skill | What it does |
 | --- | --- |
-| 🌍 [`right-size-agents`](skills/right-size-agents/SKILL.md) | Pick each subagent's model and thinking from its job. |
+| 🌐 [`right-size-agents`](skills/right-size-agents/SKILL.md) | Pick each subagent's model and thinking from its job. |
 | ✨ [`orchestrate`](skills/orchestrate/SKILL.md) | Lead work from one thread that starts other threads, talks with them and gathers their results. |
 | [`harnesses`](skills/harnesses/SKILL.md) | Say how to do each operation in the app the agent runs in, such as Claude Code or Amp. |
 | [`browser-and-desktop`](skills/harnesses/browser-and-desktop/SKILL.md) | Choose a browser or desktop tool for a task. |
@@ -136,7 +136,7 @@ Each name links to the skill's instructions.
 
 | Skill | What it does |
 | --- | --- |
-| 🌍 [`naming-things`](skills/naming-things/SKILL.md) | Pick a clear name, and mark a new concept's name as provisional. |
+| 🌐 [`naming-things`](skills/naming-things/SKILL.md) | Pick a clear name, and mark a new concept's name as provisional. |
 | ✨ [`settle-names`](skills/naming-things/settle-names/SKILL.md) | Ask for the final names of provisional ones, and rename. |
 | ✨ [`unslop`](skills/hard-unslop/unslop/SKILL.md) | Cut AI tells from any writing. |
 | ✨ [`hard-unslop`](skills/hard-unslop/SKILL.md) | Run `unslop`, and also correct every pattern in `ai-writing-patterns`. |
@@ -162,7 +162,7 @@ Each name links to the skill's instructions.
 
 | Skill | What it does |
 | --- | --- |
-| 🌍 [`correct`](skills/correct/SKILL.md) | Open an issue for each class of mistake that agents repeat, with the fix that stops it. |
+| 🌐 [`correct`](skills/correct/SKILL.md) | Open an issue for each class of mistake that agents repeat, with the fix that stops it. |
 | [`stack-over-memory`](skills/engineering/stack-over-memory/SKILL.md) | Record a lasting preference in a plugin instead of agent memory. |
 
 ## Building on it
