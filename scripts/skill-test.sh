@@ -4,8 +4,9 @@
 #
 # Usage:
 #   skill-test.sh triggers [--root DIR] [--model haiku] [--effort low] [--runs 3] [--skill NAME] [--ref REF]
+#                          [--jobs 1]
 #   skill-test.sh change CASE_DIR --mode feature|improvement [--root DIR] [--model haiku] [--effort low]
-#                         [--runs 6] [--ref REF]
+#                         [--runs 6] [--ref REF] [--jobs 1]
 #
 # triggers: runs evals/<skill>/trigger and evals/<skill>/skip for every skill (or --skill), and prints
 #   skill, test and passes/runs. Exit 1 when a positive test passes under 2/3 of its runs, or a skip test
@@ -23,11 +24,13 @@
 #     applies. A second run on the same commit is a rerun: the better of the two counts, and a third
 #     is refused.
 #
+# --jobs runs that many agent runs at once (1 to 8), which share one rate limit.
 # --root defaults to the plugin root above CASE_DIR (change) or the current folder (triggers). --ref is
 # written to the history, default the current branch. Exit 2 means the call or a case is wrong.
 #
 # Everything runs through `claude plugin eval --no-publish`, with no baseline arm and no model judge,
-# in a temporary copy of the plugin without its vendor/ folder, so a layer loads only its own plugin.
+# in a temporary copy of the plugin without its vendor/ folder and without the dependencies of its manifest,
+# so a layer loads only its own plugin. A plugin whose dependency is missing does not load at all.
 # Results go to <root>/evals/results/, which Git ignores. A test needs no Git in the sandbox.
 #
 # Needs claude, jq, git and rsync. Environment variables it reads: TMPDIR, where the temporary copy goes
@@ -39,7 +42,7 @@ die() { echo "skill-test: $*" >&2; exit 2; }
 mode_cmd="${1:-}"
 [[ "$mode_cmd" == triggers || "$mode_cmd" == change ]] || die "usage: skill-test.sh triggers|change ... (see the top of this script)"
 shift
-case_dir="" root="" model="haiku" effort="low" runs="" skill="" ref="" mode=""
+case_dir="" root="" model="haiku" effort="low" runs="" skill="" ref="" mode="" jobs=1
 while (($#)); do
   case "$1" in
     --root) root="$2"; shift 2 ;;
@@ -49,6 +52,7 @@ while (($#)); do
     --skill) skill="$2"; shift 2 ;;
     --ref) ref="$2"; shift 2 ;;
     --mode) mode="$2"; shift 2 ;;
+    --jobs) jobs="$2"; shift 2 ;;
     -*) die "unknown option $1" ;;
     *) [[ -z "$case_dir" ]] || die "one CASE_DIR only"; case_dir="$1"; shift ;;
   esac
@@ -67,6 +71,7 @@ else
 fi
 root="$(cd "$root" && pwd)"
 [[ "$runs" =~ ^[1-9][0-9]*$ ]] || die "--runs must be a positive number"
+[[ "$jobs" =~ ^[1-8]$ ]] || die "--jobs must be 1 to 8"
 [[ -f "$root/.claude-plugin/plugin.json" ]] || die "$root is not a plugin root"
 plugin="$(jq -r .name "$root/.claude-plugin/plugin.json")"
 
@@ -81,6 +86,9 @@ check_graders() { # case-dir: code graders only, each with a type
 work="$(mktemp -d "${TMPDIR:-/tmp}/skill-test.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 rsync -a --exclude .git --exclude node_modules --exclude /vendor --exclude /evals "$root/" "$work/plugin/"
+# A plugin that declares a dependency does not load without it, and a layer is tested alone.
+jq 'del(.dependencies)' "$work/plugin/.claude-plugin/plugin.json" >"$work/manifest.json"
+mv "$work/manifest.json" "$work/plugin/.claude-plugin/plugin.json"
 
 stage_case() { # source-dir skill test-name -> evals/<skill>/<test> in the copy
   local dest="$work/plugin/evals/$2/$3"
@@ -131,7 +139,7 @@ mkdir -p "$out"
 
 run_eval() { # -> $out/result.json
   CLAUDE_CODE_EFFORT_LEVEL="$effort" claude plugin eval "$work/plugin" \
-    --model "$model" --runs "$runs" --ablation none --no-publish --trust-plugin --threshold 0 \
+    --model "$model" --runs "$runs" --concurrency "$jobs" --ablation none --no-publish --trust-plugin --threshold 0 \
     --allow-tools Bash Edit Write --disallow-tools Agent Task WebFetch WebSearch \
     --output-dir "$out/raw" --report "$out/report.html" --json "$out/result.json" >&2 || true
   [[ -f "$out/result.json" ]] || die "claude plugin eval wrote no result; see above"
