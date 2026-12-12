@@ -11,7 +11,9 @@
 #   skill, test and passes/runs. Exit 1 when a positive test passes under 2/3 of its runs, or a skip test
 #   triggers in more than 1/3. A trigger or skip folder holds only prompt.md, a typical user request. The
 #   script writes the grader in the temporary copy: a hidden skill triggers when the agent reads its
-#   SKILL.md, a listed skill when the agent calls the Skill tool for it.
+#   SKILL.md, a listed skill when the agent calls the Skill tool for it. A plain prompt runs with at most 6
+#   turns and with Read, Glob, Grep and Skill only, never Bash, because a small model wastes its turns on
+#   `git status` in the sandbox, where git is broken.
 # change: runs one case, evals/<skill>/change-<slug>, which holds prompt.md and graders/*.md. It appends a
 #   line to the case's history.jsonl, and prints the block for a pull request body or commit message.
 #   Exit 1 when the mode's rule fails:
@@ -110,7 +112,7 @@ write_trigger_grader() { # staged-dir skill expect(present|absent)
     echo "Skill $2 is $([[ "$3" == present ]] && echo loaded || echo not loaded)."
   } >"$1/graders/skill-loaded.md"
   if ! grep -q '^---' "$1/prompt.md"; then # a plain prompt gets the cheap defaults
-    { printf -- '---\nmax_turns: 6\nallowed_tools: [Read, Glob, Grep, Skill]\n---\n'; cat "$1/prompt.md"; } >"$1/prompt.md.new"
+    { printf -- '---\nmax_turns: 6\nallowed_tools: [Read, Glob, Grep, Skill]\ndisallowed_tools: [Bash]\n---\n'; cat "$1/prompt.md"; } >"$1/prompt.md.new"
     mv "$1/prompt.md.new" "$1/prompt.md"
   fi
 }
