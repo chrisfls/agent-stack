@@ -51,7 +51,7 @@ A dependency on a plugin of another marketplace also needs a line in `.claude-pl
 }
 ```
 
-Amp has no dependencies. Install both plugins there, each as the [README](../README.md#install) says for agent-stack.
+Amp has no dependencies. Install both plugins there, each as the [README's Amp steps](../README.md#amp) say for agent-stack.
 
 ## Add your own skills
 
