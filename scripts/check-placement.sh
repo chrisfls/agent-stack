@@ -24,6 +24,9 @@
 #     that holds none;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
 #     from that file's folder;
+#   - a relative link in README.md or a Markdown file under docs/, such as [x](docs/y.md#z), does
+#     not resolve from that file's folder, or its anchor names no heading of the Markdown file it
+#     points to;
 #   - a destination in vendor/sources.tsv does not exist, or vendor/owners.tsv names a skill that
 #     does not exist.
 #
@@ -197,5 +200,48 @@ while IFS= read -r file; do
     [[ -e "$dir/$token" ]] || report "${file#"$root"/}:$number: $token does not exist, counted from this file's folder"
   done < <(grep -noE '(\.\./)+[A-Za-z0-9_@+=~.-]+(/[A-Za-z0-9_@+=~.-]+)*/?' "$file")
 done < <(find "$root/skills" -name '*.md' -type f 2>/dev/null | sort)
+
+# Print the anchor GitHub gives each heading of Markdown file $1: lower case, without punctuation,
+# with hyphens for spaces. Headings in code blocks do not count.
+anchors() {
+  awk '
+    /^[[:space:]]*```/ { fence = !fence; next }
+    !fence && /^#+[[:space:]]/ {
+      sub(/^#+[[:space:]]+/, "")
+      slug = tolower($0)
+      gsub(/[^a-z0-9 _-]/, "", slug)
+      gsub(/ /, "-", slug)
+      print slug
+    }' "$1"
+}
+
+# Relative links in the README and the docs, resolved from the file's folder, and their anchors.
+# Skills are left out, because their templates hold placeholder links such as [title](url).
+while IFS= read -r file; do
+  dir="$(dirname "$file")"
+  while IFS=: read -r number link; do
+    link="${link#](}"
+    link="${link%)}"
+    [[ "$link" =~ ^[A-Za-z][A-Za-z0-9+.-]*: ]] && continue
+    path="${link%%#*}"
+    anchor=""
+    [[ "$link" == *#* ]] && anchor="${link#*#}"
+    target="$file"
+    if [[ -n "$path" ]]; then
+      target="$dir/$path"
+      if [[ ! -e "$target" ]]; then
+        report "${file#"$root"/}:$number: $path does not exist, counted from this file's folder"
+        continue
+      fi
+    fi
+    # Not a pipe into grep -q, for the reason given above.
+    if [[ -n "$anchor" && -f "$target" && "$target" == *.md ]] && ! grep -qxF "$anchor" <<<"$(anchors "$target")"; then
+      report "${file#"$root"/}:$number: ${target#"$root"/} has no heading whose anchor is #$anchor"
+    fi
+  done < <(grep -noE '\]\([^) ]+\)' "$file")
+done < <({
+  [[ -f "$root/README.md" ]] && echo "$root/README.md"
+  find "$root/docs" -name '*.md' -type f 2>/dev/null
+} | sort)
 
 ((problems == 0))
