@@ -1,0 +1,29 @@
+# Checks that each skill a pull request changes has its test recorded, with scripts/check-skill-tests.sh.
+# It starts no model and reads no secret: it only checks the committed history and the pull request text.
+name: Skill tests
+
+on:
+  pull_request:
+    # edited: a change to the pull request body reruns the check, which reads the body.
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the skill tests
+        env:
+          # The body and branch name reach the script only through the environment, never the script text.
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          scripts/check-skill-tests.sh "origin/${BASE_REF}..HEAD" --pr-body "$RUNNER_TEMP/pr-body.md"

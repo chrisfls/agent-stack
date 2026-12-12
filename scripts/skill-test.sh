@@ -68,27 +68,11 @@ root="$(cd "$root" && pwd)"
 [[ -f "$root/.claude-plugin/plugin.json" ]] || die "$root is not a plugin root"
 plugin="$(jq -r .name "$root/.claude-plugin/plugin.json")"
 
-# A typical prompt never names the skill it tests. Single-word names need a skill-shaped mention.
-prompt_names_skill() { # prompt-file skill
-  local text name spaced
-  text="$(tr '[:upper:]' '[:lower:]' <"$1")"
-  name="$2"
-  spaced="${name//-/ }"
-  if [[ "$name" == *-* ]]; then
-    [[ "$text" == *"$name"* || "$text" == *"$spaced"* ]]
-  else
-    grep -Eq "(skill:|/|\`)$name\b|\b$name skill|skill $name\b" <<<"$text"
-  fi
-}
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/skill-test-rules.sh"
 
 check_graders() { # case-dir: code graders only, each with a type
-  local f
-  [[ -d "$1/graders" ]] || die "$1 has no graders/"
-  for f in "$1"/graders/*.md; do
-    [[ -f "$f" ]] || die "$1/graders has no .md grader"
-    grep -Eq '^type:[[:space:]]*[a-z_]+' "$f" || die "$f has no type: line, so it is a model-judged grader"
-    ! grep -Eq '^type:[[:space:]]*(llm|baseline)' "$f" || die "$f is a model-judged grader; use code graders only"
-  done
+  local problem
+  problem="$(grader_problem "$1")" || die "$problem"
 }
 
 # The tests share one plugin copy in a temporary folder, with only the cases to run under evals/.

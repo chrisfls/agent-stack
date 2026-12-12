@@ -31,7 +31,7 @@ Rules for every case:
 
 ## Change tests
 
-A pull request that changes a skill's behavior adds a small `change-<slug>` case, runs it on its head, and pastes the printed `skill-test` block into its body or a commit message.
+A pull request that changes a skill's behavior adds a small `change-<slug>` case, runs it on its head, and pastes the printed `skill-test` block into the pull request body.
 
 - `skill-test.sh change <case> --mode feature`: for a feature or fix. The head passes at least 4 of 6 runs.
 - `skill-test.sh change <case> --mode improvement`: for an optimization. The head passes at least 5 of 6 runs, and no fewer than the latest earlier run with the same model and effort.
@@ -43,4 +43,18 @@ A pull request that changes a skill's behavior adds a small `change-<slug>` case
 ## Exemptions
 
 - A rename or a docs-only change carries the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)` in its commit message.
-- A compression or description change runs the skill's trigger pair as a regression check, and shows it in the pull request.
+- A compression or description change runs the skill's trigger pair as a regression check, which `history.jsonl` of the trigger and skip case records.
+
+## Enforcement
+
+`scripts/check-skill-tests.sh RANGE [--root DIR] [--pr-body FILE]` checks that each skill changed in the range, a `skills/` folder with a `SKILL.md`, references included, has its test recorded. `check-sync.sh` runs it on each repository's unpushed commits, and `.github/workflows/skill-tests.yml` runs it on each pull request, with the body. It starts no model and reads no secret.
+
+A changed skill passes when one of these holds:
+
+- Every commit that changed it has the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)`.
+- The range adds or changes a `change-<slug>` case of the skill, and the committed `history.jsonl` of the case has a run that meets its mode's rule. With a pull request body, that body also holds the case's `skill-test` block, with a verdict that is not `FAIL`.
+- A compression or description change: the committed `history.jsonl` of the trigger and the skip case each hold a passing run from `skill-test.sh triggers`.
+
+A recorded commit counts when it is in the range and neither the skill nor the case changed after it, so commit the case and the skill change before the run, and `history.jsonl` after it. A `+dirty` commit never counts. The check also refuses a case prompt that names the skill and a model-judged grader, by the rules `skill-test.sh` uses.
+
+- The check verifies structure and consistency only. It cannot prove that a run happened, because a history line and a pasted block are text. Review still decides whether a case tests the change, and whether a change is a compression or a description change.

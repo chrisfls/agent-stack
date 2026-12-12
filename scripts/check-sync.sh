@@ -3,8 +3,9 @@
 # that their skill indexes are current (see skill-index.sh), that their skills live where their owners
 # put them (see check-placement.sh), that their overrides are declared (see check-overrides.sh), that
 # their skills are within the size limit (see check-skill-size.sh), that their skills' frontmatter
-# parses in Amp (see check-frontmatter.sh), and that a README's skill catalog lists exactly their
-# skills (see check-readme.sh).
+# parses in Amp (see check-frontmatter.sh), that a README's skill catalog lists exactly their
+# skills (see check-readme.sh), and that each skill changed in their unpushed commits has its test
+# recorded (see check-skill-tests.sh).
 #
 # Usage: check-sync.sh [--fetch] [path]
 #   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
@@ -34,7 +35,7 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme skilltests
   [[ "$path" == . ]] && dir="$root"
 
   if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
@@ -77,6 +78,10 @@ check() {
   if ((fetch)) && ! timeout 20 git -C "$dir" fetch -q "${upstream%%/*}" 2>/dev/null; then
     echo "$path: warning: could not fetch ${upstream%%/*}; checked against the last fetch"
   fi
+  if [[ -d "$dir/skills" ]] && ! skilltests="$("$here/check-skill-tests.sh" '@{u}..HEAD' --root "$dir" 2>&1)"; then
+    report "$path" "$skilltests"
+  fi
+
   counts="$(git -C "$dir" rev-list --left-right --count "HEAD...@{u}")"
   read -r ahead behind <<<"$counts"
   ((ahead)) && report "$path" "$ahead commit(s) on $branch not pushed to $upstream"
