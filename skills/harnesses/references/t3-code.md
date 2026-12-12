@@ -59,6 +59,11 @@ Each thread is one chat in the user's sidebar, with its subagents inside it. A t
 - `watch_pull_request`, then end the turn.
 - A thread that another thread started does not wait: it ends with the checks' state in its last line, and the thread that started it waits.
 
+## Watch a pull request
+
+- `watch_pull_request`, then end the turn. It wakes this thread on new reviews, comments and check results.
+- A thread that another thread started does not watch, as for "Wait for CI".
+
 ## Run the app for the user to try
 
 - Start it on this machine, and give the user its local URL.

@@ -44,6 +44,10 @@ Claude Code's terminal or desktop app, on its own.
 
 - `gh pr checks <number> --watch`.
 
+## Watch a pull request
+
+- Claude Code has no tool that wakes on a new review. End the turn, and tell the user to start the rounds with `/loop 10m /chrisfls-stack:babysit <number>`.
+
 ## Run the app for the user to try
 
 - Start it on this machine, and give the user its local URL.

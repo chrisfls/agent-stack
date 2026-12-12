@@ -63,6 +63,10 @@ Inside a Space, keep to the Space's own way of starting and tracking threads.
 
 - `gh pr checks <number> --watch`.
 
+## Watch a pull request
+
+- Amp has no tool that wakes on a new review. End the turn, and tell the user to run babysit again when feedback arrives.
+
 ## Run the app for the user to try
 
 - In an orb: a portal, a URL to a web server in the thread's orb, which people with access to the thread can open.

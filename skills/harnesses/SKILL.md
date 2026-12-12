@@ -33,6 +33,7 @@ In any of the Claude Code harnesses, also read `references/claude-code-features.
 - Name this thread after the ticket
 - Open a pull request
 - Wait for CI
+- Watch a pull request
 - Run the app for the user to try
 - Drive a browser or a desktop app: [[skill:browser-and-desktop]] says how, for every harness.
 - Sign in to a page
