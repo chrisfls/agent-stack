@@ -83,6 +83,7 @@ A skill lives inside the folder of its owner, the skill it is part of, so that `
 - Claude Code registers only `skills/<name>/SKILL.md`. List the folder of each nested command, or listed skill, as `"./skills/<owner>/<name>"` under `"skills"` in `.claude-plugin/plugin.json`. A hidden skill that is no command needs no line, because Claude Code loads it by path.
 - `scripts/check-placement.sh`, which `check-sync.sh` runs on every layer, fails when a skill is not in its owner's folder, an owner does not exist or does not name its skill, the manifest and the nested folders disagree, a relative path such as `../../scripts/x` does not resolve from its file, or a `vendor/sources.tsv` destination does not exist.
 - Count each `../` of a relative path from the file that holds it, and fix it when a skill moves.
+- A plugin with a `README.md` lists every skill in its catalog, as a table row whose first cell links to the skill's `SKILL.md`. Add the row when you add a skill, and remove or fix it when you remove or move one. `scripts/check-readme.sh`, which `check-sync.sh` runs on every layer, fails for a skill with no row or more than one, and for a row whose link points to no skill.
 
 ## Vendored skills
 
