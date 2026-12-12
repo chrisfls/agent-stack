@@ -1,0 +1,1 @@
+Before each task, and when it turns to new work such as changing code, debugging or reviewing, load each listed skill whose "Use when" fits, with the skill tool. Most engineering rules sit behind `chrisfls-stack:engineering`.
