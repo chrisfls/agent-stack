@@ -18,8 +18,9 @@
 # This script fails, one line per problem, when:
 #   - two skills share a name, or a skill is not in the folder that its parent gives;
 #   - an owner does not exist, or owners form a loop;
-#   - a parent, owner or index, never names a skill that lives in its folder as <plugin>:<name> in its
-#     SKILL.md or its references folder, because it owns that skill to run it or to route to it;
+#   - a parent, owner or index, never names a skill that lives in its folder, as [[skill:<name>]] or
+#     <plugin>:<name>, in its SKILL.md or its references folder, because it owns that skill to run it
+#     or to route to it;
 #   - a deeper command or listed skill is missing from plugin.json, or plugin.json lists a folder
 #     that holds none;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
@@ -162,15 +163,15 @@ done < <(awk -F '\t' -v listedfile="$listed" -v pairsfile="$pairs" '
         printf ".claude-plugin/plugin.json: lists \"./%s\", which is not the folder of a nested command or listed skill\n", entry
   }' "$rows")
 
-# A parent names each skill in its folder, as <plugin>:<name>.
+# A parent names each skill in its folder, as [[skill:<name>]] or <plugin>:<name>.
 plugin="$(sed -n 's/.*"name":[[:space:]]*"\([^"]*\)".*/\1/p' "$manifest" | head -n 1)"
 while IFS=$'\t' read -r child parent; do
   parent_folder="$(awk -F '\t' -v n="$parent" '$2 == n { print $1; exit }' "$rows")"
   child_folder="$(awk -F '\t' -v n="$child" '$2 == n { print $1; exit }' "$rows")"
   # Not a pipe into grep -q: it exits at the first match, and pipefail turns the writer's SIGPIPE into a failure.
   text="$(cat "$root/$parent_folder/SKILL.md"; find "$root/$parent_folder/references" -type f -exec cat {} + 2>/dev/null)"
-  if ! grep -Eq "$plugin:$child([^A-Za-z0-9-]|\$)" <<<"$text"; then
-    report "$child_folder: $parent does not name $plugin:$child in its SKILL.md or references; an owner must name what it owns, because it runs it or routes to it"
+  if ! grep -Eq "$plugin:$child([^A-Za-z0-9-]|\$)|\[\[skill:$child\]\]" <<<"$text"; then
+    report "$child_folder: $parent does not name [[skill:$child]] or $plugin:$child in its SKILL.md or references; an owner must name what it owns, because it runs it or routes to it"
   fi
 done <"$pairs"
 

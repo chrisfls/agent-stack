@@ -4,7 +4,8 @@
 # An index skill routes the agent to the skills that join it. Its source is
 # templates/<name>/SKILL.md, and this script writes skills/<name>/SKILL.md from it,
 # replacing two placeholders:
-#   {{index}}     one line per skill that joins it: "- `<plugin>:<skill>`: <description>"
+#   {{index}}     one line per skill that joins it: "- [[skill:<skill>]]: <description>" for a hidden
+#                 skill, or "- `<plugin>:<skill>`: <description>" for a listed one
 #   {{triggers}}  each joining skill's trigger, without its leading "when" and final period,
 #                 joined with "; ", and with "or " before the last. Write "Use when {{triggers}}."
 #                 The trigger is the skill's "index-trigger:", or else its description after "Use".
@@ -90,11 +91,16 @@ for template in "$root"/templates/*/SKILL.md; do
   triggers=()
   while IFS=$'\t' read -r skill text trigger; do
     [[ -n "$skill" ]] || continue
-    if [[ -z "$(find "$root/skills" -path "*/$skill/SKILL.md" -type f 2>/dev/null | head -n 1)" ]]; then
+    file="$(find "$root/skills" -path "*/$skill/SKILL.md" -type f 2>/dev/null | head -n 1)"
+    if [[ -z "$file" ]]; then
       echo "skill-index: $skill joins $name but has no SKILL.md in a folder named $skill under skills/" >&2
       exit 2
     fi
-    index+="- \`$plugin:$skill\`: $text"$'\n'
+    if grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$(frontmatter "$file")"; then
+      index+="- [[skill:$skill]]: $text"$'\n'
+    else
+      index+="- \`$plugin:$skill\`: $text"$'\n'
+    fi
     triggers+=("${trigger%.}")
   done < <(members "$name")
   if [[ -z "$index" ]]; then

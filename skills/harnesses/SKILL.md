@@ -27,14 +27,14 @@ In any of the Claude Code harnesses, also read `references/claude-code-features.
 - Start an agent on a branch in a new worktree
 - Move this thread to a new worktree
 - Hand work to another thread
-- Lead child threads, for `chrisfls-stack:orchestrate`
+- Lead child threads, for [[skill:orchestrate]]
 - Find earlier sessions on a ticket or branch
 - Start a thread for a ticket
 - Name this thread after the ticket
 - Open a pull request
 - Wait for CI
 - Run the app for the user to try
-- Drive a browser or a desktop app: `chrisfls-stack:browser-and-desktop` says how, for every harness.
+- Drive a browser or a desktop app: [[skill:browser-and-desktop]] says how, for every harness.
 - Sign in to a page
 
 ## Rules for every harness

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Print the context that each session of this plugin starts with.
-# Claude Code's SessionStart hook runs it with no argument: it prints how to load this plugin's
-# hidden skills, which the Skill tool refuses, then the plugin's session-context.md, if any.
-# The Amp adapter runs it with "amp": it prints that Amp's skill tool loads hidden skills by name,
-# though the model's skills list leaves them out, then session-context.md. Reads no environment
-# variables. Prints nothing when there is nothing to say.
+# Skills name a hidden skill as [[skill:<name>]], and the first line defines that form.
+# Claude Code's SessionStart hook runs it with no argument: it prints that the form means reading the
+# skill's SKILL.md by path, because the Skill tool refuses hidden skills, then the plugin's
+# session-context.md, if any. The Amp adapter runs it with "amp": it prints that the form means
+# loading the skill with Amp's skill tool, though the model's skills list leaves it out, then
+# session-context.md. Reads no environment variables. Prints nothing when there is nothing to say.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,12 +17,12 @@ if grep -q $'\thidden\t' <<<"$skills"; then
   if [[ "${1:-}" == amp ]]; then
     # Without this, Amp's model takes a skill missing from its list for one that is not installed.
     cat <<TEXT
-To use a hidden skill \`$plugin:<name>\`, load it with the skill tool by that name, though your skills list leaves it out.
+\`[[skill:<name>]]\` in a skill, or a hidden skill \`$plugin:<name>\`, means: load \`$plugin:<name>\` with the skill tool, though your skills list leaves it out.
 TEXT
   else
     # A skill may sit at any depth under skills/, in the folder of the skill that owns it.
     cat <<TEXT
-To use a hidden skill \`$plugin:<name>\`, read the \`SKILL.md\` in the folder named \`<name>\` under \`$root/skills/\`, which may be nested, and follow it, because the Skill tool refuses it. Give a subagent that needs one its path.
+\`[[skill:<name>]]\` in a skill, or a hidden skill \`$plugin:<name>\`, means: read the \`SKILL.md\` in the folder named \`<name>\` under \`$root/skills/\`, which may be nested, and follow it. Never use the Skill tool for it. Give a subagent that needs one its path.
 TEXT
   fi
 fi

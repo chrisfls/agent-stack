@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Check that every override in a plugin declares the skill it overrides, and that this skill exists.
-# An override is a skill whose body says "Follow `<plugin>:<skill>`, with ..." about another plugin's skill.
+# An override is a skill whose body says "Follow `<plugin>:<skill>`, with ..." or "Follow [[skill:<skill>]],
+# with ..." about another plugin's skill.
 # It declares that skill with `overrides: <plugin>:<skill>` under `metadata:` in its frontmatter.
 #
 # Usage: check-overrides.sh <plugin root> [search root]
@@ -29,10 +30,20 @@ while IFS= read -r file; do
   skill="${skill%/SKILL.md}"
   declared="$(awk '/^---$/ { n++; next } n == 1 && /^  overrides: / { print $2 }' "$file")"
   followed="$(awk '/^---$/ { n++; next } n >= 2' "$file" \
-    | grep -oE '^Follow `[a-z0-9-]+:[a-z0-9-]+`, with' | head -n 1 | sed -E 's/^Follow `([^`]*)`.*/\1/')"
+    | grep -oE '^Follow (`[a-z0-9-]+:[a-z0-9-]+`|\[\[skill:[a-z0-9-]+\]\]), with' | head -n 1 \
+    | sed -E 's/^Follow `([^`]*)`.*/\1/; s/^Follow \[\[skill:([^]]*)\]\].*/\1/')"
   [[ "${followed%%:*}" == "$self" ]] && followed=""
+  # [[skill:<skill>]] names no plugin: a skill of this plugin is no override, and any other matches by name.
+  if [[ -n "$followed" && "$followed" != *:* ]]; then
+    if [[ -n "$(find "$plugin/skills" -path "*/$followed/SKILL.md" -type f 2>/dev/null | head -n 1)" ]]; then
+      followed=""
+    elif [[ "${declared#*:}" == "$followed" ]]; then
+      followed="$declared"
+    fi
+  fi
 
   if [[ -n "$followed" && "$declared" != "$followed" ]]; then
+    [[ "$followed" == *:* ]] || followed="<plugin>:$followed"
     echo "$skill: follows $followed, so declare it with 'overrides: $followed' under metadata:"
     problems=$((problems + 1))
   fi

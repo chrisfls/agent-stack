@@ -30,6 +30,7 @@ Give each skill the narrowest visibility that still lets it be found. Most skill
 - Hidden, the default: `disable-model-invocation: true` and `user-invocable: false`. It costs no context until it is loaded, and an index skill, another skill or the bootstrap names it.
 - Command: only `disable-model-invocation: true`, for a workflow or a toggle that the user would start by hand, such as `ship-task` or `hurry-mode`.
 - Listed: only `user-invocable: false`, for a skill of general use that the agent must load from the context at any time, without being told, such as `safe-delete`, or an index skill.
+- In skill text, name a hidden skill as `[[skill:<name>]]`, and a listed skill as `<plugin>:<name>`. Claude Code's Skill tool refuses a hidden skill named any other way, and agents then skip it. The session context defines the form, as `harness-parity` says.
 
 ## Names and descriptions
 
@@ -66,7 +67,7 @@ For names in general, load `chrisfls-stack:naming-things`. For skills:
 An index skill is a listed skill that routes the agent to hidden skills. This repository's `scripts/skill-index.sh <plugin root>` writes it, as `skills/<name>/SKILL.md`, from its template, `templates/<name>/SKILL.md`.
 
 - Edit the template, never the generated file, and rerun the script after adding, removing or describing a skill. `scripts/check-sync.sh` reports an index skill that is out of date.
-- In the template, `{{index}}` becomes one line per skill that joins it, with its qualified name and description. `{{triggers}}` in its `description` becomes every one of those triggers, so that the listed description covers them all.
+- In the template, `{{index}}` becomes one line per skill that joins it, with its name, as `[[skill:<name>]]` when it is hidden, and its description. `{{triggers}}` in its `description` becomes every one of those triggers, so that the listed description covers them all.
 - An index skill's `description` may be at most 1024 characters, the Agent Skills limit, because harnesses cut or refuse a longer one. Give a skill with a long trigger a shorter one for the index, with `index-trigger: when <situation>` under `metadata:`. `skill-index.sh` fails past the limit.
 - A skill joins an index skill with `index: <index skill>` under `metadata:` in its frontmatter. A vendored skill, which cannot carry it, joins with a row in `vendor/index.tsv`.
 - A command joins an index skill only when its situation comes up without the user asking for that workflow, such as two failed attempts for `stop-digging`, or a why-question for `why`. A command that runs only when the user asks for it, such as `ship-task` or a mode, stays out, because the index's description loads in every session and the user starts the command by hand.
@@ -78,7 +79,7 @@ A skill lives inside the folder of its owner, the skill it is part of, so that `
 
 - Declare the owner with `owner: <skill>` under `metadata:`. A vendored skill, which cannot carry it, gets a row in `vendor/owners.tsv`: the skill, a tab, its owner.
 - A hidden skill that is no command and joins an index skill has that index skill for its owner, without declaring it. Every other skill needs an explicit `owner:` to nest, a command that joins an index skill included, and else lives in `skills/<name>/`.
-- An owner names each skill it owns as `<plugin>:<name>`, in its `SKILL.md` or `references/`, because it runs that skill or routes to it as part of its own job. An index skill does so through its generated list. A skill that nothing calls does not belong in another's folder.
+- An owner names each skill it owns, as `[[skill:<name>]]` or `<plugin>:<name>`, in its `SKILL.md` or `references/`, because it runs that skill or routes to it as part of its own job. An index skill does so through its generated list. A skill that nothing calls does not belong in another's folder.
 - Claude Code registers only `skills/<name>/SKILL.md`. List the folder of each nested command, or listed skill, as `"./skills/<owner>/<name>"` under `"skills"` in `.claude-plugin/plugin.json`. A hidden skill that is no command needs no line, because Claude Code loads it by path.
 - `scripts/check-placement.sh`, which `check-sync.sh` runs on every layer, fails when a skill is not in its owner's folder, an owner does not exist or does not name its skill, the manifest and the nested folders disagree, a relative path such as `../../scripts/x` does not resolve from its file, or a `vendor/sources.tsv` destination does not exist.
 - Count each `../` of a relative path from the file that holds it, and fix it when a skill moves.

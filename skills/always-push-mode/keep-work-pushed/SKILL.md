@@ -12,7 +12,7 @@ metadata:
 Treat every unpushed change as already lost.
 
 - Commit each step as soon as it works, and push right after each commit.
-- Write each commit message as `chrisfls-stack:know-your-audience` says.
+- Write each commit message as [[skill:know-your-audience]] says.
 - End every turn with all changes committed and pushed, even when the work waits on the user's answer to a question. Say in your reply what waits on that answer.
 - Commit and push before any risky operation.
   - Risky operations: a rebase, a reset, a large refactor.
@@ -21,6 +21,6 @@ Treat every unpushed change as already lost.
 - Force-push only when the user asks.
 - Before deleting anything, follow `chrisfls-stack:safe-delete`.
 - Never commit secrets.
-- Before each commit and push, run the checks that `chrisfls-stack:pre-commit-checks` says.
+- Before each commit and push, run the checks that [[skill:pre-commit-checks]] says.
 - Before your final reply, run `../../../scripts/check-sync.sh --fetch` from this skill's folder. Fix what your own changes caused, and name the rest in your reply, such as files that another session changed.
 - When a push fails, say so at the top of your reply, with the error.

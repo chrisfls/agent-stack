@@ -7,7 +7,7 @@ user-invocable: false
 
 # Know your audience
 
-Write text that other people read for its reader and its destination. Replies to the user follow `chrisfls-stack:straight-answers` instead.
+Write text that other people read for its reader and its destination. Replies to the user follow [[skill:straight-answers]] instead.
 
 ## Every destination
 
@@ -23,7 +23,7 @@ Write text that other people read for its reader and its destination. Replies to
 
 ## Destinations
 
-Write each text with `chrisfls-stack:unslop`, except an agent brief that is not committed. Where an item below says `hard-unslop`, a subagent corrects the finished text once, before it is committed, pushed, sent or shown for approval. Size it as `chrisfls-stack:right-size-agents` says. Brief it with the text, its reader and its destination, and to follow `chrisfls-stack:hard-unslop` and return only the corrected text.
+Write each text with [[skill:unslop]], except an agent brief that is not committed. Where an item below says `hard-unslop`, a subagent corrects the finished text once, before it is committed, pushed, sent or shown for approval. Size it as `chrisfls-stack:right-size-agents` says. Brief it with the text, its reader and its destination, and to follow [[skill:hard-unslop]] and return only the corrected text.
 
 - Commit message: shape is the project's subject format, and the body says why.
 - Pull request title and body: shape is the repository's template and guide. Then `hard-unslop`.

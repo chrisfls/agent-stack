@@ -14,7 +14,7 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Start one subagent, as `chrisfls-stack:harnesses` says, that explores and explains in one pass, and tell it to change no file. Give it the user's question and this brief:
+Start one subagent, as [[skill:harnesses]] says, that explores and explains in one pass, and tell it to change no file. Give it the user's question and this brief:
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 

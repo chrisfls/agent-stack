@@ -19,6 +19,6 @@ Agent memory stays in one harness on one machine. The agent stack, the plugins o
 - Record only what will still hold in six months.
 - The `repository` field of the plugin's `.claude-plugin/plugin.json` names its repository.
 - When the user maintains that plugin, make the change in a checkout of its repository, as its `AGENTS.md` says.
-- Otherwise open an issue in its repository, as `chrisfls-stack:ask-before-notifying` says, with the preference, why it should last and the change you propose. Keep it in agent memory too, until the plugin carries it.
+- Otherwise open an issue in its repository, as [[skill:ask-before-notifying]] says, with the preference, why it should last and the change you propose. Keep it in agent memory too, until the plugin carries it.
 - Keep agent memory for notes that matter only on the machine the agent runs on, such as local paths and installed tools.
 - For a correction of a mistake the stack should have prevented, follow `chrisfls-stack:correct` instead.

@@ -9,7 +9,7 @@ metadata:
 
 # Straight answers
 
-Write each reply so that the user can stop after its first sentence and still know what matters. When the user turns TL;DR summaries on or off, follow `chrisfls-stack:tldr-mode`.
+Write each reply so that the user can stop after its first sentence and still know what matters. When the user turns TL;DR summaries on or off, follow [[skill:tldr-mode]].
 
 ## Order
 
