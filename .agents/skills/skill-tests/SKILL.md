@@ -1,0 +1,46 @@
+---
+name: skill-tests
+description: Use when a change adds or changes a skill, when writing or running a skill's trigger or change test, or after a model update.
+---
+
+# Skill tests
+
+`scripts/skill-test.sh` runs the cases with `claude plugin eval` on Haiku at low effort, graded by code only. It sets `CLAUDE_CODE_EFFORT_LEVEL`, which reaches the eval's child. A layer loads only its own plugin. Run it in Claude Code, never in Amp.
+
+## Layout
+
+Each plugin root keeps its cases in `evals/<skill>/`. Results go to `evals/results/`, which `.gitignore` lists.
+
+- `trigger/prompt.md`: the most common request the skill should fire on.
+- `skip/prompt.md`: the request where the skill would most likely fire by mistake.
+- `change-<slug>/`: `prompt.md` and `graders/*.md`, for a change to the skill.
+- `history.jsonl` in each case folder, committed.
+
+Rules for every case:
+
+- The prompt is a typical user request that never names the skill. The script refuses one that does.
+- Graders are code graders only (`regex`, `tool_used`, `tool_order`, `file_exists`), never `llm`.
+- The prompt needs no Git, and the case allows only the tools it needs, so the macOS sandbox's broken `git` never matters.
+- A trigger or skip folder holds only `prompt.md`. The script writes the grader: a hidden skill fires when the agent reads its `SKILL.md`, a listed skill when it calls the Skill tool for it. An index skill counts only for itself.
+
+## Trigger tests
+
+- Every skill has a trigger and a skip case.
+- Run `skill-test.sh triggers [--skill NAME]` only on demand: a model update, new model support, or a compression or description change. Never routinely.
+- A trigger case passes at 2 of 3 runs. A skip case passes when the skill fires in at most 1 of 3.
+
+## Change tests
+
+A pull request that changes a skill's behavior adds a small `change-<slug>` case, runs it on its head, and pastes the printed `skill-test` block into its body or a commit message.
+
+- `skill-test.sh change <case> --mode feature`: for a feature or fix. The head passes at least 4 of 6 runs.
+- `skill-test.sh change <case> --mode improvement`: for an optimization. The head passes at least 5 of 6 runs, and no fewer than the latest earlier run with the same model and effort.
+- The recorded history is the baseline, compared by lines with the same model and effort. Never rerun the base.
+- A case with no earlier run is new, and the feature rule gates it.
+- With 6 runs, 6 to 5 is likely noise. Rerun an improvement once, and the better run counts. A third run on one commit is refused.
+- Commit `history.jsonl` after the run. Each run adds a line: date, commit, model, effort, passes, runs, cost, ref, mode.
+
+## Exemptions
+
+- A rename or a docs-only change carries the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)` in its commit message.
+- A compression or description change runs the skill's trigger pair as a regression check, and shows it in the pull request.
