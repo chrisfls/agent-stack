@@ -16,7 +16,7 @@ metadata:
 - Make each bullet clear without the rest of the reply, so never "see above".
 - Keep it to about 8 lines.
 - Put each open question at the end of the reply, after any TL;DR, under its own `### ❓ Question: <short title>` heading:
-  - A `*Context:*` bullet: what you found, and what the answer changes.
+  - A plain paragraph, with no bullet or label: what you found, and what the answer changes.
   - One `**1. <name>**` bullet per option, saying what it changes, with `➕` and `➖` child bullets for its pros and cons. Put your recommendation first, marked `(Recommended)`.
   - Make each `➕` and `➖` a real gain or loss for the user against the other options. Leave out remarks that only describe an option, such as how small it is.
   - A last `*Why I recommend 1:*` bullet.
@@ -33,7 +33,8 @@ Example:
 
 ### ❓ Question: timeout unit
 
-- *Context:* `30` reads as seconds in one caller and milliseconds in another. The answer sets both.
+`30` reads as seconds in one caller and milliseconds in another. The answer sets both.
+
 - **1. Seconds (Recommended)**: every caller reads `30` as 30 s.
   - ➕ Matches the docs.
   - ➖ Two callers need a one-line fix.
