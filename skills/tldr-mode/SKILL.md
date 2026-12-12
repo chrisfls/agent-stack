@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # TL;DR mode
 
-TL;DR mode ends a long reply with a short digest. It starts off, unless the session's context turns it on, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
+TL;DR mode ends a long reply with a short digest. It starts off, unless the session's context or `chrisfls-stack:chrisfls-mode` turns it on, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. When the user calls this skill, turn it on when it is off, and off when it is on. Reading it for another reason changes nothing. Tell the user which it is now.
 
 While it is on:
 
