@@ -37,7 +37,11 @@ Step up one level when a result:
 - repeats a step with no progress;
 - says it cannot decide.
 
-Raise thinking first. From the highest thinking, move to the next model: Haiku, Sonnet, Opus, Fable.
+Raise thinking first. From extra high thinking, move to the next model: Haiku, Sonnet, Opus, Fable.
+
+## Never max
+
+Never pick max thinking, the level above extra high, unless the user asks for it by name. It costs many times as much for about one point of accuracy, and can stall for hours on work that high finishes in minutes. Move to a stronger model instead.
 
 ## Harnesses
 
