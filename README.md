@@ -45,7 +45,7 @@ Start a command with `/agent-stack:<name>` in Claude Code, or with "Use <name>" 
 - Commands (26, all hidden) are the skills you can start yourself.
 - `engineering` is an index skill: a listed skill that points the agent to the hidden skills of everyday engineering when their situation comes up. Some of them are also commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
 
-`scripts/skills.sh` prints each skill's visibility. [docs/building-on-it.md](docs/building-on-it.md#how-hidden-skills-load) explains how each harness loads hidden skills, and where a skill's folder goes.
+`scripts/skills.sh` prints each skill's visibility. [docs/how-skills-load.md](docs/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.
 
 ## Skills
 
