@@ -10,9 +10,10 @@
 #
 # A changed skill passes when either:
 #   - every commit that changed it carries the trailer "Skill-test: exempt (rename)" or "(docs)", or
-#   - the range adds or changes a case evals/<skill>/change-<slug>/, whose committed history.jsonl records
-#     a run that meets its mode's rule, or the committed history.jsonl files of the skill's trigger and
-#     skip cases record a passing triggers run, for a compression or description change.
+#   - the range adds, changes or gives a new history line to a case evals/<skill>/change-<slug>/, whose
+#     committed history.jsonl records a run that meets its mode's rule, or the committed history.jsonl
+#     files of the skill's trigger and skip cases record a passing triggers run, for a compression or
+#     description change.
 # A run counts when its commit is in the range and neither the skill nor the case changed after it. With
 # --pr-body, a change case also needs its block in the body, with a verdict that is not FAIL and a commit
 # that counts, without "+dirty". A case prompt must not name the skill, and a grader must not be model-judged.
@@ -196,10 +197,10 @@ while IFS= read -r sd; do
   hard="" # problems of a case that the test script would refuse to run
   cases_failed=""
   a1ok=0
-  # Change cases added or changed in the range, other than their history.
+  # Change cases added or changed in the range, or given a new history line: a rerun of an earlier case.
   cases=""
   while IFS= read -r -d '' f; do
-    [[ "$f" == evals/$name/change-*/* && "$f" != */history.jsonl ]] || continue
+    [[ "$f" == evals/$name/change-*/* ]] || continue
     slug="${f#evals/$name/}"
     slug="${slug%%/*}"
     grep -qx "$slug" <<<"$cases" || cases="$cases$slug"$'\n'

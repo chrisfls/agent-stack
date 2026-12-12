@@ -52,7 +52,7 @@ A pull request that changes a skill's behavior adds a small `change-<slug>` case
 A changed skill passes when one of these holds:
 
 - Every commit that changed it has the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)`.
-- The range adds or changes a `change-<slug>` case of the skill, and the committed `history.jsonl` of the case has a run that meets its mode's rule. With a pull request body, that body also holds the case's `skill-test` block, with a verdict that is not `FAIL`.
+- The range adds or changes a `change-<slug>` case of the skill, or gives an existing one a new `history.jsonl` line, as an improvement rerun does. The committed `history.jsonl` of the case has a run in the range that meets its mode's rule. A case with only older lines does not count. With a pull request body, that body also holds the case's `skill-test` block, with a verdict that is not `FAIL`.
 - A compression or description change: the committed `history.jsonl` of the trigger and the skip case each hold a passing run from `skill-test.sh triggers`.
 
 A recorded commit counts when it is in the range and neither the skill nor the case changed after it, so commit the case and the skill change before the run, and `history.jsonl` after it. A `+dirty` commit never counts. The check also refuses a case prompt that names the skill and a model-judged grader, by the rules `skill-test.sh` uses.
