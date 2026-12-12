@@ -7,7 +7,7 @@ metadata:
   index: engineering
 ---
 
-<!-- Adapted from pstack's benchmark-checklist skill, by poteto, MIT licensed: see LICENSE and research/benchmarking.md. -->
+<!-- Adapted from pstack's benchmark-checklist skill, by poteto, MIT licensed: see LICENSE. -->
 
 # Benchmarking
 

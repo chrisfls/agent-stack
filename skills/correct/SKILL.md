@@ -4,7 +4,7 @@ description: Use when the user corrects an agent for a mistake that the agent st
 user-invocable: false
 ---
 
-<!-- Adapted from pstack's correct skill, by poteto, MIT licensed: see LICENSE and research/correct.md. -->
+<!-- Adapted from pstack's correct skill, by poteto, MIT licensed: see LICENSE. -->
 
 # Correct
 

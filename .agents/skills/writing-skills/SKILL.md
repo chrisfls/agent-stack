@@ -58,7 +58,7 @@ For names in general, load `agent-stack:naming-things`. For skills:
   - Cache a document that a skill depends on, such as a runbook, with the `cache-docs` repository skill.
   - An address the agent acts on is not a link to read: a service's host, an API endpoint, a form to open.
   - Never link Wikipedia, in any file.
-- Keep the sources of a skill, with their links, and the reasoning behind its rules, in `research/<skill>.md`. No skill in `skills/` names the `research/` folder, so agents never load it. It is for maintainers and `cache-docs`.
+- Keep the sources of a skill, with their links, and the reasoning behind its rules, in the commit message that adds or changes it, not in a file of the repository. The skill keeps only what the agent needs, and a comment may name the source it adapts and its licence.
 - Change `skills/ai-writing-patterns` as the `update-writing-patterns` repository skill says.
 
 ## Index skills

@@ -7,7 +7,7 @@ metadata:
   index: engineering
 ---
 
-<!-- Adapted from pstack's principle-test-behavior-not-implementation skill, by poteto, MIT licensed: see LICENSE and research/test-behavior.md. -->
+<!-- Adapted from pstack's principle-test-behavior-not-implementation skill, by poteto, MIT licensed: see LICENSE. -->
 
 # Test behavior
 

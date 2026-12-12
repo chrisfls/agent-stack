@@ -8,7 +8,7 @@ metadata:
   index-trigger: when checking what a change could break outside its diff
 ---
 
-<!-- Adapted from pstack's blast-radius skill, by poteto, MIT licensed: see LICENSE and research/blast-radius.md. -->
+<!-- Adapted from pstack's blast-radius skill, by poteto, MIT licensed: see LICENSE. -->
 
 # Blast radius
 

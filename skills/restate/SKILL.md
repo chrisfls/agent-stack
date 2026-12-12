@@ -4,7 +4,7 @@ description: Use when the user calls it to check that you understood what they w
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack's in-your-own-words skill, by poteto, MIT licensed: see LICENSE and research/restate.md. -->
+<!-- Adapted from pstack's in-your-own-words skill, by poteto, MIT licensed: see LICENSE. -->
 
 # Restate
 

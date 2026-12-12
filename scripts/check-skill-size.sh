@@ -5,15 +5,15 @@
 #
 # A skill whose every use needs its whole body may stay past the limit with a size exception:
 # `size-exception: sha256:<hash>` under `metadata:` in its frontmatter, where <hash> is the first
-# 12 hex characters of the SHA-256 of its body, and an audit in research/<skill>.md under the heading
-# `## Size exception (sha256:<hash>)` that says why every use needs the whole body.
+# 12 hex characters of the SHA-256 of its body. The audit, which says why every use needs the whole body,
+# goes in the commit message that approves it.
 # Any change to the body voids the exception until it is audited and approved again.
 #
 # Usage: check-skill-size.sh [plugin root]
 #   Prints one line per problem and exits 1 when there is any, 0 otherwise.
 # Usage: check-skill-size.sh --approve <skill> [plugin root]
 #   Writes the size exception for the skill named <skill>, which must be past the limit, into its frontmatter,
-#   and prints the heading to write its audit under. Exits 1 when it refuses.
+#   and reminds you to put the audit in the commit message. Exits 1 when it refuses.
 #
 # The plugin root defaults to the current directory.
 # Reads no environment variables.
@@ -77,8 +77,7 @@ if [[ -n "$approve" ]]; then
   mv "$tmp" "$file" || exit 1
   trap - EXIT
   echo "Wrote size-exception: sha256:$hash into $skill/SKILL.md."
-  echo "Write the audit, why every use of the skill needs its whole body, in research/$name.md under this heading, replacing any older \"## Size exception\" heading:"
-  echo "## Size exception (sha256:$hash)"
+  echo "Put the audit, why every use of the skill needs its whole body, in the commit message."
   exit 0
 fi
 
@@ -107,9 +106,7 @@ while IFS= read -r file; do
   if [[ ! "$field" =~ ^sha256:[0-9a-f]{12}$ ]]; then
     report "$skill/SKILL.md: its size-exception, $field, is not of the form sha256:<12 hex characters>; audit it and run $approve_cmd."
   elif [[ "$field" != "sha256:$hash" ]]; then
-    report "$skill/SKILL.md: its body changed since its size exception was audited ($field, now sha256:$hash). Either move parts into references/ until the body is under $limit characters and remove size-exception, or re-audit: confirm every use needs the whole body, update \"## Size exception\" in research/$name.md, then run $approve_cmd."
-  elif ! grep -qxF "## Size exception ($field)" "$root/research/$name.md" 2>/dev/null; then
-    report "$skill/SKILL.md: its size exception $field has no audit; write why every use needs the whole body in research/$name.md, under the heading \"## Size exception ($field)\"."
+    report "$skill/SKILL.md: its body changed since its size exception was audited ($field, now sha256:$hash). Either move parts into references/ until the body is under $limit characters and remove size-exception, or re-audit: confirm every use needs the whole body, then run $approve_cmd."
   fi
 done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 

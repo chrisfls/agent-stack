@@ -4,7 +4,7 @@ description: Use when the user calls it for a thread recap, of what happened in 
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack's ketchup skill, by poteto, MIT licensed: see LICENSE and research/recap.md. -->
+<!-- Adapted from pstack's ketchup skill, by poteto, MIT licensed: see LICENSE. -->
 
 # Recap
 
