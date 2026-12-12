@@ -2,7 +2,7 @@
 
 agent-stack is a set of skills for coding agents in Claude Code and Amp. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
-It adds a skill whenever one is worth trying, and keeps the agent's context free of anything the task at hand does not need. Most skills stay out of the agent's skill list until a skill or the user calls them, so the plugin adds about 500 input tokens to a Claude Code session. [docs/context-cost.md](docs/context-cost.md) shows how to measure it.
+It adds a skill whenever one is worth trying, and keeps the agent's context free of anything the task at hand does not need. Most skills stay out of the agent's skill list until a skill or the user calls them, so the plugin adds about 500 input tokens to a Claude Code session. [wiki/context-cost.md](wiki/context-cost.md) shows how to measure it.
 
 ## Install
 
@@ -45,7 +45,7 @@ Start a command with `/agent-stack:<name>` in Claude Code, or with "Use <name>" 
 - Commands are the hidden skills you can start yourself.
 - `engineering` is an index skill: a listed skill that points the agent to the hidden skills of everyday engineering when their situation comes up. Some of them are also commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
 
-`scripts/skills.sh` prints each skill's visibility. [docs/how-skills-load.md](docs/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.
+`scripts/skills.sh` prints each skill's visibility. [wiki/how-skills-load.md](wiki/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.
 
 ## Skills
 
@@ -120,8 +120,8 @@ A mode changes how the agent works for the rest of the conversation. Each starts
 
 ## Building on it
 
-A plugin can depend on this one, add its own skills, and override skills of this one. [docs/building-on-it.md](docs/building-on-it.md) says how.
+A plugin can depend on this one, add its own skills, and override skills of this one. [wiki/building-on-it.md](wiki/building-on-it.md) says how.
 
 ## Credits
 
-agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack). Some skills come from pstack, as [docs/credits.md](docs/credits.md) lists. agent-stack is MIT licensed; see `LICENSE`.
+agent-stack was inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [tstack](https://github.com/t3dotgg/tstack). Some skills come from pstack, as [wiki/credits.md](wiki/credits.md) lists. agent-stack is MIT licensed; see `LICENSE`.
