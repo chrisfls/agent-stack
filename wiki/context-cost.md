@@ -8,7 +8,8 @@ Hidden skills stay out of the agent's skill list, so you pay only for the listed
 | Note from the SessionStart hook | about 100 tokens | none |
 | Total per session | about 500 tokens | not measured |
 
-`claude plugin details` estimates more, because it also counts the hidden skills.
+> [!NOTE]
+> `claude plugin details` estimates more, because it also counts the hidden skills.
 
 ## Measure it
 
@@ -24,6 +25,7 @@ Hidden skills stay out of the agent's skill list, so you pay only for the listed
 4. Run step 2 again. The difference between the two numbers is the plugin's cost.
 5. Enable the plugin again: `claude plugin enable agent-stack@agent-stack`.
 
-To measure the skill list without the note, add `--settings '{"disableAllHooks": true}'` to both runs.
+> [!TIP]
+> To measure the skill list without the note, add `--settings '{"disableAllHooks": true}'` to both runs.
 
 The figures above come from Claude Code 2.1.337 on 2026-12-11. The note's 100 tokens are an estimate: the note changed after that measurement, and its figure was scaled by the change in its length.

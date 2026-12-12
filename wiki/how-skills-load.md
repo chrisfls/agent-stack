@@ -2,31 +2,42 @@
 
 A hidden skill sets `disable-model-invocation: true`, which keeps it out of the agent's skill list until a skill or the user names it. The idea comes from [pstack](https://github.com/cursor/plugins/tree/main/pstack). Claude Code and Amp each need their own way to load a hidden skill by name.
 
+```mermaid
+flowchart LR
+  agent([Agent]) -->|"its description fits the task"| listed["📋 Listed skill"]
+  you([You]) -->|"/plugin:name, or Use name"| command["⌨️ Command"]
+  listed -->|names| command
+  listed -->|names| hidden["Hidden skill"]
+  command -->|names| hidden
+```
+
 `scripts/skills.sh` prints one line per skill: its name, `hidden` or `listed`, `command` or `none`, and its folder.
 
-## Claude Code
+## In each harness
 
-Claude Code's Skill tool refuses a hidden skill, so the agent reads the skill's file instead.
+| | Claude Code | Amp |
+| --- | --- | --- |
+| Loader | The SessionStart hook in `hooks/hooks.json`, which runs `scripts/session-context.sh` | `amp/index.ts`, which the `index.ts` at the plugin's root exports |
+| What the loader does | Tells the agent to read a hidden skill's `SKILL.md` from the folder named after the skill under `skills/`, at any depth, and to give that path to a subagent that needs the skill | Registers each skill from the folder that `scripts/skills.sh` prints, and each hidden one with `listed: false` |
+| How a hidden skill loads | The agent reads its file, because the Skill tool refuses a hidden skill | Amp's skill tool loads it by its qualified name, while `listed: false` keeps it out of the skill list |
+| How you start a command | `/<plugin>:<name>` | A `Use <name>` entry in the command palette |
+| Where the plugin's name comes from | `.claude-plugin/plugin.json` | The name of the plugin's folder |
 
-- The SessionStart hook in `hooks/hooks.json` runs `scripts/session-context.sh`.
-- That script tells the agent to read a hidden skill's `SKILL.md` from the folder named after the skill under `skills/`, at any depth.
-- It also tells the agent to give that path to a subagent that needs the skill.
-- The script takes the plugin's name from `.claude-plugin/plugin.json`.
-
-Reading a file outside the session's folder needs permission, and an installed plugin is outside it. Claude Code asks for the permission unless the permission mode or the settings allow the read. `claude -p` refuses the read without `--add-dir <plugin folder>`.
-
-## Amp
-
-The Amp adapter is `amp/index.ts`, which the `index.ts` at the plugin's root exports.
-
-- It registers each skill from the folder that `scripts/skills.sh` prints, and each hidden one with `listed: false`.
-- Amp keeps a skill with `listed: false` out of the skill list, and its skill tool still loads the skill by its qualified name.
-- It adds a "Use <name>" entry to the command palette for each command.
-- It takes the plugin's name from the name of the plugin's folder.
+> [!NOTE]
+> Reading a file outside the session's folder needs permission, and an installed plugin is outside it. Claude Code asks for the permission unless the permission mode or the settings allow the read. `claude -p` refuses the read without `--add-dir <plugin folder>`.
 
 ## Where a skill's folder goes
 
 A skill can have an owner, which is another skill of the same plugin that runs it or routes to it. An owned skill lives in its owner's folder, as `skills/<owner>/<name>/`, so that `skills/` itself holds only the skills that have no owner. An owner can have an owner too.
+
+```
+skills/
+├── engineering/          listed index skill
+│   ├── SKILL.md
+│   ├── no-guesswork/     hidden, with engineering as its index skill
+│   └── stop-digging/     command, with owner: engineering
+└── how/                  command with no owner
+```
 
 A skill's owner is the first of these that applies:
 

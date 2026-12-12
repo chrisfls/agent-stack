@@ -6,7 +6,14 @@ A skill is added when it is worth trying, so the set is broad rather than minima
 
 ## Install
 
-You need Bash and Git. The skills that work with GitHub pull requests also need the GitHub CLI, `gh`, signed in. The skills that read tickets need tools for your issue tracker, such as its MCP server or CLI. A plugin runs code on your machine, so read it before you install it.
+> [!WARNING]
+> A plugin runs code on your machine, so read it before you install it.
+
+| You need | For |
+| --- | --- |
+| Bash and Git | The plugin |
+| The GitHub CLI, `gh`, signed in | The skills that work with GitHub pull requests |
+| Your issue tracker's tools, such as its MCP server or CLI | The skills that read tickets |
 
 ### Claude Code
 
@@ -15,12 +22,12 @@ claude plugin marketplace add chrisfls/agent-stack
 claude plugin install agent-stack@agent-stack
 ```
 
-- To update it, run `claude plugin marketplace update agent-stack`, then `claude plugin update agent-stack@agent-stack`, and restart Claude Code.
-- To remove it, run `claude plugin uninstall agent-stack@agent-stack`, then `claude plugin marketplace remove agent-stack`.
-
 ### Amp
 
-1. Clone the repository into Amp's plugins folder, in a folder named `agent-stack`, because Amp takes the plugin's name from it. A symbolic link to a clone elsewhere does not load.
+> [!IMPORTANT]
+> Amp takes the plugin's name from its folder, so keep the folder name `agent-stack`. Amp skips a symbolic link in its plugins folder, so a link to a clone elsewhere does not load.
+
+1. Clone the repository into Amp's plugins folder:
 
    ```sh
    git clone https://github.com/chrisfls/agent-stack.git "${XDG_CONFIG_HOME:-$HOME/.config}/amp/plugins/agent-stack"
@@ -28,9 +35,15 @@ claude plugin install agent-stack@agent-stack
 
 2. Run Reload Configuration from the command palette, `thread: reload configuration` in the CLI, or restart Amp.
 
-- To install it for one project only, clone it into that project's `.amp/plugins/agent-stack` instead, and add that folder to the project's `.gitignore`.
-- To update it, run `git pull` in the clone, and reload the configuration.
-- To remove it, delete the clone.
+> [!TIP]
+> To install it for one project only, clone it into that project's `.amp/plugins/agent-stack` instead, and add that folder to the project's `.gitignore`.
+
+### Update or remove
+
+| | Claude Code | Amp |
+| --- | --- | --- |
+| Update | Run `claude plugin marketplace update agent-stack`, then `claude plugin update agent-stack@agent-stack`, and restart Claude Code. | Run `git pull` in the clone, and reload the configuration. |
+| Remove | Run `claude plugin uninstall agent-stack@agent-stack`, then `claude plugin marketplace remove agent-stack`. | Delete the clone. |
 
 ## Quick start
 
@@ -51,86 +64,106 @@ Start a command with `/agent-stack:<name>` in Claude Code, or with `Use <name>` 
 
 ## How the skills load
 
-- Listed skills are in the agent's skill list. The agent loads one when its description fits the task.
-- Hidden skills stay out of the skill list, in both Claude Code and Amp. A skill or the user names one when it is needed.
-- Commands are the hidden skills that you start with `/agent-stack:<name>` in Claude Code, or with `Use <name>` in Amp.
-- `engineering` is an index skill: a listed skill that points the agent to the hidden skills of everyday engineering when their situation comes up. Some of them are also commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
+Each skill is one of three kinds. In [Skills](#skills), each group lists its listed skills first, then its commands, then its hidden skills. An emoji before a name marks a listed skill or a command:
 
-`scripts/skills.sh` prints each skill's visibility. [How skills load](wiki/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.
+| | Kind | In the agent's skill list | Loaded by |
+| --- | --- | --- | --- |
+| 📋 | Listed | Yes | The agent, when the skill's description fits the task |
+| ⌨️ | Command | No | You, with `/agent-stack:<name>` in Claude Code or `Use <name>` in Amp, or a skill that names it |
+| | Hidden | No | A skill that names it, or you |
+
+`engineering` is an index skill: a listed skill that points the agent to the skills of everyday engineering when their situation comes up. Some of them are commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
+
+`scripts/skills.sh` prints each skill's kind. [How skills load](wiki/how-skills-load.md) explains how each harness loads hidden skills, and where a skill's folder goes.
 
 ## Skills
 
-"(listed)" marks the skills in the agent's skill list, and "(command)" the ones you can start. Unmarked skills are hidden, and load when a skill names them. Each name links to the skill's instructions.
+Each name links to the skill's instructions.
 
 ### Shipping work
 
-- [`ship-task`](skills/ship-task/SKILL.md) (command): ship a ticket, or a change without one, through every branch it needs.
-- [`ship-slice`](skills/ship-task/ship-slice/SKILL.md) (command): take one branch from the request to a pushed branch, or to a pull request with the `pr` flag.
-- [`resume-work`](skills/engineering/resume-work/SKILL.md) (command): find how far earlier work got, and continue from there.
-- [`restack`](skills/engineering/restack/SKILL.md) (command): update a stack of pull requests after a branch in it changes.
-- [`whats-up`](skills/whats-up/SKILL.md) (command): the state of your pull requests and tickets, and the feedback waiting on them.
-- [`stay-in-your-lane`](skills/stay-in-your-lane/SKILL.md) (listed): keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone.
-- [`keep-work-pushed`](skills/always-push-mode/keep-work-pushed/SKILL.md): commit each step as soon as it works, and push right after.
-- [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md): run the project's checks before committing or pushing.
-- [`safe-delete`](skills/safe-delete/SKILL.md) (listed): ask before deleting work that no Git remote holds and that cannot be rebuilt.
-- [`ask-before-notifying`](skills/draft-first-mode/ask-before-notifying/SKILL.md): draft a message, or any action that notifies people, and check it with you before it goes out.
-- [`address-reviews`](skills/address-reviews/SKILL.md) (command): address the feedback on a ticket and its pull requests.
-- [`address-code-reviews`](skills/address-reviews/address-code-reviews/SKILL.md) (command): address the reviews of a pull request.
-- [`address-product-reviews`](skills/address-reviews/address-product-reviews/SKILL.md) (command): address the questions and requests in a ticket's comments.
-- [`no-review-nagging`](skills/address-reviews/address-code-reviews/no-review-nagging/SKILL.md): ask each reviewer to approve a pull request once.
+| Skill | What it does |
+| --- | --- |
+| 📋 [`stay-in-your-lane`](skills/stay-in-your-lane/SKILL.md) | Keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone. |
+| 📋 [`safe-delete`](skills/safe-delete/SKILL.md) | Ask before deleting work that no Git remote holds and that cannot be rebuilt. |
+| ⌨️ [`ship-task`](skills/ship-task/SKILL.md) | Ship a ticket, or a change without one, through every branch it needs. |
+| ⌨️ [`ship-slice`](skills/ship-task/ship-slice/SKILL.md) | Take one branch from the request to a pushed branch, or to a pull request with the `pr` flag. |
+| ⌨️ [`resume-work`](skills/engineering/resume-work/SKILL.md) | Find how far earlier work got, and continue from there. |
+| ⌨️ [`restack`](skills/engineering/restack/SKILL.md) | Update a stack of pull requests after a branch in it changes. |
+| ⌨️ [`whats-up`](skills/whats-up/SKILL.md) | Report the state of your pull requests and tickets, and the feedback waiting on them. |
+| ⌨️ [`address-reviews`](skills/address-reviews/SKILL.md) | Address the feedback on a ticket and its pull requests. |
+| ⌨️ [`address-code-reviews`](skills/address-reviews/address-code-reviews/SKILL.md) | Address the reviews of a pull request. |
+| ⌨️ [`address-product-reviews`](skills/address-reviews/address-product-reviews/SKILL.md) | Address the questions and requests in a ticket's comments. |
+| [`keep-work-pushed`](skills/always-push-mode/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
+| [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md) | Run the project's checks before committing or pushing. |
+| [`ask-before-notifying`](skills/draft-first-mode/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
+| [`no-review-nagging`](skills/address-reviews/address-code-reviews/no-review-nagging/SKILL.md) | Ask each reviewer to approve a pull request once. |
 
 ### Engineering practice
 
-- [`engineering`](skills/engineering/SKILL.md) (listed): the index skill for the skills in this group, and for a few skills of other groups.
-- [`no-gold-plating`](skills/engineering/no-gold-plating/SKILL.md): build the smallest change that solves the problem.
-- [`no-guesswork`](skills/engineering/no-guesswork/SKILL.md): reproduce a failure and observe the system before fixing it.
-- [`stop-digging`](skills/engineering/stop-digging/SKILL.md) (command): after two failed attempts based on one idea, test the idea before trying again.
-- [`test-behavior`](skills/engineering/test-behavior/SKILL.md): test what users of a layer can observe through its public interface.
-- [`no-false-alarms`](skills/engineering/no-false-alarms/SKILL.md): report only the review findings that evidence shows.
-- [`benchmarking`](skills/engineering/benchmarking/SKILL.md): measure before reporting a speedup or a regression.
-- [`blast-radius`](skills/engineering/blast-radius/SKILL.md) (command): find what a change could break outside its diff.
+| Skill | What it does |
+| --- | --- |
+| 📋 [`engineering`](skills/engineering/SKILL.md) | Point the agent to the skills in this group, and to a few skills of other groups. |
+| ⌨️ [`stop-digging`](skills/engineering/stop-digging/SKILL.md) | After two failed attempts based on one idea, test the idea before trying again. |
+| ⌨️ [`blast-radius`](skills/engineering/blast-radius/SKILL.md) | Find what a change could break outside its diff. |
+| [`no-gold-plating`](skills/engineering/no-gold-plating/SKILL.md) | Build the smallest change that solves the problem. |
+| [`no-guesswork`](skills/engineering/no-guesswork/SKILL.md) | Reproduce a failure and observe the system before fixing it. |
+| [`test-behavior`](skills/engineering/test-behavior/SKILL.md) | Test what users of a layer can observe through its public interface. |
+| [`no-false-alarms`](skills/engineering/no-false-alarms/SKILL.md) | Report only the review findings that evidence shows. |
+| [`benchmarking`](skills/engineering/benchmarking/SKILL.md) | Measure before reporting a speedup or a regression. |
 
 ### Understanding and planning
 
-- [`brainstorm`](skills/brainstorm/SKILL.md) (command): turn a rough idea into an agreed design before work starts.
-- [`restate`](skills/restate/SKILL.md) (command): check that the agent understood what you want.
-- [`how`](skills/how/SKILL.md) (command): explain how code works and where something belongs.
-- [`why`](skills/engineering/why/SKILL.md) (command): explain why code or a design is the way it is, with sources.
-- [`teach`](skills/teach/SKILL.md) (command): run `how` and `why`, and combine them into one explanation.
-- [`recap`](skills/recap/SKILL.md) (command): what happened in this thread since your last message, and what waits on you.
+| Skill | What it does |
+| --- | --- |
+| ⌨️ [`brainstorm`](skills/brainstorm/SKILL.md) | Turn a rough idea into an agreed design before work starts. |
+| ⌨️ [`restate`](skills/restate/SKILL.md) | Check that the agent understood what you want. |
+| ⌨️ [`how`](skills/how/SKILL.md) | Explain how code works and where something belongs. |
+| ⌨️ [`why`](skills/engineering/why/SKILL.md) | Explain why code or a design is the way it is, with sources. |
+| ⌨️ [`teach`](skills/teach/SKILL.md) | Run `how` and `why`, and combine them into one explanation. |
+| ⌨️ [`recap`](skills/recap/SKILL.md) | Say what happened in this thread since your last message, and what waits on you. |
 
 ### Agents and harnesses
 
-- [`orchestrate`](skills/orchestrate/SKILL.md) (command): lead work from one thread that starts other threads, talks with them and gathers their results.
-- [`right-size-agents`](skills/right-size-agents/SKILL.md) (listed): pick each subagent's model and thinking from its job.
-- [`harnesses`](skills/harnesses/SKILL.md): how to do each operation in the app the agent runs in, such as Claude Code or Amp.
-- [`browser-and-desktop`](skills/harnesses/browser-and-desktop/SKILL.md): choose a browser or desktop tool for a task.
+| Skill | What it does |
+| --- | --- |
+| 📋 [`right-size-agents`](skills/right-size-agents/SKILL.md) | Pick each subagent's model and thinking from its job. |
+| ⌨️ [`orchestrate`](skills/orchestrate/SKILL.md) | Lead work from one thread that starts other threads, talks with them and gathers their results. |
+| [`harnesses`](skills/harnesses/SKILL.md) | Say how to do each operation in the app the agent runs in, such as Claude Code or Amp. |
+| [`browser-and-desktop`](skills/harnesses/browser-and-desktop/SKILL.md) | Choose a browser or desktop tool for a task. |
 
 ### Writing
 
-- [`naming-things`](skills/naming-things/SKILL.md) (listed): pick a clear name, and mark a new concept's name as provisional.
-- [`settle-names`](skills/naming-things/settle-names/SKILL.md) (command): ask for the final names of provisional ones, and rename.
-- [`straight-answers`](skills/straight-answers-mode/straight-answers/SKILL.md): lead each reply with the answer, the outcome or the decision needed.
-- [`know-your-audience`](skills/know-your-audience/SKILL.md): shape text for its reader and destination, such as a commit message, pull request or doc.
-- [`unslop`](skills/hard-unslop/unslop/SKILL.md) (command): cut AI tells from any writing.
-- [`hard-unslop`](skills/hard-unslop/SKILL.md) (command): run `unslop`, and also correct every pattern in `ai-writing-patterns`.
-- [`ai-writing-patterns`](skills/hard-unslop/ai-writing-patterns/SKILL.md): the patterns that make text read as machine-written, and when each one is fine.
+| Skill | What it does |
+| --- | --- |
+| 📋 [`naming-things`](skills/naming-things/SKILL.md) | Pick a clear name, and mark a new concept's name as provisional. |
+| ⌨️ [`settle-names`](skills/naming-things/settle-names/SKILL.md) | Ask for the final names of provisional ones, and rename. |
+| ⌨️ [`unslop`](skills/hard-unslop/unslop/SKILL.md) | Cut AI tells from any writing. |
+| ⌨️ [`hard-unslop`](skills/hard-unslop/SKILL.md) | Run `unslop`, and also correct every pattern in `ai-writing-patterns`. |
+| [`straight-answers`](skills/straight-answers-mode/straight-answers/SKILL.md) | Lead each reply with the answer, the outcome or the decision needed. |
+| [`know-your-audience`](skills/know-your-audience/SKILL.md) | Shape text for its reader and destination, such as a commit message, pull request or doc. |
+| [`ai-writing-patterns`](skills/hard-unslop/ai-writing-patterns/SKILL.md) | List the patterns that make text read as machine-written, and when each one is fine. |
 
 ### Modes
 
-A mode changes how the agent works for the rest of the conversation. Each starts off. Its command turns it on, and running the command again turns it off.
+> [!NOTE]
+> A mode changes how the agent works for the rest of the conversation. Each starts off. Its command turns it on, and running the command again turns it off.
 
-- [`autonomous-mode`](skills/autonomous-mode/SKILL.md) (command): let the agent finish a task without you. It asks an agent instead of you, sends no messages, skips each step that needs your approval, and reports what it skipped.
-- [`hurry-mode`](skills/hurry-mode/SKILL.md) (command): skip the slow checks that a later step still catches.
-- [`tldr-mode`](skills/tldr-mode/SKILL.md) (command): end long replies with a short digest.
-- [`always-push-mode`](skills/always-push-mode/SKILL.md) (command): follow `keep-work-pushed` for every change.
-- [`draft-first-mode`](skills/draft-first-mode/SKILL.md) (command): follow `ask-before-notifying` for every message and notification.
-- [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) (command): follow `straight-answers` for every reply.
+| Skill | What it does |
+| --- | --- |
+| ⌨️ [`autonomous-mode`](skills/autonomous-mode/SKILL.md) | Let the agent finish a task without you. It asks an agent instead of you, sends no messages, skips each step that needs your approval, and reports what it skipped. |
+| ⌨️ [`hurry-mode`](skills/hurry-mode/SKILL.md) | Skip the slow checks that a later step still catches. |
+| ⌨️ [`tldr-mode`](skills/tldr-mode/SKILL.md) | End long replies with a short digest. |
+| ⌨️ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
+| ⌨️ [`draft-first-mode`](skills/draft-first-mode/SKILL.md) | Follow `ask-before-notifying` for every message and notification. |
+| ⌨️ [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) | Follow `straight-answers` for every reply. |
 
 ### Lasting corrections and preferences
 
-- [`correct`](skills/correct/SKILL.md) (listed): open an issue for each class of mistake that agents repeat, with the fix that stops it.
-- [`stack-over-memory`](skills/engineering/stack-over-memory/SKILL.md): record a lasting preference in a plugin instead of agent memory.
+| Skill | What it does |
+| --- | --- |
+| 📋 [`correct`](skills/correct/SKILL.md) | Open an issue for each class of mistake that agents repeat, with the fix that stops it. |
+| [`stack-over-memory`](skills/engineering/stack-over-memory/SKILL.md) | Record a lasting preference in a plugin instead of agent memory. |
 
 ## Building on it
 

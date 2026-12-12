@@ -66,6 +66,9 @@ Amp has no dependencies. Install both plugins there, each as the [README's Amp s
 
 The adapter is the five files that load a plugin's skills in both harnesses. Without it, Claude Code still loads the add-on's listed skills, but its agent cannot load the hidden ones, and Amp has no `index.ts` to load the add-on from.
 
+> [!WARNING]
+> Each run of `install-adapter.sh` overwrites the five files. Keep your own hooks in another file, and name it under `"hooks"` in `plugin.json`.
+
 1. Add agent-stack as a submodule: `git submodule add https://github.com/chrisfls/agent-stack.git vendor/agent-stack`.
 2. Copy the adapter: `vendor/agent-stack/scripts/install-adapter.sh .`.
 3. Commit the five files it copied.
@@ -74,9 +77,10 @@ The adapter is the five files that load a plugin's skills in both harnesses. Wit
 The script copies `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` and `scripts/session-context.sh`.
 
 - The copies call nothing in the submodule, so someone who installs the add-on does not need it.
-- Each run overwrites the five files. Keep your own hooks in another file, and name it under `"hooks"` in `plugin.json`.
 - `install-adapter.sh --check .` changes nothing. It names each missing or stale copy and exits 1.
-- Claude Code takes the add-on's name from `plugin.json`, and Amp from the name of its folder. Keep the two the same.
+
+> [!IMPORTANT]
+> Claude Code takes the add-on's name from `plugin.json`, and Amp from the name of its folder. Keep the two the same.
 
 [How skills load](how-skills-load.md) says what each file does.
 
@@ -99,7 +103,9 @@ Follow `agent-stack:know-your-audience`, with these differences.
 - Write a commit subject as the ticket's id, a colon, then a summary.
 ```
 
-- Nothing redirects the name `agent-stack:know-your-audience` to the override. An agent that loads that name gets the original.
+> [!IMPORTANT]
+> Nothing redirects the name `agent-stack:know-your-audience` to the override. An agent that loads that name gets the original.
+
 - The agent finds the override as it finds any skill. Give it a description that fits the same situation, or name it in a listed skill or in the [session context](#add-session-context).
 - Nothing picks between two add-ons that override the same skill. The agent loads each one whose description fits.
 - Indent `overrides:` by two spaces under `metadata:`, and start a line of the body with "Follow `<plugin>:<skill>`, with". `check-overrides.sh` matches that text.
@@ -123,6 +129,13 @@ vendor/agent-stack/scripts/check-placement.sh .
 claude plugin validate .
 ```
 
-- `check-overrides.sh` fails when a skill follows another plugin's skill without declaring it, or declares a skill that does not exist. It finds agent-stack by the `.claude-plugin/plugin.json` in the submodule. When agent-stack is elsewhere, pass its folder as a second argument.
-- `check-placement.sh` checks where each skill's folder is, as [How skills load](how-skills-load.md#where-a-skills-folder-goes) lists.
-- `vendor/agent-stack/scripts/check-sync.sh --fetch .` runs the override and placement checks on the add-on and on each submodule. It also reports work that is uncommitted, unpushed or not pulled.
+| Check | Fails when |
+| --- | --- |
+| `install-adapter.sh --check` | A copy of the adapter is missing or stale. |
+| `check-overrides.sh` | A skill follows another plugin's skill without declaring it, or declares a skill that does not exist. |
+| `check-placement.sh` | A skill's folder or a link is wrong, as [How skills load](how-skills-load.md#where-a-skills-folder-goes) lists. |
+
+`check-overrides.sh` finds agent-stack by the `.claude-plugin/plugin.json` in the submodule. When agent-stack is elsewhere, pass its folder as a second argument.
+
+> [!TIP]
+> `vendor/agent-stack/scripts/check-sync.sh --fetch .` runs the override and placement checks on the add-on and on each submodule, with the skill size and frontmatter checks. It also reports work that is uncommitted, unpushed or not pulled.
