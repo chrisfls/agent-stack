@@ -1,5 +1,7 @@
 # Visibility and names
 
+Before adding a skill, check with the `stack-principles` repository skill that no skill already covers its subject. Extend that skill instead when one does.
+
 ## Visibility
 
 Give each skill the narrowest visibility that still lets it be found. Most skills are hidden.
