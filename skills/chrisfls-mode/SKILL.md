@@ -6,16 +6,14 @@ disable-model-invocation: true
 
 # chrisfls mode
 
-chrisfls mode turns on the parts below together. It starts off, unless the session's context turns it on, and lasts until the end of the conversation. When the user calls this skill, turn every part on, unless all are on already, and then turn every part off. Tell the user which it is now. Reading it because the session's context sends you here changes nothing.
+chrisfls mode turns the parts below on together, until the end of the conversation. It starts off, unless the session's context turns it on. When the user calls this skill, turn every part on, or every part off if all are on, and tell the user which. Reading it for any other reason changes nothing.
 
-Before your next reply, read the skill that each part names. While a part is on:
+Before your next reply, read the skill each part names. While a part is on, follow it:
 
-- TL;DR mode: follow the "While it is on" list of `chrisfls-stack:tldr-mode`.
-- Straight-answers mode: follow `chrisfls-stack:straight-answers` whenever you write a reply to the user.
-- Always-push mode: follow `chrisfls-stack:keep-work-pushed` whenever you change files in a Git repository.
-- Draft-first mode: follow `chrisfls-stack:ask-before-notifying` whenever you draft or send a message to people, or take an action that notifies them.
-- Plain replies: write replies to the user without the AI writing patterns that `chrisfls-stack:unslop` lists, as you write them, with no separate correcting pass.
+- TL;DR mode: `chrisfls-stack:tldr-digest`, whenever you write the last message of a turn.
+- Straight-answers mode: `chrisfls-stack:straight-answers`, in every reply to the user.
+- Always-push mode: `chrisfls-stack:keep-work-pushed`, whenever you change files in a Git repository.
+- Draft-first mode: `chrisfls-stack:ask-before-notifying`, whenever you draft or send a message to people, or take an action that notifies them.
+- Plain replies: write replies to the user without the AI writing patterns that `chrisfls-stack:unslop` lists, with no separate correcting pass.
 
-When the user turns one of the four modes off or back on, read its mode skill, such as `chrisfls-stack:draft-first-mode`, and follow it. That changes only that mode. Plain replies change only with this skill.
-
-When the conversation is summarized, say in the summary which parts are on, and after a summary, keep each as it says.
+The user can turn each of the four modes off or on alone, through its mode skill, such as `chrisfls-stack:draft-first-mode`. Plain replies change only with this skill. Say in each summary of the conversation which parts are on, and keep them so after it.

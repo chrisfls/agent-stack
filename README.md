@@ -141,6 +141,7 @@ Each name links to the skill's instructions.
 | ✨ [`unslop`](skills/hard-unslop/unslop/SKILL.md) | Cut AI tells from any writing. |
 | ✨ [`hard-unslop`](skills/hard-unslop/SKILL.md) | Run `unslop`, and also correct every pattern in `ai-writing-patterns`. |
 | [`straight-answers`](skills/straight-answers-mode/straight-answers/SKILL.md) | Lead each reply with the answer, the outcome or the decision needed. |
+| [`tldr-digest`](skills/tldr-mode/tldr-digest/SKILL.md) | End a long reply with a short digest, and ask open questions in a set format. |
 | [`know-your-audience`](skills/know-your-audience/SKILL.md) | Shape text for its reader and destination, such as a commit message, pull request or doc. |
 | [`ai-writing-patterns`](skills/hard-unslop/ai-writing-patterns/SKILL.md) | List the patterns that make text read as machine-written, and when each one is fine. |
 
@@ -153,7 +154,7 @@ Each name links to the skill's instructions.
 | --- | --- |
 | ✨ [`autonomous-mode`](skills/autonomous-mode/SKILL.md) | Let the agent finish a task without you. It asks an agent instead of you, sends no messages, and postpones each step that needs your approval to the end, where it asks you. |
 | ✨ [`hurry-mode`](skills/hurry-mode/SKILL.md) | Skip the slow checks that a later step still catches. |
-| ✨ [`tldr-mode`](skills/tldr-mode/SKILL.md) | End long replies with a short digest. |
+| ✨ [`tldr-mode`](skills/tldr-mode/SKILL.md) | Follow `tldr-digest` for every long reply. |
 | ✨ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
 | ✨ [`draft-first-mode`](skills/draft-first-mode/SKILL.md) | Follow `ask-before-notifying` for every message and notification. |
 | ✨ [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) | Follow `straight-answers` for every reply. |
