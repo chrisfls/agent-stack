@@ -1,11 +1,7 @@
 ---
 name: correct
 description: Use when the user corrects an agent for a mistake that the agent stack should have prevented, or asks to find the mistakes agents keep repeating.
-disable-model-invocation: true
-metadata:
-  owner: engineering
-  index: engineering
-  index-trigger: when the user corrects a mistake the stack should have prevented
+user-invocable: false
 ---
 
 <!-- Adapted from pstack's correct skill, by poteto, MIT licensed: see LICENSE and research/correct.md. -->

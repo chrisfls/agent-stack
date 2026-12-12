@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when measuring performance, or before reporting a speedup or a regression; checking what a change could break outside its diff; the user corrects a mistake the stack should have prevented; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes, or the user asks to restack; continuing or restarting earlier work; taking a change to a pushed branch or pull request; the user states a preference that should last; two attempts based on the same idea have failed; writing, changing or keeping a test; or asked why code or a design was built the way it is.
+description: Use when measuring performance, or before reporting a speedup or a regression; checking what a change could break outside its diff; reviewing code, or judging or reporting review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes, or the user asks to restack; continuing or restarting earlier work; taking a change to a pushed branch or pull request; the user states a preference that should last; two attempts based on the same idea have failed; writing, changing or keeping a test; or asked why code or a design was built the way it is.
 user-invocable: false
 ---
 
@@ -12,7 +12,6 @@ When one of these situations comes up, read its skill and follow it.
 
 - `agent-stack:benchmarking`: Use when measuring performance, or before reporting a speedup or a regression.
 - `agent-stack:blast-radius`: Use when checking what a change could break outside its diff, such as before shipping a risky change or reviewing a small diff you don't trust.
-- `agent-stack:correct`: Use when the user corrects an agent for a mistake that the agent stack should have prevented, or asks to find the mistakes agents keep repeating.
 - `agent-stack:no-false-alarms`: Use when reviewing code, a diff, a design or a pull request, when judging someone else's review finding, or when stating that a review found nothing.
 - `agent-stack:no-gold-plating`: Use when writing or changing code.
 - `agent-stack:no-guesswork`: Use when a test fails, a bug is reported, or code behaves unexpectedly.
