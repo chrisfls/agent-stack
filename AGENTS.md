@@ -7,7 +7,7 @@ This repository is a plugin that installs a set of skills, and the few pieces th
 This repository is meant to be public.
 
 - Never add names, URLs, repositories, people, processes or data that belong to an employer, client or product. Write skills in general terms, such as "the team's issue tracker".
-- Never name a plugin that builds on this one, or say what one holds.
+- Never reveal a specific plugin that builds on this one: not its name, what it holds, or that it exists. Saying who maintains this repository is fine.
 - In commit messages and files here, call the person who asked for or decided something "the maintainer", never by name, and leave out their personal settings and preferences.
 - Before each commit here, read the staged diff, `git diff --cached`, and the commit message for anything these rules forbid.
 
