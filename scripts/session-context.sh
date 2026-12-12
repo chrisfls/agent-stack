@@ -22,7 +22,7 @@ TEXT
   else
     # A skill may sit at any depth under skills/, in the folder of the skill that owns it.
     cat <<TEXT
-\`[[skill:<name>]]\` in a skill, or a hidden skill \`$plugin:<name>\`, means: read the \`SKILL.md\` in the folder named \`<name>\` under \`$root/skills/\`, which may be nested, and follow it. Never use the Skill tool for it. Give a subagent that needs one its path.
+\`[[skill:<name>]]\` in a skill, or \`$plugin:<name>\`, names a hidden skill of whichever plugin has it. For $plugin, read \`$root/skills/**/<name>/SKILL.md\` and follow it. Never use the Skill tool for it. Give a subagent that needs one its path.
 TEXT
   fi
 fi
