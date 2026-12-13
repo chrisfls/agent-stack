@@ -1,0 +1,6 @@
+# Repositories that vendor this one
+
+A repository that vendors this plugin as a submodule, such as an add-on, keeps two things in step with it. Redo each after changing its source here, and after each update of the submodule there.
+
+- The adapter: `scripts/install-adapter.sh <add-on root>` copies it unchanged. After changing `index.ts`, `amp/index.ts`, `hooks/hooks.json`, `scripts/skills.sh` or `scripts/session-context.sh`, rerun it in each add-on. `--check` reports copies that are out of date.
+- The repository skills: `scripts/link-repository-skills.sh <repository root> <submodule path>` links each of them from that repository's `.agents/skills/`, because neither harness reliably finds skills inside a submodule, and then links every entry of `.agents/skills/` from `.claude/skills/`. Both harnesses follow symlinked skill folders, through more than one link. Run it against the submodule the repository vendors directly, whose own links already cover what that one vendors. `--check` reports links that are missing or broken.
