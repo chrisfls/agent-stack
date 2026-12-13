@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a change; two attempts at one idea failed; writing, changing or keeping a test; or asked why code or a design is built as it is.
+description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a change; two attempts at one idea failed; writing, changing or keeping a test; or asked for the history behind code or a design, such as what led to a past decision and who made it.
 user-invocable: false
 ---
 
@@ -20,4 +20,4 @@ When one of these situations comes up, read its skill and follow it.
 - [[skill:ship-slice]]: Use when taking a change from the request to a pushed branch, or to a pull request with the `pr` flag, or when correcting the writing that a branch or its pull request adds.
 - [[skill:stop-digging]]: Use when two attempts based on the same idea have failed.
 - [[skill:test-behavior]]: Use when writing, changing or keeping a test.
-- [[skill:why]]: Use when asked why code or a design is built as it is.
+- [[skill:why]]: Use when asked for the history behind code or a design, such as what led to a past decision and who made it.
