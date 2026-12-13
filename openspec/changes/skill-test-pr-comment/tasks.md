@@ -17,4 +17,4 @@ The tests of this change: `evals/skill-tests/20261213T0929Z.md` and `evals/propo
 ## 3. Tests
 
 - [x] 3.1 Run this change's tests and commit `evals.jsonl`
-- [ ] 3.2 Post this pull request's comment with `skill-test.sh comment`
+- [x] 3.2 Post this pull request's comment with `skill-test.sh comment`
