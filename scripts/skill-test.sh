@@ -27,6 +27,9 @@
 #     is refused.
 # new: creates evals/<SKILL>/<UTC timestamp now>-<SLUG>/ with a stub prompt.md and graders/stub.md. A case
 #   that still holds a stub is refused, so write both before the run.
+# Repository skills: new and change also take a skill of .agents/skills/<SKILL>/, which the plugin does not
+#   ship. For such a case, change copies every repository skill into the temporary copy's skills/, so that
+#   the run loads them as skills of the plugin, beside its own. A name both places use is refused.
 # comment: builds the comment for every case that the range added or changed, trigger and skip cases
 #   included when their history.jsonl changed, from the committed history.jsonl files. With PR, the range
 #   is origin/<base>..HEAD of that pull request, HEAD must be its pushed head, and the comment is posted
@@ -185,7 +188,8 @@ if [[ "$mode_cmd" == new ]]; then
   ((${#args[@]} == 2)) || die "usage: skill-test.sh new SKILL SLUG"
   skill="${args[0]}" slug="${args[1]}"
   [[ "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || die "a slug is lowercase words joined by hyphens, such as wait-between-rounds"
-  [[ -n "$(find "$root/skills" -path "*/$skill/SKILL.md" 2>/dev/null | head -1)" ]] || die "no skill named $skill under $root/skills"
+  [[ -n "$(find "$root/skills" -path "*/$skill/SKILL.md" 2>/dev/null | head -1)" || -f "$root/.agents/skills/$skill/SKILL.md" ]] ||
+    die "no skill named $skill under $root/skills or $root/.agents/skills"
   for d in "$root/evals/$skill"/*/; do
     [[ -d "$d" ]] || continue
     n="$(basename "$d")"
@@ -360,6 +364,15 @@ fi
 
 # change
 s="$(basename "$(dirname "$case_dir")")"
+if [[ -z "$(find "$root/skills" -path "*/$s/SKILL.md" 2>/dev/null | head -1)" && -f "$root/.agents/skills/$s/SKILL.md" ]]; then
+  # A repository skill: the plugin loads only skills/, so stage every repository skill there.
+  for d in "$root"/.agents/skills/*/; do
+    [[ -f "$d/SKILL.md" ]] || continue
+    n="$(basename "$d")"
+    [[ -z "$(find "$work/plugin/skills" -path "*/$n/SKILL.md" | head -1)" ]] || die "the plugin already has a skill named $n"
+    rsync -a "$d" "$work/plugin/skills/$n/"
+  done
+fi
 slug="$(basename "$case_dir")"
 ! prompt_names_skill "$case_dir/prompt.md" "$s" || die "$case_dir/prompt.md names the skill; write a typical request"
 staged="$(stage_case "$case_dir" "$s" "$slug")"

@@ -13,6 +13,7 @@ Rules:
 - The recorded history is the baseline, compared by lines with the same model and effort. Never rerun the base.
 - A case with no earlier run is new, and the feature rule gates it.
 - With 6 runs, 6 to 5 is likely noise. Rerun an improvement once, and the better run counts. A third run on one commit is refused.
+- A repository skill, in `.agents/skills/`, takes change cases too. `change` copies every repository skill into the run's plugin, because the plugin loads only `skills/`. `check-skill-tests.sh` checks only `skills/`, so review confirms that such a change has its case.
 
 ## The comment
 
