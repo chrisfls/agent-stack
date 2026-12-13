@@ -1,4 +1,0 @@
-{"date":"2026-12-12","sha":"84f618a","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.00735419,"ref":"master","mode":"trigger"}
-{"date":"2026-12-12","sha":"c24c9a3+dirty","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.007404890000000001,"ref":"master","mode":"trigger"}
-{"date":"2026-12-13","sha":"0c4f088","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.00474875,"ref":"master","mode":"trigger"}
-{"date":"2026-12-13","sha":"0c4f088","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.00486605,"ref":"master","mode":"trigger"}

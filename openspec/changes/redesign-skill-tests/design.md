@@ -99,7 +99,11 @@ pattern: '"skill":"<plugin>:<skill>"|"filePath":"[^"]*/<skill>/SKILL\.md"'
 ---
 ```
 
-It must match for a trigger, behavior or change case, and must not match for a skip case. A skip case matches the Read's input, `"file_path"`, so that a failed attempt to load still counts as a load. `"filePath"` appears in the trace only for a Read that succeeded. The docs do not show the trace's key for a Skill call, so the first full run confirms the pattern on real traces. The grader replaces today's hand-written "skill loaded" graders.
+It must match for a trigger, behavior or change case, and must not match for a skip case. A skip case matches the Read's input, `"file_path"`, so that a failed attempt to load still counts as a load. `"filePath"` appears in the trace only for a Read that succeeded. Real traces confirmed both routes before the first full run: a Skill call shows as `"skill":"chrisfls-stack:correct"`, and a Read of a hidden skill as `"file_path"` in the call and `"filePath"` in its result, with quotes unescaped. The grader replaces today's hand-written "skill loaded" graders.
+
+A case whose prompt starts with the skill's own command, such as `/chrisfls-stack:babysit 42`, gets no `loaded` grader. The command loads the skill without a Skill call or a Read, and the trace does not record it, so the grader could never match. The first full run found this on the babysit behavior case.
+
+A run passes when every grader passes. A run that its `max_turns` stopped counts as finished, since the graders already scored its trace, and any other error fails it. Today a trigger run that loaded the skill and then ran out of turns counts as a failure.
 
 ## The log
 
@@ -122,7 +126,7 @@ skill-test.sh check  [RANGE] [--root DIR]
 skill-test.sh matrix [--root DIR]... [--at DATE] [--skill NAME]
 ```
 
-- `run` with skill names, or none for all, runs persistent cases. It defaults to Haiku at low effort. It builds the temporary copy as today, with no `vendor/`, no manifest dependencies, and the layer's repository skills copied into `skills/`. It sets the model with `--model` and the effort with `CLAUDE_CODE_EFFORT_LEVEL`, and lets `claude plugin eval` pick a results folder, so two runs in the same second never collide. It prints each case with the previous result on the same model beside it, and exits 1 when a case fails. An empty selection is an error.
+- `run` with skill names, or none for all, runs persistent cases. It defaults to Haiku at low effort. It builds the temporary copy as today, with no `vendor/`, no manifest dependencies, and the layer's repository skills copied into `skills/`. It sets the model with `--model` and the effort with `CLAUDE_CODE_EFFORT_LEVEL`, and writes each run's results to a new folder under `evals/results/`, made with `mktemp`, so two runs in the same second never collide. Git ignores that folder. It prints each case with the previous result on the same model beside it, and exits 1 when a case fails. An empty selection is an error.
 - `run` with a change test runs it 6 times on Haiku at low effort on the working tree. For `kind: fix` it also runs the same test file against the skill as it is at the merge base with the default branch, and prints both results. It refuses a model or effort option, and refuses a test that has landed.
 - `check` starts no model. `check-sync.sh` calls it in place of `check-skill-tests.sh`, one changed line.
 - `matrix` prints a Markdown table from the logs it is given, one row per skill and one column per model and effort seen. A cell shows the persistent cases that passed out of the cases in the skill's file, from each case's latest run on that model, with the date and the failing cases by name. "old" marks a result whose hash is no longer current. `--at DATE` reads only lines up to that date. Change tests are not in the table.
@@ -188,11 +192,13 @@ A one-off script converts each layer's cases and is deleted in the same commit t
 - Each `history.jsonl` line becomes a `log.jsonl` line with `hash: null`, so old results show as "old" and never satisfy the check.
 - A round trip builds the temporary copy without running it and compares its case folders with the old ones. Anything other than the expected differences stops the migration.
 
-## Open decisions
+## Decisions
 
-The maintainer decides each of these before implementation starts. Each recommendation comes from the research behind this change.
+The maintainer decided each of these before implementation started.
 
-1. `llm` graders. Today only code graders are allowed. Recommendation: allow them in behavior cases and change tests only, at most one per test, written as PASS and FAIL conditions, with the judge pinned to Haiku with `--judge-model haiku` on every run, so that no model in a matrix column judges itself. The `loaded` grader stays a code grader, so no test depends on the judge alone. Trigger and skip cases stay code-only, because the trace answers them exactly. After the first matrix, go back to regexes if the judge disagrees with a manual reading in more than 1 case in 10. A judge adds about one Haiku run's cost to each run, unmeasured until `judge_cost` lands in the log.
-2. A pre-push hook. Recommendation: no hook. `check-sync.sh` already runs before every final reply, in every layer and on every checkout, with no install step. A hook through `core.hooksPath` would have to be set up in each repository on each checkout and would replace any hooks already there. Add one only if a failing check gets pushed anyway.
-3. Open pull request #20. Recommendation: merge only its `session-context.sh` part and close the rest. Its trace regex moves into the `loaded` grader, and its results-folder fix is no longer needed once `claude plugin eval` picks the folder.
-4. Cost and cadence. Recommendation: the numbers and cadence under "Costs and cadence" above. Run one skill on Sonnet before trusting the Sonnet figures.
+1. `llm` graders are allowed in behavior cases and change tests only, at most one per test, written as PASS and FAIL conditions. Every run pins the judge with `--judge-model haiku`, so that no model in a matrix column judges itself. The `loaded` grader stays a code grader, so no test depends on the judge alone. Trigger and skip cases stay code-only, because the trace answers them exactly.
+2. No pre-push hook. `check-sync.sh` is the only gate.
+3. Change tests run 6 times and pass at 4, and a fix must also beat the base. Persistent tests run 3 times and pass at 2.
+4. Whether to copy a change test into the persistent file is the agent's call, as "Two kinds of test" says.
+5. Pull request #20 stays as it is. The new `skill-test.sh` replaces its `skill-test.sh` part.
+6. Cost and cadence are as "Costs and cadence" above says, with no scheduled job.
