@@ -36,4 +36,4 @@ An add-on that vendors this plugin keeps its own `openspec/`. Its spec of a capa
 
 - Read `.github/pull_request_template.md`, fill in every section, then apply `hard-unslop` to the body.
 - Link the change folder on the pull request's branch, or say why there is none.
-- Skill-test results go in the comment from `scripts/skill-test.sh comment`, never in the body.
+- A pull request carries no skill-test results. The change's `tasks.md` lists its tests by path.

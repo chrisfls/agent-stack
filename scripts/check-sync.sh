@@ -5,7 +5,7 @@
 # their skills are within the size limit (see check-skill-size.sh), that their skills' frontmatter
 # parses in Amp (see check-frontmatter.sh), that a README's skill catalog lists exactly their
 # skills (see check-readme.sh), and that each skill changed in their unpushed commits has its test
-# recorded (see check-skill-tests.sh).
+# recorded (see skill-test.sh check).
 #
 # Usage: check-sync.sh [--fetch] [path]
 #   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
@@ -78,7 +78,7 @@ check() {
   if ((fetch)) && ! timeout 20 git -C "$dir" fetch -q "${upstream%%/*}" 2>/dev/null; then
     echo "$path: warning: could not fetch ${upstream%%/*}; checked against the last fetch"
   fi
-  if [[ -d "$dir/skills" ]] && ! skilltests="$("$here/check-skill-tests.sh" '@{u}..HEAD' --root "$dir" 2>&1)"; then
+  if [[ -d "$dir/skills" ]] && ! skilltests="$("$here/skill-test.sh" check '@{u}..HEAD' --root "$dir" 2>&1)"; then
     report "$path" "$skilltests"
   fi
 

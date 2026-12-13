@@ -1,6 +1,5 @@
 <!--
 Write for someone who reads for 30 seconds. Use plain words and short sentences, and delete these comments.
-Skill-test results go in the comment from scripts/skill-test.sh, never in this body.
 -->
 
 <!-- One or two sentences: what this changes, and for whom. -->
