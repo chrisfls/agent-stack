@@ -1,3 +1,4 @@
 {"date":"2026-12-13","sha":"e7b9ec3","model":"haiku","effort":"low","passes":6,"runs":6,"cost":0.013854150000000003,"ref":"babysit","mode":"feature"}
 {"date":"2026-12-13","sha":"1f7bdf2","model":"haiku","effort":"low","passes":0,"runs":6,"cost":0.0110579,"ref":"babysit","mode":"feature"}
 {"date":"2026-12-13","sha":"604177a","model":"haiku","effort":"low","passes":6,"runs":6,"cost":0.017920860000000004,"ref":"babysit","mode":"feature"}
+{"date":"2026-12-13","sha":"c3ca529","model":"haiku","effort":"low","passes":6,"runs":6,"cost":0.01715556,"ref":"babysit","mode":"feature"}
