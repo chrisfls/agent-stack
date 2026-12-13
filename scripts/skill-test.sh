@@ -13,12 +13,13 @@
 #   evals/<skill>.md, the persistent test of a skill. "## trigger" or "## trigger: <slug>" is a request the
 #     skill should load for, "## skip" or "## skip: <slug>" a nearby request it should not load for, and
 #     "## behavior: <slug>" a request followed by "### Passes when" and its graders. An optional frontmatter
-#     at the top sets max_turns, tools and disallowed_tools for the behavior cases. A trigger or skip prompt
-#     without frontmatter of its own runs with at most 6 turns and only Read, Glob, Grep and Skill.
+#     at the top sets max_turns, tools and disallowed_tools for the behavior cases, and fixture: none for
+#     every case. A trigger or skip prompt without frontmatter of its own runs with at most 6 turns and only
+#     Read, Glob, Grep and Skill.
 #   evals/<skill>/<YYYYMMDDTHHMMZ>.md, the test of one change, named by the UTC time it was written, with
 #     seconds, YYYYMMDDTHHMMSSZ, when two tests of a skill fall in one minute. Its frontmatter has kind
 #     (feature or fix), change, the OpenSpec change or none, and optionally expect: skip, for a change after
-#     which the skill must not load for the prompt, max_turns, tools and disallowed_tools. Then a "# title",
+#     which the skill must not load for the prompt, max_turns, tools, disallowed_tools and fixture. Then a "# title",
 #     the prompt, and "## Passes when" with its graders.
 #   A behavior case or a change test runs with at most 10 turns, the tools Read, Glob, Grep and Skill, and
 #   never Bash, unless its frontmatter says otherwise. Each grader is one "- " line:
@@ -31,6 +32,9 @@
 #   where it must not, and a case that expects a load and whose prompt starts with the skill's own command,
 #   /<plugin>:<skill>, gets none. A run passes when every grader passes; a run its max_turns stopped counts
 #   as finished, and any other error fails it.
+#   Every case starts in the fixture repository: evals/fixtures/repo.sh of this plugin, next to this script,
+#   builds a made-up app with a Git history in the run's folder, as its header says. A test whose frontmatter
+#   says fixture: none, such as one about this plugin itself, starts in an empty folder instead.
 #
 # run with skill names, or none for every evals/<skill>.md, runs persistent cases, by default on haiku at low
 #   effort, 3 times each, and passes a case at 2 of 3 runs. It prints each case beside the previous result on
@@ -43,7 +47,7 @@
 #   as 2026-12-13T04:22:31Z; older lines hold only the day, and every reader takes both. A line's hash covers
 #   the skill's folder and the test file, by Git blob id, so the same files give the same hash from the
 #   working tree or from a commit. Where several lines match, the latest by date wins.
-# check starts no model. For every test file at the end of RANGE it checks names, headings, graders, that
+# check starts no model. For every test file at the end of RANGE, outside evals/fixtures/, it checks names, headings, graders, that
 #   no prompt names its skill, and that a change: other than none names a folder of openspec/changes/, active
 #   or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
 #   "Skill-test: skip (<reason>)", it needs a trigger and a skip case, except for a skill only the user can
@@ -55,8 +59,8 @@
 #   per model and effort, from each case's latest line. "old" marks a result whose hash is no longer current.
 #   --at reads only lines up to a day, YYYY-MM-DD, that day included, or up to a UTC time, YYYY-MM-DDTHH:MM:SSZ.
 #
-# Every run goes through `claude plugin eval --no-publish`, with no baseline arm and the judge pinned to
-# haiku, in a temporary copy of the layer: no vendor/, no manifest dependencies, and the repository skills of
+# Every run goes through `claude plugin eval --no-publish --scaffold`, with no baseline arm and the judge
+# pinned to haiku, in a temporary copy of the layer: no vendor/, no manifest dependencies, and the repository skills of
 # .agents/skills/ copied into skills/. Results go to <root>/evals/results/, which Git ignores. Exit 2 means
 # the call or a test file is wrong.
 #
@@ -235,9 +239,10 @@ split_test() {
       else if (k == "tools" || k == "disallowed_tools") {
         if (v !~ /^\[.*\]$/) err(k ": takes a list, such as [Read, Grep]"); else if (k == "tools") tools = v; else notools = v
       }
+      else if (k == "fixture") { if (v != "none") err("fixture: takes only none, for a test that starts in an empty folder") }
       else if (mode == "change" && k ~ /^(kind|change|expect)$/) { }
       else if (mode == "change" && k == "skill") err("drop skill: from the frontmatter; the folder evals/<skill>/ names the skill")
-      else if (k != "") err("the frontmatter has no key " k ":" (mode == "change" ? "; it takes kind, change, expect, max_turns, tools and disallowed_tools" : "; it takes max_turns, tools and disallowed_tools, for the behavior cases"))
+      else if (k != "") err("the frontmatter has no key " k ":" (mode == "change" ? "; it takes kind, change, expect, max_turns, tools, disallowed_tools and fixture" : "; it takes max_turns, tools and disallowed_tools, for the behavior cases, and fixture"))
       next
     }
     # A change test: a # title, the prompt, then ## Passes when.
@@ -454,7 +459,7 @@ if [[ "$cmd" == check ]]; then
     [[ -e "$f" ]] || continue
     s="$(basename "$(dirname "$f")")" n="$(basename "$f")" rel="evals/$s/$n"
     if [[ "$s" == changes ]]; then problem "$rel: evals/changes/ is the old place; move it to evals/<skill>/<timestamp>.md in the format of the skill-tests skill"; continue; fi
-    [[ "$s" != results ]] || continue
+    [[ "$s" != results && "$s" != fixtures ]] || continue
     if ! [[ "$n" =~ $change_re ]]; then problem "$rel: a change test is named <YYYYMMDDTHHMMZ>.md, from date -u +%Y%m%dT%H%MZ, or with seconds when two fall in one minute"; continue; fi
     if ! has_skill "$s"; then problem "$rel: no skill named $s in skills/ or .agents/skills/"; continue; fi
     k="$(frontmatter "$f" kind)" e="$(frontmatter "$f" expect)" ch="$(frontmatter "$f" change)"
@@ -619,8 +624,19 @@ write_loaded() { # case-dir skill kind, where kind skip means the skill must not
   } >"$1/graders/loaded.md"
 }
 
+# The fixture: a copy of evals/fixtures/ that every case's scaffold builds its repository from.
+fixture_src="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/evals/fixtures"
+[[ -x "$fixture_src/repo.sh" ]] || die "no fixture: $fixture_src/repo.sh is missing or not executable"
+rsync -a "$fixture_src/" "$work/fixture/"
+
+write_scaffold() { # case-dir name: a case.yaml whose scaffold builds the fixture repository in the run's folder
+  printf 'schema_version: "1.1"\nname: %s\ncontext:\n  scaffold_script: scaffold.sh\n' "$2" >"$1/case.yaml"
+  printf '#!/usr/bin/env bash\nexec bash %q %q\n' "$work/fixture/repo.sh" "$work/fixture" >"$1/scaffold.sh"
+  chmod +x "$1/scaffold.sh"
+}
+
 stage() { # skill test-file mode plugin-dir -> prints "skill<TAB>case<TAB>kind" for each case staged
-  local s="$1" f="$2" mode="$3" dest="$4/evals/$1" list lint c k lk first
+  local s="$1" f="$2" mode="$3" dest="$4/evals/$1" list lint c k lk first fx
   list="$(split_test "$f" "$dest" "$mode")"
   if grep -q $'^error\t' <<<"$list"; then
     grep $'^error\t' <<<"$list" | cut -f2- | sed "s#^#${f#"$root"/}: #" >&2
@@ -628,6 +644,7 @@ stage() { # skill test-file mode plugin-dir -> prints "skill<TAB>case<TAB>kind" 
   fi
   lint="$(lint_cases "$dest" "$s" <<<"$list")"
   [[ -z "$lint" ]] || { sed "s#^#${f#"$root"/}: #" <<<"$lint" >&2; die "fix the test file first"; }
+  fx="$(frontmatter "$f" fixture)"
   while IFS=$'\t' read -r c k; do
     [[ -n "$c" ]] || continue
     if [[ -n "$kind" && "$k" != "$kind" ]]; then rm -rf "${dest:?}/$c"; continue; fi
@@ -642,6 +659,7 @@ stage() { # skill test-file mode plugin-dir -> prints "skill<TAB>case<TAB>kind" 
       { printf -- '---\nmax_turns: 6\nallowed_tools: [Read, Glob, Grep, Skill]\ndisallowed_tools: [Bash]\n---\n'; cat "$dest/$c/prompt.md"; } >"$dest/$c/prompt.new"
       mv "$dest/$c/prompt.new" "$dest/$c/prompt.md"
     fi
+    [[ "$fx" == none ]] || write_scaffold "$dest/$c" "$s/$c"
     printf '%s\t%s\t%s\n' "$s" "$c" "$k"
   done <<<"$list"
 }
@@ -666,7 +684,7 @@ claude_eval() { # plugin-dir -> prints the result folder
   [[ -z "$max_cost" ]] || extra+=(--max-cost-usd "$max_cost")
   [[ "$keep" == false ]] || extra+=(--keep-temp)
   CLAUDE_CODE_EFFORT_LEVEL="$effort" claude plugin eval "$1" \
-    --model "$model" --runs "$runs" --concurrency "$jobs" --ablation none --no-publish --trust-plugin --threshold 0 \
+    --model "$model" --runs "$runs" --concurrency "$jobs" --ablation none --no-publish --trust-plugin --threshold 0 --scaffold \
     --judge-model haiku --allow-tools Bash Edit Write --disallow-tools Agent Task WebFetch WebSearch \
     --output-dir "$res/raw" --report "$res/report.html" --json "$res/result.json" ${extra[@]+"${extra[@]}"} >&2 || true
   [[ -f "$res/result.json" ]] || die "claude plugin eval wrote no result; see above"

@@ -1,3 +1,7 @@
+---
+fixture: none
+---
+
 # stack-principles
 
 ## trigger

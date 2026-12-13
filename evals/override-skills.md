@@ -1,3 +1,7 @@
+---
+fixture: none
+---
+
 # override-skills
 
 ## trigger
