@@ -4,8 +4,10 @@
 # An index skill routes the agent to the skills that join it. Its source is
 # templates/<name>/SKILL.md, and this script writes skills/<name>/SKILL.md from it,
 # replacing two placeholders:
-#   {{index}}     one line per skill that joins it: "- [[skill:<skill>]]: <description>" for a hidden
-#                 skill, or "- `<plugin>:<skill>`: <description>" for a listed one
+#   {{index}}     one line per skill that joins it: "- [[skill:<skill>]], at `<path>`: <description>" for a
+#                 hidden skill, or "- `<plugin>:<skill>`: <description>" for a listed one. <path> is the
+#                 hidden skill's SKILL.md from the index skill's folder, because Claude Code's Skill tool
+#                 refuses a hidden skill that is also a command, and agents then skip it
 #   {{triggers}}  each joining skill's trigger, without its leading "when" and final period,
 #                 joined with "; ", and with "or " before the last. Write "Use when {{triggers}}."
 #                 The trigger is the skill's "index-trigger:", or else its description after "Use".
@@ -97,7 +99,9 @@ for template in "$root"/templates/*/SKILL.md; do
       exit 2
     fi
     if grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$(frontmatter "$file")"; then
-      index+="- [[skill:$skill]]: $text"$'\n'
+      rel="${file#"$root/skills/"}" # the member's SKILL.md, from the index skill's folder
+      if [[ "$rel" == "$name/"* ]]; then rel="${rel#"$name/"}"; else rel="../$rel"; fi
+      index+="- [[skill:$skill]], at \`$rel\`: $text"$'\n'
     else
       index+="- \`$plugin:$skill\`: $text"$'\n'
     fi
