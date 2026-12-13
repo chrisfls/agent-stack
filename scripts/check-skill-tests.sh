@@ -10,6 +10,9 @@
 #
 # A changed skill passes when either:
 #   - every commit that changed it carries the trailer "Skill-test: exempt (rename)" or "(docs)", or
+#     "Skill-test: exempt (no trigger)", which counts only for a skill that no model can invoke and that
+#     joins no index: "disable-model-invocation: true" and no "metadata.index" in its frontmatter, and no
+#     row in vendor/index.tsv, as of the end of the range, or
 #   - the range adds, changes or gives a new history line to a case evals/<skill>/change-<slug>/, whose
 #     committed history.jsonl records a run that meets its mode's rule, or the committed history.jsonl
 #     files of the skill's trigger and skip cases record a passing triggers run, for a compression or
@@ -92,8 +95,23 @@ done
 [[ -s "$pairs" ]] || exit 0
 awk '!seen[$0]++' "$pairs" >"$pairs.uniq"
 
-is_exempt() { # commit
-  g log -1 --format='%(trailers:key=Skill-test,valueonly,unfold)' "$1" | grep -Eqi '^exempt \((rename|docs)\)[[:space:]]*$'
+# A skill with no trigger to test: only the user can invoke it, and no index lists it.
+no_trigger_skill() { # skill folder
+  g show "$end:$1/SKILL.md" 2>/dev/null | awk '
+    /^---[[:space:]]*$/ { if (++fence == 2) exit; next }
+    fence == 1 && /^disable-model-invocation:[[:space:]]*true[[:space:]]*$/ { hidden = 1 }
+    fence == 1 && /^metadata:[[:space:]]*$/ { meta = 1; next }
+    fence == 1 && meta && /^[^[:space:]]/ { meta = 0 }
+    fence == 1 && meta && $1 == "index:" { indexed = 1 }
+    END { exit !(hidden && !indexed) }' || return 1
+  ! g show "$end:vendor/index.tsv" 2>/dev/null | awk -F '\t' -v n="$(basename "$1")" '$1 !~ /^#/ && $1 == n { found = 1 } END { exit !found }'
+}
+
+is_exempt() { # commit skill folder
+  local trailers
+  trailers="$(g log -1 --format='%(trailers:key=Skill-test,valueonly,unfold)' "$1")"
+  grep -Eqi '^exempt \((rename|docs)\)[[:space:]]*$' <<<"$trailers" && return 0
+  grep -Eqi '^exempt \(no trigger\)[[:space:]]*$' <<<"$trailers" && no_trigger_skill "$2"
 }
 
 # A recorded commit counts when it is in the range and nothing under the given paths changed after it.
@@ -190,7 +208,7 @@ while IFS= read -r sd; do
 
   unexempt=""
   for c in $commits; do
-    is_exempt "$c" || unexempt="$unexempt $(g rev-parse --short "$c")"
+    is_exempt "$c" "$sd" || unexempt="$unexempt $(g rev-parse --short "$c")"
   done
   [[ -n "$unexempt" ]] || continue
 
@@ -249,7 +267,7 @@ while IFS= read -r sd; do
   [[ -z "$hard" ]] || while IFS= read -r line; do [[ -z "$line" ]] || fail "$name" "$line"; done <<<"$hard"
   if ((a1ok || a2ok)); then continue; fi
   if [[ -z "$cases" ]]; then
-    fail "$name" "changed in$unexempt with no test. Add evals/$name/change-<slug>/ and run skill-test.sh change, or for a compression or description change run skill-test.sh triggers ($a2note), or give each such commit the trailer Skill-test: exempt (rename) or (docs)"
+    fail "$name" "changed in$unexempt with no test. Add evals/$name/change-<slug>/ and run skill-test.sh change, or for a compression or description change run skill-test.sh triggers ($a2note), or give each such commit the trailer Skill-test: exempt (rename) or (docs), or (no trigger) for a skill that only the user can invoke and no index lists"
   else
     while IFS= read -r line; do [[ -z "$line" ]] || fail "$name" "$line"; done <<<"$cases_failed"
   fi

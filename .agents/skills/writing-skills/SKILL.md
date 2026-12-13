@@ -60,7 +60,7 @@ For names in general, load `chrisfls-stack:naming-things`. For skills:
   - An address the agent acts on is not a link to read: a service's host, an API endpoint, a form to open.
   - Never link Wikipedia, in any file.
 - Keep the sources of a skill, with their links, and the reasoning behind its rules, in the commit message that adds or changes it, not in a file of the repository. The skill keeps only what the agent needs, and a comment may name the source it adapts and its licence.
-- Change `skills/ai-writing-patterns` as the `update-writing-patterns` repository skill says.
+- Change `skills/hard-unslop/ai-writing-patterns` as the `update-writing-patterns` repository skill says.
 - Test a skill change, and a skill's triggering, as the `skill-tests` repository skill says.
 
 ## Index skills

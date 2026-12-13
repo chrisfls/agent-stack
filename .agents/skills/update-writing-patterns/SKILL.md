@@ -1,16 +1,16 @@
 ---
 name: update-writing-patterns
-description: Use when adding, changing or removing a pattern of skills/ai-writing-patterns, or when checking its sources for new patterns.
+description: Use when adding, changing or removing a pattern of skills/hard-unslop/ai-writing-patterns, or when checking its sources for new patterns.
 ---
 
 # Update writing patterns
 
-`skills/ai-writing-patterns` is a catalogue that this repository maintains, written in its own words from the sources in `sources.md`, next to this file.
+`skills/hard-unslop/ai-writing-patterns` is a catalogue that this repository maintains, written in its own words from the sources in `sources.md`, next to this file.
 
 - Add a pattern only after it shows up in real model output.
 - Before adding a pattern, look for one that covers it, and widen that one instead.
 - Give each pattern its own file, `references/patterns/<number>-<name>.md`, with its signs, its fix and when to keep it, so that agents load only the patterns they find.
-- Give each pattern one line in the Patterns list of `skills/ai-writing-patterns/SKILL.md`, with its number, which its file name starts with. Make that line specific enough to spot the pattern without opening the file.
+- Give each pattern one line in the Patterns list of `skills/hard-unslop/ai-writing-patterns/SKILL.md`, with its number, which its file name starts with. Make that line specific enough to spot the pattern without opening the file.
 - Keep a pattern's number. A removed pattern leaves a gap, and a new one takes the next number.
 - Remove a pattern when models stop producing it, or when its fixes keep damaging good text.
 - Never paste text from a source. Rewrite each idea, with new examples.

@@ -43,6 +43,7 @@ A pull request that changes a skill's behavior adds a small `change-<slug>` case
 ## Exemptions
 
 - A rename or a docs-only change carries the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)` in its commit message.
+- A skill that only the user can invoke and no index lists needs no trigger test. A commit that changes only such skills carries `Skill-test: exempt (no trigger)`. The skill has `disable-model-invocation: true`, no `metadata.index` and no row in `vendor/index.tsv`. A skill that joins an index, or that a model can invoke, never qualifies.
 - A compression or description change runs the skill's trigger pair as a regression check, which `history.jsonl` of the trigger and skip case records.
 
 ## Enforcement
@@ -51,7 +52,7 @@ A pull request that changes a skill's behavior adds a small `change-<slug>` case
 
 A changed skill passes when one of these holds:
 
-- Every commit that changed it has the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)`.
+- Every commit that changed it has the trailer `Skill-test: exempt (rename)` or `Skill-test: exempt (docs)`, or `Skill-test: exempt (no trigger)`, which counts only for a skill that meets the rule under Exemptions, as of the end of the range.
 - The range adds or changes a `change-<slug>` case of the skill, or gives an existing one a new `history.jsonl` line, as an improvement rerun does. The committed `history.jsonl` of the case has a run in the range that meets its mode's rule. A case with only older lines does not count. With a pull request body, that body also holds the case's `skill-test` block, with a verdict that is not `FAIL`.
 - A compression or description change: the committed `history.jsonl` of the trigger and the skip case each hold a passing run from `skill-test.sh triggers`.
 
