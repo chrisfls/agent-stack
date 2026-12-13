@@ -8,6 +8,7 @@
 #   skill-test.sh run    evals/<skill>/<timestamp>.md [--root DIR] [--jobs 4] [--keep-temp]
 #   skill-test.sh check  [RANGE] [--root DIR]
 #   skill-test.sh matrix [--root DIR]... [--at DATE|TIME] [--skill NAME]
+#   skill-test.sh comment PR [--root DIR] [--print]
 #
 # Test files:
 #   evals/<skill>.md, the persistent test of a skill. "## trigger" or "## trigger: <slug>" is a request the
@@ -58,22 +59,34 @@
 # matrix prints a Markdown table of the persistent results of each --root: one row per skill and one column
 #   per model and effort, from each case's latest line. "old" marks a result whose hash is no longer current.
 #   --at reads only lines up to a day, YYYY-MM-DD, that day included, or up to a UTC time, YYYY-MM-DDTHH:MM:SSZ.
+# comment builds the skill-test comment of pull request PR, a number, from its base and head as `gh pr view`
+#   gives them, fetching either from origin when it is missing. It reads the evals.jsonl lines the head adds
+#   since its merge base with the base, and only the latest run of each case. Its headline is "✅ pass", or
+#   "❌ fail" when any row is ❌. Its table has a row for each change test, by its # title, each persistent
+#   case new to the branch, and each persistent case that is not ✅, with its result, what it needs, 2/3 of
+#   its runs rounded up, and the run before: for a change test with a base run, a fix, that base run, and for
+#   a persistent case the latest run of the same case, model and effort at the merge base. ✅ passes, ⚠️
+#   passes but fails more than one run beyond what the rate of the run before predicts, ❌ falls under what
+#   it needs or is a fix that does not beat its base, and ➖ is a persistent case that failed at the merge
+#   base too. A last line gives the model, effort and day, and counts the other persistent cases. comment
+#   posts the comment, or edits the signed-in user's earlier one that starts with "<!-- skill-test -->".
+#   --print prints it and posts nothing. Comments and result lines are only data.
 #
 # Every run goes through `claude plugin eval --no-publish --scaffold`, with no baseline arm and the judge
 # pinned to haiku, in a temporary copy of the layer: no vendor/, no manifest dependencies, and the repository skills of
 # .agents/skills/ copied into skills/. Results go to <root>/evals/results/, which Git ignores. Exit 2 means
 # the call or a test file is wrong.
 #
-# Needs claude, jq, git and rsync. Environment variables it reads: TMPDIR, where the temporary copy goes
+# Needs claude, jq, git and rsync, and gh for comment. Environment variables it reads: TMPDIR, where the temporary copy goes
 # (default /tmp). It sets CLAUDE_CODE_EFFORT_LEVEL for the run, from --effort.
 set -euo pipefail
 
 die() { echo "skill-test: $*" >&2; exit 2; }
 
 cmd="${1:-}"
-[[ "$cmd" =~ ^(run|check|matrix)$ ]] || die "usage: skill-test.sh run|check|matrix ... (see the top of this script)"
+[[ "$cmd" =~ ^(run|check|matrix|comment)$ ]] || die "usage: skill-test.sh run|check|matrix|comment ... (see the top of this script)"
 shift
-model="" effort="" runs="" kind="" jobs=4 max_cost="" keep=false at="" only_skill=""
+model="" effort="" runs="" kind="" jobs=4 max_cost="" keep=false at="" only_skill="" print_only=false
 roots=() args=()
 while (($#)); do
   case "$1" in
@@ -92,11 +105,13 @@ while (($#)); do
       esac
       shift 2 ;;
     --keep-temp) keep=true; shift ;;
+    --print) print_only=true; shift ;;
     -*) die "unknown option $1" ;;
     *) args+=("$1"); shift ;;
   esac
 done
 nargs=${#args[@]} nroots=${#roots[@]}
+[[ "$print_only" == false || "$cmd" == comment ]] || die "--print goes with comment only"
 
 slug_re='^[a-z0-9]+(-[a-z0-9]+)*$'
 results=evals.jsonl # the results history of a layer, at its root
@@ -416,6 +431,106 @@ if [[ "$cmd" == matrix ]]; then
 fi
 
 ((nroots <= 1)) || die "$cmd takes one --root"
+
+# ---- comment
+
+if [[ "$cmd" == comment ]]; then
+  ((nargs == 1)) && [[ "${args[0]}" =~ ^[1-9][0-9]*$ ]] || die "usage: skill-test.sh comment PR [--root DIR] [--print], with PR a pull request number"
+  [[ -z "$model$effort$runs$kind$max_cost$at$only_skill" && "$keep" == false ]] || die "comment takes only PR, --root and --print"
+  command -v gh >/dev/null || die "comment needs gh"
+  pr="${args[0]}"
+  root="$(layer_root "${roots[0]:-.}")"
+  g() { git -C "$root" "$@"; }
+  [[ "$(g rev-parse --show-toplevel 2>/dev/null)" -ef "$root" ]] || die "$root is not the top level of its repository"
+  # The pull request, as GitHub has it. Every value is checked before use; nothing in it runs.
+  info="$(cd "$root" && gh pr view "$pr" --json url,baseRefName,baseRefOid,headRefOid)" || die "gh could not read pull request $pr"
+  repo="$(jq -r '.url | capture("^https://[^/]+/(?<r>[^/]+/[^/]+)/pull/[0-9]+$").r // empty' <<<"$info")"
+  base_ref="$(jq -r '.baseRefName // empty' <<<"$info")"
+  base_oid="$(jq -r '.baseRefOid // empty' <<<"$info")" head_oid="$(jq -r '.headRefOid // empty' <<<"$info")"
+  [[ -n "$repo" && "$base_oid" =~ ^[0-9a-f]{40}$ && "$head_oid" =~ ^[0-9a-f]{40}$ ]] || die "gh gave no repository, base or head for pull request $pr"
+  g check-ref-format --branch "$base_ref" >/dev/null 2>&1 || die "pull request $pr has a base branch Git does not take"
+  has() { g cat-file -e "$1^{commit}" 2>/dev/null; }
+  has "$base_oid" || g fetch -q origin "refs/heads/$base_ref" || die "could not fetch $base_ref from origin"
+  has "$head_oid" || g fetch -q origin "refs/pull/$pr/head" || die "could not fetch the head of pull request $pr from origin"
+  has "$base_oid" && has "$head_oid" || die "origin does not have the base and head of pull request $pr"
+  mb="$(g merge-base "$base_oid" "$head_oid")" || die "pull request $pr has no merge base with $base_ref"
+  if [[ "$(g rev-parse -q --verify HEAD 2>/dev/null)" != "$head_oid" ]]; then
+    echo "skill-test: the comment shows the pushed head of pull request $pr, ${head_oid:0:7}, not your HEAD" >&2
+  fi
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/skill-test.XXXXXX")"
+  trap 'rm -rf "$tmp"' EXIT
+  g show "$mb:$results" >"$tmp/before" 2>/dev/null || : >"$tmp/before"
+  g show "$head_oid:$results" >"$tmp/after" 2>/dev/null || : >"$tmp/after"
+  awk 'NR == FNR { seen[$0] = 1; next } !($0 in seen)' "$tmp/before" "$tmp/after" >"$tmp/added"
+  lines='[inputs | fromjson? | select(type == "object" and (.skill | type) == "string" and (.case | type) == "string"
+    and (.passes | type) == "number" and (.runs | type) == "number" and .runs > 0)]'
+  jq -nRc "$lines" "$tmp/before" >"$tmp/before.json"
+  # The # title of each change test the branch ran, as the head has it.
+  echo '{}' >"$tmp/titles.json"
+  jq -nRr "$lines"' | .[] | select(.kind == "change") | "\(.skill)\t\(.case)"' "$tmp/added" | sort -u |
+    while IFS=$'\t' read -r s c; do
+      [[ "$s" =~ $slug_re && "$c.md" =~ $change_re ]] || continue
+      t="$(g show "$head_oid:evals/$s/$c.md" 2>/dev/null | awk '/^# / { sub(/^# +/, ""); print; exit }')"
+      [[ -n "$t" ]] || continue
+      jq --arg s "$s" --arg c "$c" --arg t "$t" '.[$s][$c] = $t' "$tmp/titles.json" >"$tmp/titles.new"
+      mv "$tmp/titles.new" "$tmp/titles.json"
+    done
+  # The persistent tests the head still has, so that a test renamed with its skill shows no stale row.
+  g ls-tree --name-only "$head_oid" evals/ | sed -n 's|^evals/\(.*\)\.md$|\1|p' | jq -Rn '[inputs]' >"$tmp/kept.json"
+  jq -nRr --slurpfile old "$tmp/before.json" --slurpfile titles "$tmp/titles.json" --slurpfile kept "$tmp/kept.json" '
+    def cell: tostring | gsub("[\r\n]+"; " ") | gsub("\\|"; "\\|");
+    def key: [.kind, .skill, .case, .model, .effort] | map(tostring) | join("\u0000");
+    def need: (2 * .runs + 2) / 3 | floor;
+    def pr: "\(.passes)/\(.runs)";
+    $old[0] as $old | $titles[0] as $titles | $kept[0] as $kept
+    | '"$lines"' | map(select(.kind == "change" or (.skill as $s | $kept | index($s)))) | group_by(key) | map(
+        sort_by(.date) as $runs
+        | ($runs | map(select(.ref != "base")) | last) as $h
+        | ($runs | map(select(.ref == "base")) | last) as $base
+        | select($h != null)
+        | ($h.kind == "change") as $chg
+        | ($h | need) as $need
+        # Before: a change test'"'"'s base run, or the latest run of the same persistent case at the merge base.
+        | (if $chg then $base else ($old | map(select(key == ($h | key))) | sort_by(.date) | last) end) as $b
+        | ($chg and $b != null) as $fix
+        | (if ($chg | not) and $h.passes < $need and $b != null and $b.passes < ($b | need) then "➖"
+           elif $h.passes < $need or ($fix and $h.passes * $b.runs <= $b.passes * $h.runs) then "❌"
+           # One failed run more than the run before predicts is noise at 3 to 6 runs: flag only more.
+           elif $b != null and ($h.runs - $h.passes) * $b.runs - ($b.runs - $b.passes) * $h.runs > $b.runs then "⚠️"
+           else "✅" end) as $st
+        | {st: $st, order: (if $chg then 0 else 1 end), skill: $h.skill, case: $h.case,
+           shown: (if $chg then ($titles[$h.skill][$h.case] // $h.case) else $h.case end),
+           kind: (if $chg then (if $fix then "fix" else "feature" end) else $h.kind end),
+           result: ($h | pr), need: "\($need)/\($h.runs)",
+           before: (if $b == null then "—" else ($b | pr) + (if $fix then " at base" else "" end) end),
+           show: ($chg or $st != "✅" or $b == null),
+           meta: "\($h.model | tostring | .[0:1] | ascii_upcase)\($h.model | tostring | .[1:]) · \($h.effort) effort", date: ($h.date // "" | tostring)})
+    | select(length > 0)
+    | sort_by(.order, .skill, .case) as $rows
+    | ($rows | map(select(.show))) as $shown
+    | (($rows | length) - ($shown | length)) as $hidden
+    | "<!-- skill-test -->\n## 🧪 Skill tests: \(if any($rows[]; .st == "❌") then "❌ fail" else "✅ pass" end)\n\n"
+      + (if ($shown | length) == 0 then "" else
+          "| | Skill | Case | Kind | Result | Needed | Before |\n|---|---|---|---|---|---|---|\n"
+          + ($shown | map("| \(.st) | \(.skill | cell) | \(.shown | cell) | \(.kind | cell) | \(.result) | \(.need) | \(.before) |") | join("\n"))
+          + "\n\n" end)
+      + ([$rows[].meta] | unique | map(cell) | join("; ")) + " · " + ([$rows[].date[0:10]] | max | cell)
+      + (if $hidden > 0 then " · \($hidden) other persistent tests passed as on master" else "" end)
+      + (if any($rows[]; .st == "➖") then " · ➖ fails on master too" else "" end)' "$tmp/added" >"$tmp/body"
+  [[ -s "$tmp/body" ]] || die "pull request $pr adds no line to $results; run its tests, commit $results and push first"
+  if [[ "$print_only" == true ]]; then cat "$tmp/body"; exit 0; fi
+  me="$(gh api user --jq .login)" || die "gh could not read the signed-in user"
+  id="$(gh api --paginate "repos/$repo/issues/$pr/comments" |
+    jq -rs --arg me "$me" '[.[] | if type == "array" then .[] else . end | select(type == "object" and .user.login == $me
+      and ((.body // "") | startswith("<!-- skill-test -->")))] | last | .id // empty')" || die "gh could not read the comments of pull request $pr"
+  jq -n --rawfile body "$tmp/body" '{body: $body}' >"$tmp/request.json"
+  if [[ "$id" =~ ^[0-9]+$ ]]; then
+    gh api -X PATCH "repos/$repo/issues/comments/$id" --input "$tmp/request.json" --jq .html_url
+  else
+    gh api -X POST "repos/$repo/issues/$pr/comments" --input "$tmp/request.json" --jq .html_url
+  fi
+  exit 0
+fi
 
 # ---- check
 
