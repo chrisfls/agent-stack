@@ -16,7 +16,7 @@ description: Use when proposing a change to this repository, writing or archivin
    - `design.md`, only when a choice needs its reasons.
    - `specs/<capability>/spec.md`, the delta: `## ADDED Requirements`, `## MODIFIED Requirements` with each requirement's full new text, or `## REMOVED Requirements` with why. A new capability starts with `## Purpose`.
 3. Each requirement is `### Requirement: <name>`, says SHALL or MUST, and has at least one `#### Scenario:` of GIVEN, WHEN and THEN bullets.
-4. A change that alters no requirement, such as a typo fix, needs no folder.
+4. A change that alters no requirement, such as a typo fix, needs no folder. Its change tests say `change: none`.
 
 Specs grow with the changes that touch them. Never back-fill specs for behavior no change touches.
 
