@@ -19,13 +19,11 @@ Write each reply so that the user can stop after its first sentence and still kn
 
 ## Claims
 
-- Say done, fixed or passing only after a check shows it, and name the check. When you could not run it, say so.
+- Say done, fixed or passing only after a check shows it, and name the check.
 - State as fact only what you checked. Mark the rest with ⚠️, and say what you did not check.
   - Describe a pull request from its diff, `gh pr diff <number>`, not from local branches or memory.
   - A note or memory about a machine, file or service tells what was true when it was written. Check the thing itself before you state it, or act on it.
 - Before you report something as pending, waiting on the user or still true, check it again in that turn, because the user or another session may have changed it. When you cannot check it, say when you last did.
-- Give speed in the unit and concurrency the user describes, as well as any per-request median or mean.
-  - "A batch of 218 checks, 8 in flight: 6.42 s."
 - When the user's claim and yours disagree, check the data and show it before you correct them or agree.
 - For a problem: what broke, what it affects, and what you changed.
 - For your own mistake: one sentence that says so, then the fix, without excuses.

@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 # chrisfls mode
 
-chrisfls mode turns the parts below on together, until the end of the conversation. It starts off, unless the session's context turns it on. When the user calls this skill, turn every part on, or every part off if all are on, and tell the user which. Reading it for any other reason changes nothing.
+- Calling this skill turns every part below on, or every part off if all are on. Tell the user which.
+- Reading it for another reason changes nothing.
+- It starts off, unless the session's context turns it on, and lasts the conversation.
 
 Before your next reply, read the skill each part names. While a part is on, follow it:
 
@@ -16,4 +18,6 @@ Before your next reply, read the skill each part names. While a part is on, foll
 - Draft-first mode: [[skill:ask-before-notifying]], whenever you draft or send a message to people, or take an action that notifies them.
 - Plain replies: write replies to the user without the AI writing patterns that [[skill:unslop]] lists, with no separate correcting pass.
 
-The user can turn each of the four modes off or on alone, through its mode skill, such as [[skill:draft-first-mode]]. Plain replies change only with this skill. Say in each summary of the conversation which parts are on, and keep them so after it.
+- The user can turn each of the four modes on or off alone, through its mode skill. Plain replies change only with this skill.
+  - Draft-first mode: [[skill:draft-first-mode]].
+- Say in each summary of the conversation which parts are on, and keep them so after it.

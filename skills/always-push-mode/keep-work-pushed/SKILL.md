@@ -22,5 +22,6 @@ Treat every unpushed change as already lost.
 - Before deleting anything, follow `chrisfls-stack:safe-delete`.
 - Never commit secrets.
 - Before each commit and push, run the checks that [[skill:pre-commit-checks]] says.
-- Before your final reply, run `../../../scripts/check-sync.sh --fetch` from this skill's folder. Fix what your own changes caused, and name the rest in your reply, such as files that another session changed.
+- Before your final reply, run `<this skill's folder>/../../../scripts/check-sync.sh --fetch <repository root>`. Fix what your own changes caused, and name the rest in your reply.
+  - The rest: files that another session changed.
 - When a push fails, say so at the top of your reply, with the error.

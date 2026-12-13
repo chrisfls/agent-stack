@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 # Always-push mode
 
-Always-push mode treats every unpushed change as already lost. It starts off, unless the session's context or [[skill:chrisfls-mode]] turns it on, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. When the user calls this skill, turn it on when it is off, and off when it is on. Reading it for another reason changes nothing. Tell the user which it is now.
+Always-push mode treats every unpushed change as already lost.
 
-While it is on, read [[skill:keep-work-pushed]], and follow it whenever you change files in a Git repository.
+- Calling this skill turns it off when it is on, and on otherwise. Tell the user which.
+- Reading it for another reason changes nothing.
+- It starts off, unless the session's context or [[skill:chrisfls-mode]] turns it on, and lasts the conversation.
+- Say in any summary of the conversation whether it is on.
+- While it is on, read [[skill:keep-work-pushed]], and follow it whenever you change files in a Git repository.

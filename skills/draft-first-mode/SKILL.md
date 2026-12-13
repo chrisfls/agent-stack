@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 # Draft-first mode
 
-Draft-first mode sends nothing to people, and takes no action that notifies them, until the user approves it. It starts off, unless the session's context or [[skill:chrisfls-mode]] turns it on, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. When the user calls this skill, turn it on when it is off, and off when it is on. Reading it for another reason changes nothing. Tell the user which it is now.
+Draft-first mode sends nothing to people, and takes no action that notifies them, until the user approves it.
 
-While it is on, read [[skill:ask-before-notifying]], and follow it whenever you draft or send a message to people, or take an action that notifies them.
+- Calling this skill turns it off when it is on, and on otherwise. Tell the user which.
+- Reading it for another reason changes nothing.
+- It starts off, unless the session's context or [[skill:chrisfls-mode]] turns it on, and lasts the conversation.
+- Say in any summary of the conversation whether it is on.
+- While it is on, read [[skill:ask-before-notifying]], and follow it whenever you draft or send a message to people, or take an action that notifies them.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Autonomous mode
 
-Autonomous mode lets the agent finish a task without the user, and keeps it from harm that no later step can undo. It starts off, and lasts until the end of the conversation. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
+Autonomous mode lets the agent finish a task without the user, and keeps it from harm that no later step can undo. It starts off, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
 
 While it is on:
 
