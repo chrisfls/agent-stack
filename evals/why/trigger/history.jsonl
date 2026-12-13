@@ -1,2 +1,3 @@
 {"date":"2026-12-12","sha":"ee3ed25+dirty","model":"haiku","effort":"low","passes":2,"runs":3,"cost":0.01002952,"ref":"master","mode":"trigger"}
 {"date":"2026-12-12","sha":"2e70094","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.009247930000000001,"ref":"master","mode":"trigger"}
+{"date":"2026-12-13","sha":"65815d6","model":"haiku","effort":"low","passes":2,"runs":3,"cost":0.009617480000000001,"ref":"issue-7-index-member-by-path","mode":"trigger"}
