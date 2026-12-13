@@ -422,3 +422,7 @@
 {"date":"2026-12-13T20:15:16Z","kind":"trigger","skill":"naming-things","case":"trigger","model":"haiku","effort":"low","passes":2,"runs":5,"cost":0.0096,"seconds":39,"hash":"57537ce808fa","commit":"9f309b9","claude":"2.1.340"}
 {"date":"2026-12-13T20:16:01Z","kind":"trigger","skill":"naming-things","case":"trigger","model":"haiku","effort":"low","passes":1,"runs":5,"cost":0.0092,"seconds":39,"hash":"57537ce808fa","commit":"9f309b9","claude":"2.1.340"}
 {"date":"2026-12-13T20:16:40Z","kind":"trigger","skill":"naming-things","case":"trigger","model":"haiku","effort":"low","passes":7,"runs":10,"cost":0.0204,"seconds":111,"hash":"57537ce808fa","commit":"9f309b9","claude":"2.1.340"}
+{"date":"2026-12-13T20:39:21Z","kind":"trigger","skill":"testing","case":"trigger","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.0117,"seconds":40,"hash":"ad1a85bb87ca","commit":"2141f26","claude":"2.1.340"}
+{"date":"2026-12-13T20:39:21Z","kind":"skip","skill":"testing","case":"skip","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.0091,"seconds":32,"hash":"ad1a85bb87ca","commit":"2141f26","claude":"2.1.340"}
+{"date":"2026-12-13T20:39:21Z","kind":"trigger","skill":"engineering","case":"trigger","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.0109,"seconds":40,"hash":"79d6d1d5e858","commit":"2141f26","claude":"2.1.340"}
+{"date":"2026-12-13T20:39:21Z","kind":"skip","skill":"engineering","case":"skip","model":"haiku","effort":"low","passes":3,"runs":3,"cost":0.0056,"seconds":23,"hash":"79d6d1d5e858","commit":"2141f26","claude":"2.1.340"}

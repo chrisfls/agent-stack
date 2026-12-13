@@ -110,7 +110,7 @@ Each name links to the skill's instructions.
 | ✨ [`blast-radius`](skills/engineering/blast-radius/SKILL.md) | Find what a change could break outside its diff. |
 | [`no-gold-plating`](skills/engineering/no-gold-plating/SKILL.md) | Build the smallest change that solves the problem. |
 | [`no-guesswork`](skills/engineering/no-guesswork/SKILL.md) | Reproduce a failure and observe the system before fixing it. |
-| [`test-behavior`](skills/engineering/test-behavior/SKILL.md) | Test what users of a layer can observe through its public interface. |
+| [`testing`](skills/engineering/testing/SKILL.md) | Test what users of a layer can observe through its public interface. |
 | [`no-false-alarms`](skills/engineering/no-false-alarms/SKILL.md) | Report only the review findings that evidence shows. |
 | [`benchmarking`](skills/engineering/benchmarking/SKILL.md) | Measure before reporting a speedup or a regression. |
 
