@@ -1,27 +1,36 @@
 #!/usr/bin/env bash
 # Run, check and tabulate the skill tests of one layer: this plugin, or a plugin that vendors it, each
-# with its own evals/. The skill-tests repository skill says when to run what.
+# with its own evals/ and evals.jsonl. The skill-tests repository skill says when to run what.
 #
 # Usage:
 #   skill-test.sh run    [SKILL...] [--root DIR] [--model M] [--effort E] [--runs 3] [--kind trigger|skip|behavior]
 #                        [--jobs 4] [--max-cost USD] [--keep-temp]
-#   skill-test.sh run    evals/changes/<file>.md [--root DIR] [--jobs 4] [--keep-temp]
+#   skill-test.sh run    evals/<skill>/<timestamp>.md [--root DIR] [--jobs 4] [--keep-temp]
 #   skill-test.sh check  [RANGE] [--root DIR]
-#   skill-test.sh matrix [--root DIR]... [--at DATE] [--skill NAME]
+#   skill-test.sh matrix [--root DIR]... [--at DATE|TIME] [--skill NAME]
 #
 # Test files:
 #   evals/<skill>.md, the persistent test of a skill. "## trigger" or "## trigger: <slug>" is a request the
 #     skill should load for, "## skip" or "## skip: <slug>" a nearby request it should not load for, and
-#     "## behavior: <slug>" a request whose "### grader: <name>" sections grade what the skill makes the agent
-#     do. Every other line is content. A trigger or skip prompt without frontmatter runs with at most 6 turns
-#     and only Read, Glob, Grep and Skill.
-#   evals/changes/<YYYYMMDDTHHMMZ>-<slug>.md, the test of one change. Its frontmatter has skill, kind (feature
-#     or fix) and change, the OpenSpec change. It holds one "## prompt" and any "## grader: <name>".
-#   A prompt section is a native prompt.md of `claude plugin eval` and a grader section a native grader file,
-#   frontmatter included. Every case also gets a generated "loaded" grader, a regex over the trace that sees a
-#   Skill call for the skill or a Read of its SKILL.md. It must match, except in a skip case, and a case whose
-#   prompt starts with the skill's own command, /<plugin>:<skill>, gets none. A run passes when every grader
-#   passes; a run its max_turns stopped counts as finished, and any other error fails it.
+#     "## behavior: <slug>" a request followed by "### Passes when" and its graders. An optional frontmatter
+#     at the top sets max_turns, tools and disallowed_tools for the behavior cases. A trigger or skip prompt
+#     without frontmatter of its own runs with at most 6 turns and only Read, Glob, Grep and Skill.
+#   evals/<skill>/<YYYYMMDDTHHMMZ>.md, the test of one change, named by the UTC time it was written, with
+#     seconds, YYYYMMDDTHHMMSSZ, when two tests of a skill fall in one minute. Its frontmatter has kind
+#     (feature or fix), change, the OpenSpec change or none, and optionally expect: skip, for a change after
+#     which the skill must not load for the prompt, max_turns, tools and disallowed_tools. Then a "# title",
+#     the prompt, and "## Passes when" with its graders.
+#   A behavior case or a change test runs with at most 10 turns, the tools Read, Glob, Grep and Skill, and
+#   never Bash, unless its frontmatter says otherwise. Each grader is one "- " line:
+#     says: /regex/flags   the last message matches     trace: /regex/flags   the session trace matches
+#     reads: regex         a Read of a matching path    uses: Tool [regex]    a call of Tool, with matching input
+#     judge: question      a model answers yes; at most one per case
+#     not says: or not trace: passes when the regex does not match
+#   Every case also gets a generated "loaded" grader, a regex over the trace that sees a Skill call for the
+#   skill or a Read of its SKILL.md. It must match, except in a skip case or a change test with expect: skip,
+#   where it must not, and a case that expects a load and whose prompt starts with the skill's own command,
+#   /<plugin>:<skill>, gets none. A run passes when every grader passes; a run its max_turns stopped counts
+#   as finished, and any other error fails it.
 #
 # run with skill names, or none for every evals/<skill>.md, runs persistent cases, by default on haiku at low
 #   effort, 3 times each, and passes a case at 2 of 3 runs. It prints each case beside the previous result on
@@ -29,18 +38,22 @@
 # run with a change test runs it 6 times on haiku at low effort, on the working tree, and passes it at 4. For
 #   kind fix it also runs it against the skill as it is at the merge base with the default branch of origin,
 #   which the head must beat. It refuses a test that has landed: one the default branch of origin holds.
-# Both append one line per case to evals/log.jsonl, which Git merges by union (see .gitattributes). A line's
-#   hash covers the skill's folder and the test file, by Git blob id, so the same files give the same hash
-#   from the working tree or from a commit.
-# check starts no model. For every test file at the end of RANGE it checks names, headings, graders and that
-#   no prompt names its skill. For each skill whose folder changed in RANGE, unless every commit that changed
-#   it carries "Skill-test: skip (<reason>)", it needs a trigger and a skip case, except for a skill only the
-#   user can invoke that no index lists, and a change test that has not landed, names a change and has a
-#   passing log line with the current hash, with a beaten base for a fix. RANGE defaults to origin's default
+# Both append one line per case to evals.jsonl at the layer root, which Git merges by union (see
+#   .gitattributes). A change test's case is its timestamp. A line's "date" is the UTC time of the run, such
+#   as 2026-12-13T04:22:31Z; older lines hold only the day, and every reader takes both. A line's hash covers
+#   the skill's folder and the test file, by Git blob id, so the same files give the same hash from the
+#   working tree or from a commit. Where several lines match, the latest by date wins.
+# check starts no model. For every test file at the end of RANGE it checks names, headings, graders, that
+#   no prompt names its skill, and that a change: other than none names a folder of openspec/changes/, active
+#   or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
+#   "Skill-test: skip (<reason>)", it needs a trigger and a skip case, except for a skill only the user can
+#   invoke that no index lists, and a change test that has not landed, names a change and has a passing
+#   result line with the current hash, with a beaten base for a fix. It also flags evals/log.jsonl and
+#   evals/changes/, the old places of results and change tests. RANGE defaults to origin's default
 #   branch..HEAD. Prints one line per problem and exits 1 when there is any.
-# matrix prints a Markdown table of the persistent results in the log of each --root: one row per skill and
-#   one column per model and effort, from each case's latest line. "old" marks a result whose hash is no
-#   longer current. --at reads only lines dated up to DATE.
+# matrix prints a Markdown table of the persistent results of each --root: one row per skill and one column
+#   per model and effort, from each case's latest line. "old" marks a result whose hash is no longer current.
+#   --at reads only lines up to a day, YYYY-MM-DD, that day included, or up to a UTC time, YYYY-MM-DDTHH:MM:SSZ.
 #
 # Every run goes through `claude plugin eval --no-publish`, with no baseline arm and the judge pinned to
 # haiku, in a temporary copy of the layer: no vendor/, no manifest dependencies, and the repository skills of
@@ -82,7 +95,8 @@ done
 nargs=${#args[@]} nroots=${#roots[@]}
 
 slug_re='^[a-z0-9]+(-[a-z0-9]+)*$'
-change_re='^[0-9]{8}T[0-9]{4}Z-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+results=evals.jsonl # the results history of a layer, at its root
+change_re='^[0-9]{8}T[0-9]{4}([0-9]{2})?Z\.md$' # evals/<skill>/<this>, from date -u +%Y%m%dT%H%MZ
 
 # ---- Skills and hashes. Paths are relative to the layer root. A source is "-" for the working tree, or a commit.
 
@@ -161,76 +175,133 @@ prompt_names_skill() { # file name
 # ---- Test files.
 
 # split_test FILE OUT MODE: writes each case of a test file to OUT/<case>/prompt.md and OUT/<case>/graders/<name>.md,
-# and prints "case<TAB>kind" for each. MODE is persistent or change. Prints "error<TAB>message" for a problem.
+# in the native format of `claude plugin eval`, and prints "case<TAB>kind" for each. MODE is persistent or change.
+# Prints "error<TAB>message" for a problem.
 split_test() {
   awk -v out="$2" -v mode="$3" -v id="$(basename "$1" .md)" -v slugre="$slug_re" '
+    BEGIN { q = sprintf("%c", 39); turns = 10; tools = "[Read, Glob, Grep, Skill]"; notools = "[Bash]" }
     function err(m) { print "error\t" m }
-    function dirof(p) { sub(/\/[^\/]*$/, "", p); return p }
-    function flush(   i, a, b) {
+    function trim(t) { gsub(/^[[:space:]]+|[[:space:]]+$/, "", t); return t }
+    function flush(   i, a, b, d) {
       if (target == "") { n = 0; return }
       a = 1; while (a <= n && buf[a] ~ /^[[:space:]]*$/) a++
       b = n; while (b >= a && buf[b] ~ /^[[:space:]]*$/) b--
       if (a > b) err(label " is empty")
-      system("mkdir -p \"" dirof(target) "\"")
+      d = target; sub(/\/[^\/]*$/, "", d); system("mkdir -p \"" d "\"")
       printf "" > target
+      if (curkind == "behavior" || curkind == "change")
+        printf "---\nmax_turns: %s\nallowed_tools: %s\ndisallowed_tools: %s\n---\n", turns, tools, notools > target
       for (i = a; i <= b; i++) print buf[i] > target
       close(target); n = 0; target = ""
     }
     function opencase(c, k) {
       if (c in seen) err("case " c " appears twice")
-      seen[c] = 1; cur = c; curkind = k; graders[c] = 0
+      seen[c] = 1; cur = c; curkind = k; kinds[c] = k; graders[c] = 0; grading = 0
       print c "\t" k
-      target = out "/" c "/prompt.md"; label = "the prompt of " c
+      target = out "/" cur "/prompt.md"; label = "the prompt of " c
     }
-    function opengrader(g) {
-      if (g !~ slugre) err("grader name \"" g "\" is not lowercase words joined by hyphens")
-      if (g == "loaded") err("grader name loaded is taken by the generated grader")
-      if ((cur SUBSEP g) in gseen) err("grader " g " of " cur " appears twice")
-      gseen[cur SUBSEP g] = 1; graders[cur]++
-      target = out "/" cur "/graders/" g ".md"; label = "grader " g " of " cur
+    # One "- <kind>: <argument>" line of a Passes when list, as a native grader file named <kind>-<n>.
+    function grader(t,   k, arg, re, flags, tool, f, neg) {
+      neg = sub(/^not[[:space:]]+/, "", t)
+      k = t; sub(/:.*/, "", k); arg = trim(substr(t, length(k) + 2))
+      if (t !~ /^[a-z]+:/ || k !~ /^(says|trace|reads|uses|judge)$/) { err("\"- " t "\" under Passes when is not says:, trace:, reads:, uses: or judge:"); return }
+      if (neg && k !~ /^(says|trace)$/) { err("\"- not " t "\": only says: and trace: take not"); return }
+      if (arg == "") { err("\"- " t "\" needs an argument"); return }
+      graders[cur]++
+      f = out "/" cur "/graders/" k "-" (++count[cur SUBSEP k]) ".md"
+      system("mkdir -p \"" out "/" cur "/graders\"")
+      if (k == "says" || k == "trace") {
+        if (arg !~ /^\/.+\/[a-z]*$/) { err(k ": takes a /regex/ with optional flags, such as /typecheck/i, in " cur); return }
+        flags = arg; sub(/.*\//, "", flags); re = substr(arg, 2, length(arg) - length(flags) - 2)
+        printf "---\ntype: regex\nmatch: %s\ntarget: %s\n%s---\n%s\n", (neg ? "not_contains" : "contains"), (k == "says" ? "last_message" : "trace"),
+          (flags == "" ? "" : "flags: " flags "\n"), re > f
+      } else if (k == "reads" || k == "uses") {
+        if (k == "reads") { tool = "Read"; re = arg } else { tool = arg; sub(/[[:space:]].*/, "", tool); re = trim(substr(arg, length(tool) + 1)) }
+        if (tool !~ /^[A-Za-z_][A-Za-z0-9_]*$/) { err("uses: takes a tool name and an optional regex, such as uses: Skill, in " cur); return }
+        gsub(q, q q, re)
+        printf "---\ntype: tool_used\ntool: %s\n%smin: 1\n---\n", tool, (re == "" ? "" : "input_match: " q re q "\n") > f
+      } else {
+        printf "---\ntype: llm\n---\n%s\n\nPASS when the answer is yes. FAIL when it is no.\n", arg > f
+      }
+      close(f)
     }
-    function heading(level,   h) { h = $0; sub("^" level "[[:space:]]+", "", h); sub(/[[:space:]]+$/, "", h); return h }
-    NR == 1 && mode == "change" && /^---[[:space:]]*$/ { front = 1; next }
-    front { if (/^---[[:space:]]*$/) front = 0; next }
-    /^(```|~~~)/ { fence = !fence }
+    function heading(level,   h) { h = $0; sub("^" level "[[:space:]]+", "", h); return trim(h) }
+    # The frontmatter: run settings, and in a change test kind, change and expect, which check and run read.
+    NR == 1 && /^---[[:space:]]*$/ { front = 1; next }
+    front && /^---[[:space:]]*$/ { front = 0; next }
+    front {
+      k = $0; sub(/:.*/, "", k); k = trim(k); v = $0; sub(/^[^:]*:/, "", v); v = trim(v)
+      if (k == "max_turns") { if (v ~ /^[1-9][0-9]*$/) turns = v; else err("max_turns: takes a number") }
+      else if (k == "tools" || k == "disallowed_tools") {
+        if (v !~ /^\[.*\]$/) err(k ": takes a list, such as [Read, Grep]"); else if (k == "tools") tools = v; else notools = v
+      }
+      else if (mode == "change" && k ~ /^(kind|change|expect)$/) { }
+      else if (mode == "change" && k == "skill") err("drop skill: from the frontmatter; the folder evals/<skill>/ names the skill")
+      else if (k != "") err("the frontmatter has no key " k ":" (mode == "change" ? "; it takes kind, change, expect, max_turns, tools and disallowed_tools" : "; it takes max_turns, tools and disallowed_tools, for the behavior cases"))
+      next
+    }
+    # A change test: a # title, the prompt, then ## Passes when.
+    mode == "change" && !titled {
+      if (/^[[:space:]]*$/) next
+      titled = 1; opencase(id, "change")
+      if (/^#[[:space:]]/) next
+      err("a change test starts with a # title, after its frontmatter")
+    }
+    /^(```|~~~)/ && !grading { fence = !fence }
+    !fence && mode == "change" && /^##[[:space:]]/ {
+      h = heading("##")
+      if (tolower(h) == "passes when") { flush(); if (grading) err("a change test has one ## Passes when"); grading = 1; next }
+      if (h ~ /^(prompt|grader)(:|$)/) { flush(); err("\"## " h "\" is the old format: write a # title, the prompt and ## Passes when, as the skill-tests skill says"); next }
+      if (h ~ /^(trigger|skip|behavior)(:|$)/) { flush(); err("\"## " h "\" belongs in a persistent test, evals/<skill>.md"); next }
+    }
     !fence && mode == "persistent" && /^##[[:space:]]/ {
       h = heading("##")
       if (h ~ /^(trigger|skip)(:|$)/) {
-        flush(); k = h; sub(/:.*/, "", k); s = h; sub(/^[a-z]+:?[[:space:]]*/, "", s)
-        if (h ~ /:/ && s !~ slugre) err("heading \"## " h "\" needs a slug of lowercase words joined by hyphens")
-        opencase(s == "" ? k : k "-" s, k); next
+        flush(); k = h; sub(/:.*/, "", k); sl = h; sub(/^[a-z]+:?[[:space:]]*/, "", sl)
+        if (h ~ /:/ && sl !~ slugre) err("heading \"## " h "\" needs a slug of lowercase words joined by hyphens")
+        opencase(sl == "" ? k : k "-" sl, k); next
       }
       if (h ~ /^behavior(:|$)/) {
-        flush(); s = h; sub(/^behavior:?[[:space:]]*/, "", s)
-        if (s !~ slugre) err("heading \"## " h "\" needs a slug: ## behavior: <slug>")
-        opencase("behavior-" s, "behavior"); next
+        flush(); sl = h; sub(/^behavior:?[[:space:]]*/, "", sl)
+        if (sl !~ slugre) err("heading \"## " h "\" needs a slug: ## behavior: <slug>")
+        opencase("behavior-" sl, "behavior"); next
       }
-      if (h ~ /^(grader|prompt)(:|$)/) { flush(); cur = ""; curkind = ""; err("\"## " h "\" belongs in a change test; here a grader is ### grader: under ## behavior:"); next }
+      if (tolower(h) == "passes when" || h ~ /^(grader|prompt)(:|$)/) {
+        flush(); cur = ""; curkind = ""; grading = 0
+        err("\"## " h "\" does not go in a persistent test; a behavior case ends with ### Passes when"); next
+      }
     }
     !fence && mode == "persistent" && /^###[[:space:]]/ {
       h = heading("###")
-      if (h ~ /^grader(:|$)/) {
-        flush(); g = h; sub(/^grader:?[[:space:]]*/, "", g)
-        if (curkind != "behavior") { err("\"### " h "\" is not under a ## behavior: case"); next }
-        opengrader(g); next
+      if (tolower(h) == "passes when") {
+        flush()
+        if (curkind != "behavior") { err("\"### Passes when\" is not under a ## behavior: case"); next }
+        if (grading) err(cur " has two ### Passes when")
+        grading = 1; next
       }
+      if (h ~ /^grader(:|$)/) { flush(); err("\"### " h "\" is the old format: list graders as - bullets under ### Passes when"); next }
     }
-    !fence && mode == "change" && /^##[[:space:]]/ {
-      h = heading("##")
-      if (h == "prompt") { flush(); if (prompts++) err("a change test has one ## prompt"); opencase(id, "change"); next }
-      if (h ~ /^grader(:|$)/) {
-        flush(); g = h; sub(/^grader:?[[:space:]]*/, "", g)
-        if (cur == "") { err("\"## " h "\" comes before ## prompt"); next }
-        opengrader(g); next
-      }
-      if (h ~ /^(trigger|skip|behavior)(:|$)/) { flush(); err("\"## " h "\" belongs in a persistent test, evals/<skill>.md"); next }
+    grading {
+      if (/^[[:space:]]*$/) next
+      if (/^-[[:space:]]/) { t = $0; sub(/^-[[:space:]]+/, "", t); grader(trim(t)) }
+      else err("under Passes when each line is a - <grader> bullet, not \"" $0 "\"")
+      next
     }
     target != "" { buf[++n] = $0 }
     END {
       flush()
-      if (mode == "change" && !prompts) err("a change test needs a ## prompt section")
-      for (c in graders) if (c ~ /^behavior-/ && graders[c] == 0) err(c " has no ### grader:; a case without one is a ## trigger")
+      if (mode == "change" && !titled) err("a change test needs a # title and a prompt")
+      for (c in kinds) if (kinds[c] == "behavior" && graders[c] == 0) err(c " has no ### Passes when bullets; a case without one is a ## trigger")
     }' "$1"
+}
+
+# latest LOG FILTER [JQ-OPTION...]: prints the result line of LOG that FILTER selects with the latest date, or
+# nothing. A date is a day, from older lines, or a UTC time, and a day sorts before every time of that day.
+latest() {
+  local log="$1" filter="$2"
+  shift 2
+  [[ -f "$log" ]] || return 0
+  jq -nRc "$@" "[inputs | fromjson? | select(type == \"object\") | select($filter)] | sort_by(.date) | last // empty" "$log"
 }
 
 frontmatter() { # file key -> the value of a top-level key of the file's frontmatter
@@ -242,22 +313,13 @@ frontmatter() { # file key -> the value of a top-level key of the file's frontma
 
 # lint_cases OUT SKILL: prints a line for each problem of the split cases listed on stdin as "case<TAB>kind".
 lint_cases() {
-  local out="$1" skill="$2" c k g llm
+  local out="$1" skill="$2" c k llm
   while IFS=$'\t' read -r c k; do
     [[ -f "$out/$c/prompt.md" ]] || continue
     if prompt_names_skill "$out/$c/prompt.md" "$skill"; then echo "the prompt of $c names the skill $skill; write a typical request"; fi
     llm=0
-    for g in "$out/$c"/graders/*.md; do
-      [[ -f "$g" ]] || continue
-      if ! awk 'NR == 1 && /^---/ { f = 1; next } f && /^---/ { exit } f && /^type:[[:space:]]*[a-z_]+/ { ok = 1 } END { exit !ok }' "$g"; then
-        echo "grader $(basename "$g" .md) of $c has no type: in its frontmatter"
-        continue
-      fi
-      if grep -Eq '^type:[[:space:]]*baseline' "$g"; then echo "grader $(basename "$g" .md) of $c compares with a baseline arm, which these tests do not run"; fi
-      if grep -Eq '^type:[[:space:]]*llm' "$g"; then llm=$((llm + 1)); fi
-    done
-    if ((llm > 0)) && [[ "$k" == trigger || "$k" == skip ]]; then echo "$c has an llm grader; a trigger or skip case uses code graders only"; fi
-    if ((llm > 1)); then echo "$c has $llm llm graders; a test has at most one"; fi
+    [[ ! -d "$out/$c/graders" ]] || llm="$({ grep -lx 'type: llm' "$out/$c"/graders/*.md || true; } | wc -l | tr -d ' ')"
+    if ((llm > 1)); then echo "$c has $llm judge: graders; a test has at most one"; fi
   done
   return 0
 }
@@ -285,11 +347,24 @@ landed() { # root file -> succeeds when the default branch of origin holds the f
   [[ -n "$b" ]] && git -C "$1" cat-file -e "$b:$2" 2>/dev/null
 }
 
+# Succeeds when NAME is none, or an OpenSpec change of SOURCE, active or archived as <date>-NAME.
+change_exists() { # root source name
+  [[ "$3" == none ]] && return 0
+  [[ "$3" =~ $slug_re ]] || return 1
+  if [[ "$2" == - ]]; then
+    [[ -d "$1/openspec/changes/$3" ]] || compgen -G "$1/openspec/changes/archive/*-$3/" >/dev/null
+  else
+    git -C "$1" ls-tree -d --name-only "$2" -- openspec/changes/ openspec/changes/archive/ 2>/dev/null |
+      grep -Eq "^openspec/changes/($3|archive/[0-9]{4}-[0-9]{2}-[0-9]{2}-$3)\$"
+  fi
+}
+
 # ---- matrix
 
 if [[ "$cmd" == matrix ]]; then
   ((nargs == 0)) || die "matrix takes options only"
-  [[ -z "$at" || "$at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || die "--at takes a date, YYYY-MM-DD"
+  [[ -z "$at" || "$at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$ ]] ||
+    die "--at takes a day, YYYY-MM-DD, or a UTC time, YYYY-MM-DDTHH:MM:SSZ"
   ((nroots)) || roots=(.)
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/skill-test.XXXXXX")"
   trap 'rm -rf "$tmp"' EXIT
@@ -306,12 +381,13 @@ if [[ "$cmd" == matrix ]]; then
       h="$(hash_of "$r" - "$d" "evals/$s.md")"
       split_test "$f" "$tmp/split/$s" persistent | awk -F'\t' -v s="$s" -v h="$h" '$1 != "error" { print s "\t" $1 "\t" h }' >>"$tmp/cases"
     done
-    if [[ -f "$r/evals/log.jsonl" ]]; then cat "$r/evals/log.jsonl" >>"$tmp/log"; fi
+    if [[ -f "$r/$results" ]]; then cat "$r/$results" >>"$tmp/log"; fi
   done
   [[ -s "$tmp/cases" ]] || die "no persistent test under evals/${only_skill:+ for $only_skill}"
   jq -nRr --arg at "$at" --rawfile cases "$tmp/cases" '
     [$cases | split("\n")[] | select(length > 0) | split("\t") | {skill: .[0], case: .[1], hash: .[2]}] as $cs
-    | [inputs | fromjson? | select(type == "object" and .kind != "change" and ($at == "" or .date <= $at))] as $log
+    | [inputs | fromjson? | select(type == "object" and .kind != "change"
+        and ($at == "" or (if ($at | length) == 10 then .date[0:10] else .date end) <= $at))] as $log
     | ($log | map("\(.model) · \(.effort)") | unique) as $cols
     | if ($cols | length) == 0 then "No persistent result in the logs." else
       ("| Skill | " + ($cols | join(" | ")) + " |"),
@@ -320,12 +396,12 @@ if [[ "$cmd" == matrix ]]; then
        | [$cs[] | select(.skill == $s)] as $mine
        | "| \($s) | " + ([$cols[] as $col
            | [$mine[] as $c
-              | ($log | map(select(.skill == $s and .case == $c.case and "\(.model) · \(.effort)" == $col)) | last) as $l
+              | ($log | map(select(.skill == $s and .case == $c.case and "\(.model) · \(.effort)" == $col)) | sort_by(.date) | last) as $l
               | {case: $c.case, line: $l, ok: ($l != null and $l.passes >= (($l.runs * 2 + 2) / 3 | floor)), old: ($l != null and $l.hash != $c.hash)}] as $r
            | [$r[] | select(.line != null and (.ok | not)) | .case] as $failed
            | [$r[] | select(.line == null) | .case] as $unrun
            | if ($r | map(select(.line != null)) | length) == 0 then "—" else
-               "\($r | map(select(.ok)) | length)/\($r | length) \($r | map(.line.date // empty) | max)"
+               "\($r | map(select(.ok)) | length)/\($r | length) \($r | map(.line.date // empty | .[0:10]) | max)"
                + (if ($failed | length) > 0 then ", fails " + ($failed | join(", ")) else "" end)
                + (if ($unrun | length) > 0 then ", not run " + ($unrun | join(", ")) else "" end)
                + (if any($r[]; .old) then ", old" else "" end)
@@ -374,21 +450,28 @@ if [[ "$cmd" == check ]]; then
     { grep $'^error\t' "$tmp/list" | cut -f2- || true; grep -v $'^error\t' "$tmp/list" | lint_cases "$tmp/split/$s" "$s"; } |
       sed "s#^#evals/$s.md: #" >>"$tmp/problems"
   done
-  for f in "$tmp"/tree/evals/changes/*; do
+  for f in "$tmp"/tree/evals/*/*; do
     [[ -e "$f" ]] || continue
-    n="$(basename "$f")"
-    if ! [[ "$n" =~ $change_re ]]; then problem "evals/changes/$n: a change test is named <YYYYMMDDTHHMMZ>-<slug>.md, with the time from date -u +%Y%m%dT%H%MZ"; continue; fi
-    s="$(frontmatter "$f" skill)" k="$(frontmatter "$f" kind)"
-    [[ -n "$s" ]] || problem "evals/changes/$n: its frontmatter has no skill:"
-    [[ "$k" == feature || "$k" == fix ]] || problem "evals/changes/$n: its frontmatter needs kind: feature or kind: fix"
-    split_test "$f" "$tmp/split/changes/${n%.md}" change >"$tmp/list"
-    { grep $'^error\t' "$tmp/list" | cut -f2- || true; [[ -z "$s" ]] || grep -v $'^error\t' "$tmp/list" | lint_cases "$tmp/split/changes/${n%.md}" "$s"; } |
-      sed "s#^#evals/changes/$n: #" >>"$tmp/problems"
+    s="$(basename "$(dirname "$f")")" n="$(basename "$f")" rel="evals/$s/$n"
+    if [[ "$s" == changes ]]; then problem "$rel: evals/changes/ is the old place; move it to evals/<skill>/<timestamp>.md in the format of the skill-tests skill"; continue; fi
+    [[ "$s" != results ]] || continue
+    if ! [[ "$n" =~ $change_re ]]; then problem "$rel: a change test is named <YYYYMMDDTHHMMZ>.md, from date -u +%Y%m%dT%H%MZ, or with seconds when two fall in one minute"; continue; fi
+    if ! has_skill "$s"; then problem "$rel: no skill named $s in skills/ or .agents/skills/"; continue; fi
+    k="$(frontmatter "$f" kind)" e="$(frontmatter "$f" expect)" ch="$(frontmatter "$f" change)"
+    [[ "$k" == feature || "$k" == fix ]] || problem "$rel: its frontmatter needs kind: feature or kind: fix"
+    [[ -z "$e" || "$e" == skip ]] || problem "$rel: expect: takes only skip; a change test expects a load without it"
+    [[ -z "$ch" ]] || change_exists "$root" "$end" "$ch" || problem "$rel: change: $ch names no folder of openspec/changes/, active or archived; write none when the change alters no requirement"
+    split_test "$f" "$tmp/split/$s-$n" change >"$tmp/list"
+    { grep $'^error\t' "$tmp/list" | cut -f2- || true; grep -v $'^error\t' "$tmp/list" | lint_cases "$tmp/split/$s-$n" "$s"; } |
+      sed "s#^#$rel: #" >>"$tmp/problems"
   done
 
   # Each skill whose own files changed in the range.
-  log="$tmp/log.jsonl"
-  g show "$end:evals/log.jsonl" >"$log" 2>/dev/null || : >"$log"
+  log="$tmp/$results"
+  g show "$end:$results" >"$log" 2>/dev/null || : >"$log"
+  if g cat-file -e "$end:evals/log.jsonl" 2>/dev/null; then
+    problem "evals/log.jsonl: results now go in $results at the layer root; append its lines there and delete it"
+  fi
   index=""
   if g cat-file -e "$end:vendor/index.tsv" 2>/dev/null; then index="$tmp/index.tsv"; g show "$end:vendor/index.tsv" >"$index"; fi
   fixbase=""
@@ -418,31 +501,32 @@ if [[ "$cmd" == check ]]; then
       grep -qx skip <<<"$kinds" || problem "$s: evals/$s.md has no ## skip case"
     fi
     found="" why=""
-    for f in "$tmp"/tree/evals/changes/*.md; do
-      [[ -f "$f" && "$(frontmatter "$f" skill)" == "$s" ]] || continue
-      n="$(basename "$f")" id="$(basename "$f" .md)"
-      ! landed "$root" "evals/changes/$n" || continue
-      if [[ -z "$(frontmatter "$f" change)" ]]; then why="$why; evals/changes/$n names no change:"; continue; fi
-      want="$(hash_of "$root" "$end" "$d" "evals/changes/$n")"
-      head="$(jq -c --arg id "$id" --arg h "$want" 'select(.kind == "change" and .case == $id and .ref == "head" and .hash == $h
-        and .model == "haiku" and .effort == "low" and .runs == 6)' "$log" 2>/dev/null | tail -n 1)"
-      if [[ -z "$head" ]]; then why="$why; evals/changes/$n has no 6-run haiku, low log line for the skill and test as they are; run skill-test.sh run evals/changes/$n"; continue; fi
+    for f in "$tmp/tree/evals/$s"/*.md; do
+      [[ -f "$f" ]] || continue
+      n="evals/$s/$(basename "$f")" id="$(basename "$f" .md)"
+      [[ "$(basename "$f")" =~ $change_re ]] || continue
+      ! landed "$root" "$n" || continue
+      if [[ -z "$(frontmatter "$f" change)" ]]; then why="$why; $n has no change:, the OpenSpec change or none"; continue; fi
+      want="$(hash_of "$root" "$end" "$d" "$n")"
+      head="$(latest "$log" '.kind == "change" and .skill == $s and .case == $id and .ref == "head" and .hash == $h
+        and .model == "haiku" and .effort == "low" and .runs == 6' --arg s "$s" --arg id "$id" --arg h "$want")"
+      if [[ -z "$head" ]]; then why="$why; $n has no 6-run haiku, low result line for the skill and test as they are; run skill-test.sh run $n"; continue; fi
       hp="$(jq -r .passes <<<"$head")"
-      if ((hp < 4)); then why="$why; evals/changes/$n passed $hp of 6, under 4"; continue; fi
+      if ((hp < 4)); then why="$why; $n passed $hp of 6, under 4"; continue; fi
       if [[ "$(frontmatter "$f" kind)" == fix ]]; then
         bd=""
         [[ -z "$fixbase" ]] || bd="$(skill_dir "$root" "$fixbase" "$s")"
-        if [[ -z "$bd" ]]; then why="$why; evals/changes/$n is a fix, but the default branch has no $s to compare with"; continue; fi
-        bh="$({ skill_blobs "$root" "$fixbase" "$bd"; skill_blobs "$root" "$end" "$d" "evals/changes/$n" | grep -F "evals/changes/$n "; } | hash_lines)"
-        bp="$(jq -r --arg id "$id" --arg h "$bh" 'select(.kind == "change" and .case == $id and .ref == "base" and .hash == $h) | .passes' "$log" 2>/dev/null | tail -n 1)"
-        if [[ -z "$bp" ]]; then why="$why; evals/changes/$n is a fix with no log line for the base as it is"; continue; fi
-        if ((bp >= hp)); then why="$why; evals/changes/$n is a fix whose base passed $bp of 6, not fewer than the head's $hp"; continue; fi
+        if [[ -z "$bd" ]]; then why="$why; $n is a fix, but the default branch has no $s to compare with"; continue; fi
+        bh="$({ skill_blobs "$root" "$fixbase" "$bd"; skill_blobs "$root" "$end" "$d" "$n" | grep -F "$n "; } | hash_lines)"
+        bp="$(latest "$log" '.kind == "change" and .skill == $s and .case == $id and .ref == "base" and .hash == $h' --arg s "$s" --arg id "$id" --arg h "$bh" | jq -r '.passes // empty')"
+        if [[ -z "$bp" ]]; then why="$why; $n is a fix with no result line for the base as it is"; continue; fi
+        if ((bp >= hp)); then why="$why; $n is a fix whose base passed $bp of 6, not fewer than the head's $hp"; continue; fi
       fi
       found="$n"
       break
     done
     [[ -n "$found" ]] ||
-      problem "$s: changed in$unskipped with no passing change test${why}. Write evals/changes/<YYYYMMDDTHHMMZ>-<slug>.md and run it, or give each such commit the trailer Skill-test: skip (<reason>)"
+      problem "$s: changed in$unskipped with no passing change test${why}. Write evals/$s/<YYYYMMDDTHHMMZ>.md and run it, or give each such commit the trailer Skill-test: skip (<reason>)"
   done <<<"$skills_at_end"
 
   if [[ -s "$tmp/problems" ]]; then
@@ -458,7 +542,7 @@ root="${roots[0]:-}"
 change_file=""
 if ((nargs == 1)) && [[ "${args[0]}" == *.md && -f "${args[0]}" ]]; then
   change_file="$(cd "$(dirname "${args[0]}")" && pwd -P)/$(basename "${args[0]}")"
-  [[ "$(basename "$(dirname "$change_file")")" == changes ]] || die "a change test lives in evals/changes/"
+  [[ "$(basename "$(dirname "$(dirname "$change_file")")")" == evals ]] || die "a change test lives in evals/<skill>/"
   [[ -n "$root" ]] || root="$(dirname "$(dirname "$(dirname "$change_file")")")"
 fi
 root="$(layer_root "${root:-.}")"
@@ -467,19 +551,21 @@ plugin="$(jq -r .name "$root/.claude-plugin/plugin.json")"
 [[ -z "$max_cost" || "$max_cost" =~ ^[0-9]+(\.[0-9]+)?$ ]] || die "--max-cost takes a number of US dollars"
 [[ -z "$at$only_skill" ]] || die "run takes no --at or --skill; name skills as arguments"
 
-change_kind="" change_name="" test_rel=""
+change_kind="" change_name="" change_expect="" test_rel=""
 if [[ -n "$change_file" ]]; then
   [[ -z "$model$effort$runs$kind$max_cost" ]] || die "a change test always runs 6 times on haiku at low effort; it takes no --model, --effort, --runs, --kind or --max-cost"
   model=haiku effort=low runs=6
   test_rel="${change_file#"$root"/}"
-  [[ "$test_rel" == evals/changes/* ]] || die "$change_file is not under $root/evals/changes/"
-  [[ "$(basename "$test_rel")" =~ $change_re ]] || die "a change test is named <YYYYMMDDTHHMMZ>-<slug>.md, with the time from date -u +%Y%m%dT%H%MZ"
+  [[ "$test_rel" =~ ^evals/[^/]+/[^/]+$ ]] || die "$change_file is not under $root/evals/<skill>/"
+  [[ "$(basename "$test_rel")" =~ $change_re ]] || die "a change test is named <YYYYMMDDTHHMMZ>.md, from date -u +%Y%m%dT%H%MZ"
   ! landed "$root" "$test_rel" || die "$test_rel has landed on the default branch; write a new change test for a new change"
   change_kind="$(frontmatter "$change_file" kind)" change_name="$(frontmatter "$change_file" change)"
   [[ "$change_kind" == feature || "$change_kind" == fix ]] || die "$test_rel needs kind: feature or kind: fix in its frontmatter"
-  [[ -n "$change_name" ]] || die "$test_rel needs change: <OpenSpec change> in its frontmatter"
-  selected=("$(frontmatter "$change_file" skill)")
-  [[ -n "${selected[0]}" ]] || die "$test_rel needs skill: in its frontmatter"
+  [[ -n "$change_name" ]] || die "$test_rel needs change: in its frontmatter: the OpenSpec change, or none"
+  change_exists "$root" - "$change_name" || die "$test_rel: change: $change_name names no folder of openspec/changes/; write none when the change alters no requirement"
+  change_expect="$(frontmatter "$change_file" expect)"
+  [[ -z "$change_expect" || "$change_expect" == skip ]] || die "$test_rel: expect: takes only skip"
+  selected=("$(basename "$(dirname "$test_rel")")")
 else
   model="${model:-haiku}" effort="${effort:-low}" runs="${runs:-3}"
   [[ "$runs" =~ ^[1-9][0-9]*$ ]] || die "--runs must be a positive number"
@@ -502,7 +588,7 @@ if [[ "$keep" == true ]]; then echo "skill-test: keeping $work" >&2; else trap '
 # The layer alone: no vendored plugin, no dependencies, and its repository skills beside its own skills.
 build_copy() { # dest
   local d n
-  rsync -a --exclude .git --exclude node_modules --exclude /vendor --exclude /evals "$root/" "$1/"
+  rsync -a --exclude .git --exclude node_modules --exclude /vendor --exclude /evals --exclude "/$results" "$root/" "$1/"
   jq 'del(.dependencies)' "$1/.claude-plugin/plugin.json" >"$1/manifest.json"
   mv "$1/manifest.json" "$1/.claude-plugin/plugin.json"
   for d in "$root"/.agents/skills/*/; do
@@ -519,7 +605,7 @@ esc() { sed 's/[][\.*^$+?(){}|/]/\\&/g' <<<"$1"; } # a name as a literal in a re
 # The generated grader. The trace is the session as JSON, one message per line. A Skill call holds
 # "skill":"<plugin>:<skill>" and a Read that succeeded "filePath":".../<skill>/SKILL.md". A skip case matches
 # the Read's input, "file_path", so that a failed attempt to load counts too.
-write_loaded() { # case-dir skill kind
+write_loaded() { # case-dir skill kind, where kind skip means the skill must not load
   local s p key=filePath
   s="$(esc "$2")" p="$(esc "$plugin")"
   [[ "$3" != skip ]] || key=file_path
@@ -534,7 +620,7 @@ write_loaded() { # case-dir skill kind
 }
 
 stage() { # skill test-file mode plugin-dir -> prints "skill<TAB>case<TAB>kind" for each case staged
-  local s="$1" f="$2" mode="$3" dest="$4/evals/$1" list lint c k first
+  local s="$1" f="$2" mode="$3" dest="$4/evals/$1" list lint c k lk first
   list="$(split_test "$f" "$dest" "$mode")"
   if grep -q $'^error\t' <<<"$list"; then
     grep $'^error\t' <<<"$list" | cut -f2- | sed "s#^#${f#"$root"/}: #" >&2
@@ -546,10 +632,12 @@ stage() { # skill test-file mode plugin-dir -> prints "skill<TAB>case<TAB>kind" 
     [[ -n "$c" ]] || continue
     if [[ -n "$kind" && "$k" != "$kind" ]]; then rm -rf "${dest:?}/$c"; continue; fi
     mkdir -p "$dest/$c/graders"
+    lk="$k" # what the loaded grader expects: a change test with expect: skip expects no load, like a skip case
+    [[ "$k" != change || "$change_expect" != skip ]] || lk=skip
     # A prompt that starts with the skill's own command loads the skill itself, and the trace shows no load.
     first="$(awk 'NR == 1 && /^---[[:space:]]*$/ { fm = 1; next } fm && /^---[[:space:]]*$/ { fm = 0; next }
       !fm && NF { print; exit }' "$dest/$c/prompt.md")"
-    [[ "$k" != skip && "$first " == "/$plugin:$s "* ]] || write_loaded "$dest/$c" "$s" "$k"
+    [[ "$lk" != skip && "$first " == "/$plugin:$s "* ]] || write_loaded "$dest/$c" "$s" "$lk"
     if [[ "$k" == trigger || "$k" == skip ]] && ! head -n 1 "$dest/$c/prompt.md" | grep -q '^---[[:space:]]*$'; then
       { printf -- '---\nmax_turns: 6\nallowed_tools: [Read, Glob, Grep, Skill]\ndisallowed_tools: [Bash]\n---\n'; cat "$dest/$c/prompt.md"; } >"$dest/$c/prompt.new"
       mv "$dest/$c/prompt.new" "$dest/$c/prompt.md"
@@ -585,17 +673,17 @@ claude_eval() { # plugin-dir -> prints the result folder
   printf '%s\n' "$res"
 }
 
-log="$root/evals/log.jsonl"
+log="$root/$results"
 touch "$log"
 commit="$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo none)"
-today="$(date -u +%Y-%m-%d)"
 fails=0 total_cost=0 last_passes=0 base_hash=""
 
-# record RESULT-DIR REF: appends a log line for each case and prints its row. REF is head or base for a
+# record RESULT-DIR REF: appends a result line for each case and prints its row. REF is head or base for a
 # change test, empty for a persistent one. Sets last_passes to the passes of the last case.
 record() {
-  local res="$1" ref="$2" s c k p n cost secs h prev claude_v need verdict
+  local res="$1" ref="$2" s c k p n cost secs h prev claude_v need verdict now
   claude_v="$(jq -r '.claudeVersion // "unknown" | split(" ")[0]' "$res/result.json")"
+  now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   while IFS=$'\t' read -r s c k; do
     read -r p n cost secs < <(jq -r --arg d "evals/$s/$c" '[.cases[] | select(.dir == $d) | .arms.with[]] |
       "\(map(select(.passed == true and (.error == null or (.error | test("maximum number of turns"))))) | length) \(length) \(map(.costUsd + (.judgeCostUsd // 0)) | add // 0) \(map(.durationSeconds // 0) | add // 0)"' "$res/result.json")
@@ -604,10 +692,9 @@ record() {
     else
       h="$(hash_of "$root" - "$(skill_dir "$root" - "$s")" "${test_rel:-evals/$s.md}")"
     fi
-    prev="$(jq -r --arg s "$s" --arg c "$c" --arg k "$k" --arg m "$model" --arg e "$effort" --arg r "$ref" '
-      select(.skill == $s and .case == $c and .kind == $k and .model == $m and .effort == $e and (.ref // "") == $r)
-      | "\(.passes)/\(.runs) on \(.date)"' "$log" 2>/dev/null | tail -n 1)"
-    jq -nc --arg date "$today" --arg kind "$k" --arg skill "$s" --arg case "$c" --arg change "$change_name" --arg ref "$ref" \
+    prev="$(latest "$log" '.skill == $s and .case == $c and .kind == $k and .model == $m and .effort == $e and (.ref // "") == $r' \
+      --arg s "$s" --arg c "$c" --arg k "$k" --arg m "$model" --arg e "$effort" --arg r "$ref" | jq -r '"\(.passes)/\(.runs) on \(.date)"')"
+    jq -nc --arg date "$now" --arg kind "$k" --arg skill "$s" --arg case "$c" --arg change "$change_name" --arg ref "$ref" \
       --arg model "$model" --arg effort "$effort" --argjson passes "$p" --argjson runs "$n" --argjson cost "$cost" \
       --argjson secs "$secs" --arg hash "$h" --arg commit "$commit" --arg claude "$claude_v" '
       {date: $date, kind: $kind, skill: $skill, case: $case}
@@ -657,5 +744,5 @@ else
     fi
   fi
 fi
-printf 'model %s, effort %s, commit %s, cost $%.3f, logged to %s\n' "$model" "$effort" "$commit" "$total_cost" "${log#"$root"/}"
+printf 'model %s, effort %s, commit %s, cost $%.3f, results in %s\n' "$model" "$effort" "$commit" "$total_cost" "${log#"$root"/}"
 ((fails == 0))
