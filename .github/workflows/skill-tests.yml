@@ -1,29 +1,53 @@
 # Checks that each skill a pull request changes has its test recorded, with scripts/check-skill-tests.sh.
-# It starts no model and reads no secret: it only checks the committed history and the pull request text.
+# It starts no model and reads no secret: it only checks the committed history and the skill-test comment
+# of the pull request, which skill-test.sh posts.
 name: Skill tests
 
 on:
   pull_request:
-    # edited: a change to the pull request body reruns the check, which reads the body.
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
+  # A skill-test comment, new or edited, reruns the check.
+  issue_comment:
+    types: [created, edited]
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   check:
+    # Comments on issues, and comments that are not skill-test comments, start nothing.
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '<!-- skill-test -->'))
     runs-on: ubuntu-latest
     steps:
+      # A pull_request run checks the head with the head's scripts, as GitHub runs it with a read-only token.
+      # An issue_comment run checks out the base branch's scripts, and reads the head only as data.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check the skill tests
         env:
-          # The body and branch name reach the script only through the environment, never the script text.
-          PR_BODY: ${{ github.event.pull_request.body }}
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          # Event values reach the script only through the environment, never the script text.
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
         run: |
-          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
-          scripts/check-skill-tests.sh "origin/${BASE_REF}..HEAD" --pr-body "$RUNNER_TEMP/pr-body.md"
+          set -euo pipefail
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "not a pull request number: $PR" >&2; exit 2; }
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" >"$RUNNER_TEMP/pr.json"
+          base_ref="$(jq -r .base.ref "$RUNNER_TEMP/pr.json")"
+          head_sha="$(jq -r .head.sha "$RUNNER_TEMP/pr.json")"
+          git check-ref-format --branch "$base_ref" >/dev/null
+          [[ "$head_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "not a commit: $head_sha" >&2; exit 2; }
+          if [[ "$EVENT" == issue_comment ]]; then
+            # The scripts come from the base branch. The head is fetched as objects, never checked out.
+            git -c protocol.version=2 fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
+            git checkout --detach "refs/remotes/origin/$base_ref"
+            git cat-file -e "$head_sha^{commit}"
+          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" >"$RUNNER_TEMP/comments.json"
+          scripts/check-skill-tests.sh "refs/remotes/origin/$base_ref..$head_sha" --pr-comments "$RUNNER_TEMP/comments.json"

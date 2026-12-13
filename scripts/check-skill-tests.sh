@@ -3,23 +3,30 @@
 # skill says. A skill is a folder under skills/ that holds a SKILL.md, nested ones included. It counts as
 # changed when a commit in the range touches a file in it, its references too.
 #
-# Usage: check-skill-tests.sh RANGE [--root DIR] [--pr-body FILE]
-#   RANGE        a Git range such as origin/master..HEAD. Its end is the commit under check.
-#   --root DIR   the top level of the repository, with skills/ and evals/ folders; default the current folder
-#   --pr-body F  the text of the pull request, which must also hold the skill-test block of each change case
+# Usage: check-skill-tests.sh RANGE [--root DIR] [--pr-comments FILE]
+#   RANGE            a Git range such as origin/master..HEAD. Its end is the commit under check.
+#   --root DIR       the top level of the repository, with skills/ and evals/ folders; default the current
+#                    folder
+#   --pr-comments F  the comments of the pull request, as JSON from
+#                    `gh api --paginate repos/OWNER/REPO/issues/NUMBER/comments`: one array, or several
+#                    one after another. The latest comment that starts with "<!-- skill-test -->", by update
+#                    time, must hold a row for each case that a changed skill passes by.
 #
 # A changed skill passes when either:
 #   - every commit that changed it carries the trailer "Skill-test: exempt (rename)" or "(docs)", or
 #     "Skill-test: exempt (no trigger)", which counts only for a skill that no model can invoke and that
 #     joins no index: "disable-model-invocation: true" and no "metadata.index" in its frontmatter, and no
 #     row in vendor/index.tsv, as of the end of the range, or
-#   - the range adds, changes or gives a new history line to a case evals/<skill>/change-<slug>/, whose
+#   - the range adds, changes or gives a new history line to a change case evals/<skill>/<timestamp>-<slug>/,
+#     with the UTC timestamp as YYYYMMDDTHHMMSSZ, whose
 #     committed history.jsonl records a run that meets its mode's rule, or the committed history.jsonl
 #     files of the skill's trigger and skip cases record a passing triggers run, for a compression or
 #     description change.
 # A run counts when its commit is in the range and neither the skill nor the case changed after it. With
-# --pr-body, a change case also needs its block in the body, with a verdict that is not FAIL and a commit
-# that counts, without "+dirty". A case prompt must not name the skill, and a grader must not be model-judged.
+# --pr-comments, each case it passes by also needs its row in the skill-test comment, written by
+# skill-test.sh, with a status that is not ❌ and a result that a counting run of its history.jsonl records.
+# A case prompt must not name the skill or still be a stub, a grader must not be model-judged, and a change
+# case folder named by its slug alone is refused.
 #
 # This checks structure and consistency only. It cannot prove that a run happened: a history line is text.
 # A skill that no longer exists at the end of the range, and a file under skills/ outside any skill, are skipped.
@@ -30,17 +37,17 @@ set -uo pipefail
 
 die() { echo "check-skill-tests: $*" >&2; exit 2; }
 
-range="" root="." pr_body=""
+range="" root="." pr_comments=""
 while (($#)); do
   case "$1" in
     --root) (($# >= 2)) || die "--root needs a folder"; root="$2"; shift 2 ;;
-    --pr-body) (($# >= 2)) || die "--pr-body needs a file"; pr_body="$2"; shift 2 ;;
+    --pr-comments) (($# >= 2)) || die "--pr-comments needs a file"; pr_comments="$2"; shift 2 ;;
     -*) die "unknown option $1" ;;
     *) [[ -z "$range" ]] || die "one RANGE only"; range="$1"; shift ;;
   esac
 done
-[[ "$range" == *..* ]] || die "usage: check-skill-tests.sh RANGE [--root DIR] [--pr-body FILE], with RANGE such as origin/master..HEAD"
-[[ -z "$pr_body" || -f "$pr_body" ]] || die "$pr_body is not a file"
+[[ "$range" == *..* ]] || die "usage: check-skill-tests.sh RANGE [--root DIR] [--pr-comments FILE], with RANGE such as origin/master..HEAD"
+[[ -z "$pr_comments" || -f "$pr_comments" ]] || die "$pr_comments is not a file"
 command -v jq >/dev/null || die "jq is needed"
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -128,13 +135,13 @@ sha_ok() { # token pathspec...
 }
 
 # good_runs HISTORY KIND PATHSPEC...: from a committed history.jsonl, sets good to the full commit of each
-# run that counts, one per line. KIND is trigger, for a trigger or skip run, or change, for a change run.
+# run that counts, one per line, and good_pn to its passes/runs. KIND is trigger, for a trigger or skip run, or change, for a change run.
 # A trigger run passes at 2 of 3 of its runs, a feature run at 2 of 3, an improvement run at 5 of 6.
 # Sets note to why the latest line does not count.
 good_runs() {
   local hist="$1" kind="$2" lines sha p n mode num den
   shift 2
-  good=""
+  good="" good_pn=""
   if ! g cat-file -e "$end:$hist" 2>/dev/null; then note="$hist is not committed"; return; fi
   note="$hist has no $kind run"
   lines="$(g show "$end:$hist" | jq -Rr 'fromjson? | select(type == "object") | [.sha, .passes, .runs, .mode] | map(tostring) | join("|")' 2>/dev/null)"
@@ -154,6 +161,7 @@ good_runs() {
     ((p * den >= n * num)) || { note="the run of $sha passed $p of $n, under the $mode rule of $num/$den"; continue; }
     sha_ok "$sha" "$@" || { note="the run of $sha does not count: $s_why"; continue; }
     good="$good$s_full"$'\n'
+    good_pn="$good_pn$p/$n"$'\n'
     note="a run counts"
   done <<<"$lines"
 }
@@ -164,36 +172,42 @@ case_problem() {
   mkdir -p "$out"
   g archive "$end" "$dir" 2>/dev/null | tar -x -C "$out" 2>/dev/null
   [[ -f "$out/$dir/prompt.md" ]] || { echo "$dir has no prompt.md"; return; }
+  if prompt_is_stub "$out/$dir/prompt.md"; then echo "$dir/prompt.md is still the stub of skill-test.sh new; write the request"; fi
   if prompt_names_skill "$out/$dir/prompt.md" "$name"; then echo "$dir/prompt.md names the skill; write a typical request"; fi
-  if [[ "$dir" == */change-* ]]; then
+  if [[ "$dir" != */trigger && "$dir" != */skip ]]; then
     grader_problem "$out/$dir" | sed "s#$out/##g"
   fi
 }
 
-blocks=""
-if [[ -n "$pr_body" ]]; then
-  # One line per block of the pull request body: skill|case|head commit|verdict. The body is only data.
-  blocks="$(tr -d '\r' <"$pr_body" | awk '
-    /<!-- skill-test -->/ { inb = 1; s = ""; c = ""; h = ""; v = ""; next }
-    /<!-- \/skill-test -->/ { if (inb) print s "|" c "|" h "|" v; inb = 0; next }
-    inb && /^skill: / { s = $0; sub(/^skill: */, "", s) }
-    inb && /^case: / { c = $0; sub(/^case: */, "", c) }
-    inb && /^head / { h = $2; sub(/:$/, "", h) }
-    inb && /^verdict: / { v = $0; sub(/^verdict: */, "", v) }')"
+rows="" have_comment=0
+if [[ -n "$pr_comments" ]]; then
+  # The latest skill-test comment, by update time. The comments are only data: jq reads them, nothing runs them.
+  comment="$(jq -rs '
+    [.[] | if type == "array" then .[] else . end | select(type == "object" and (.body // "" | startswith("<!-- skill-test -->")))]
+    | sort_by(.updated_at // .created_at // "") | last | .body // empty' "$pr_comments")" || die "$pr_comments is not the JSON of the pull request comments"
+  if [[ -n "$comment" ]]; then
+    have_comment=1
+    # One line per row of its table: status|skill|case|result.
+    rows="$(tr -d '\r' <<<"$comment" | awk -F'|' '
+      NF >= 9 {
+        for (i = 2; i <= 8; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i) }
+        if ($2 ~ /^(✅|⚠️|❌)$/) print $2 "|" $3 "|" $4 "|" $6
+      }')"
+  fi
 fi
 
-# body_problem NAME CASEDIR PATHSPEC...: prints what is wrong with the case's block in the pull request body.
-body_problem() {
-  local name="$1" dir="$2" s c h v
-  shift 2
-  while IFS='|' read -r s c h v; do
-    [[ "$s" == "$name" && "$c" == "$dir" ]] || continue
-    [[ -n "$h" && -n "$v" ]] || { echo "the skill-test block for $dir in the pull request has no head commit or verdict"; return; }
-    [[ "$v" != FAIL* ]] || { echo "the skill-test block for $dir in the pull request has the verdict: $v"; return; }
-    sha_ok "$h" "$@" || { echo "the skill-test block for $dir in the pull request does not count: $s_why"; return; }
+# comment_problem SKILL CASE: prints what is wrong with the case's row in the skill-test comment. CASE is
+# trigger, skip or the slug of a change case. Reads good_pn, the passes/runs of the case's counting runs.
+comment_problem() {
+  local name="$1" shown="$2" st s c r
+  ((have_comment)) || { echo "the pull request has no skill-test comment; post one with skill-test.sh comment <PR>"; return; }
+  while IFS='|' read -r st s c r; do
+    [[ "$s" == "$name" && "$c" == "$shown" ]] || continue
+    [[ "$st" != ❌ ]] || { echo "the skill-test comment fails $shown at $r"; return; }
+    grep -qxF "$r" <<<"$good_pn" || { echo "the skill-test comment shows $r for $shown, which no counting run in its history.jsonl records; post it again with skill-test.sh comment <PR>"; return; }
     return
-  done <<<"$blocks"
-  echo "the pull request has no skill-test block for $dir; paste the output of skill-test.sh change"
+  done <<<"$rows"
+  echo "the skill-test comment has no row for $shown; post it again with skill-test.sh comment <PR>"
 }
 
 failures=""
@@ -216,16 +230,22 @@ while IFS= read -r sd; do
   cases_failed=""
   a1ok=0
   # Change cases added or changed in the range, or given a new history line: a rerun of an earlier case.
+  # Every folder of evals/<skill>/ but trigger and skip is a change case.
   cases=""
   while IFS= read -r -d '' f; do
-    [[ "$f" == evals/$name/change-*/* ]] || continue
     slug="${f#evals/$name/}"
+    [[ "$slug" == */* ]] || continue
     slug="${slug%%/*}"
+    [[ "$slug" != trigger && "$slug" != skip ]] || continue
     grep -qx "$slug" <<<"$cases" || cases="$cases$slug"$'\n'
   done < <(g diff --name-only --no-renames --diff-filter=AM -z "$base" "$end" -- "evals/$name")
 
   for slug in $cases; do
     cdir="evals/$name/$slug"
+    if ! change_case_name_ok "$slug"; then
+      hard="$hard$cdir is a change case without its UTC timestamp; name it <YYYYMMDDTHHMMSSZ>-<slug>, as skill-test.sh new does"$'\n'
+      continue
+    fi
     problem="$(case_problem "$cdir" "$name")"
     if [[ -n "$problem" ]]; then
       hard="$hard$problem"$'\n'
@@ -236,8 +256,8 @@ while IFS= read -r sd; do
       cases_failed="$cases_failed$cdir: $note"$'\n'
       continue
     fi
-    if [[ -n "$pr_body" ]]; then
-      problem="$(body_problem "$name" "$cdir" "$sd" "$cdir" ":(exclude)$cdir/history.jsonl")"
+    if [[ -n "$pr_comments" ]]; then
+      problem="$(comment_problem "$name" "$(case_slug "$slug")")"
       if [[ -n "$problem" ]]; then
         cases_failed="$cases_failed$problem"$'\n'
         continue
@@ -250,24 +270,29 @@ while IFS= read -r sd; do
   a2ok=0
   a2note=""
   for t in trigger skip; do
-    if [[ -f "$root/evals/$name/$t/prompt.md" ]]; then
+    if g cat-file -e "$end:evals/$name/$t/prompt.md" 2>/dev/null; then
       problem="$(case_problem "evals/$name/$t" "$name")"
       [[ -z "$problem" ]] || hard="$hard$problem"$'\n'
     fi
   done
   good_runs "evals/$name/trigger/history.jsonl" trigger "$sd" "evals/$name/trigger" ":(exclude)evals/$name/trigger/history.jsonl" "evals/$name/skip" ":(exclude)evals/$name/skip/history.jsonl"
-  trigger_good="$good"
+  trigger_good="$good" trigger_pn="$good_pn"
   a2note="trigger: $note"
   good_runs "evals/$name/skip/history.jsonl" trigger "$sd" "evals/$name/trigger" ":(exclude)evals/$name/trigger/history.jsonl" "evals/$name/skip" ":(exclude)evals/$name/skip/history.jsonl"
   a2note="$a2note; skip: $note"
   for s in $trigger_good; do
     grep -qx "$s" <<<"$good" && a2ok=1
   done
+  if ((a2ok)) && [[ -n "$pr_comments" ]]; then
+    problem="$(comment_problem "$name" skip)"
+    [[ -n "$problem" ]] || { good_pn="$trigger_pn"; problem="$(comment_problem "$name" trigger)"; }
+    if [[ -n "$problem" ]]; then a2ok=0; a2note="$problem"; fi
+  fi
 
   [[ -z "$hard" ]] || while IFS= read -r line; do [[ -z "$line" ]] || fail "$name" "$line"; done <<<"$hard"
   if ((a1ok || a2ok)); then continue; fi
   if [[ -z "$cases" ]]; then
-    fail "$name" "changed in$unexempt with no test. Add evals/$name/change-<slug>/ and run skill-test.sh change, or for a compression or description change run skill-test.sh triggers ($a2note), or give each such commit the trailer Skill-test: exempt (rename) or (docs), or (no trigger) for a skill that only the user can invoke and no index lists"
+    fail "$name" "changed in$unexempt with no test. Add a case with skill-test.sh new $name <slug> and run skill-test.sh change, or for a compression or description change run skill-test.sh triggers ($a2note), or give each such commit the trailer Skill-test: exempt (rename) or (docs), or (no trigger) for a skill that only the user can invoke and no index lists"
   else
     while IFS= read -r line; do [[ -z "$line" ]] || fail "$name" "$line"; done <<<"$cases_failed"
   fi
