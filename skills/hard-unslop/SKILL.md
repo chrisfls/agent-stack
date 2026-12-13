@@ -1,6 +1,6 @@
 ---
 name: hard-unslop
-description: Use when the user or `chrisfls-stack:know-your-audience` calls it to run unslop and also correct every AI writing pattern in a text.
+description: Use when asked to run unslop and also correct every AI writing pattern in a text.
 disable-model-invocation: true
 ---
 

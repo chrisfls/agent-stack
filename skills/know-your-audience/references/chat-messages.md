@@ -1,3 +1,4 @@
 # Chat messages and emails
 
-Shape is short and plain, a line break where the thought changes, people named by handle. Link each pull request and ticket you name, every time.
+- Keep it short and plain, with a line break where the thought changes, and name people by handle.
+- Link each pull request and ticket you name, every time.

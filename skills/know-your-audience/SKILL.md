@@ -1,6 +1,6 @@
 ---
 name: know-your-audience
-description: Use when writing text that people other than the user will read, such as commit messages, pull request bodies, review replies, ticket comments, chat messages, docs, code comments, docstrings, or instructions for agents.
+description: Use when writing text that people other than the user will read.
 disable-model-invocation: true
 user-invocable: false
 ---
@@ -13,9 +13,13 @@ Write text that other people read for its reader and its destination. Replies to
 
 - Before you reply, read the whole thread, and check each claim against its source, such as the code, the diff or the ticket.
 - Lead with the outcome or what the reader must do. Do not restate their request, or list back what they asked for.
-- Add a sentence only for what went wrong, what differs from the request, or what the reader must still do. Leave out their routine steps, such as merging stacked pull requests.
+- Add a sentence only for what went wrong, what differs from the request, or what the reader must still do. Leave out their routine steps.
+  - Merging stacked pull requests.
 - Leave no sentence open to two readings.
-  - Put "only" and "not" next to the word they change. Point "this" and "which" at one noun, never at a whole clause. Leave out slashes, "(s)" and Latin abbreviations, such as "e.g.". Write link text that says where the link goes.
+  - Put "only" and "not" next to the word they change.
+  - Point "this" and "which" at one noun, never at a whole clause.
+  - Leave out slashes, "(s)" and Latin abbreviations.
+  - Write link text that says where the link goes.
 - Back each claim the reader cannot check in the diff with a link to its source: the code's lines at a pushed commit, never at a branch, or the ticket, doc or message that sets a business rule.
 - Do not cite rule files, skills, private notes or local paths. The reader cannot open them, and the reason must stand on its own.
 - Write for the reader: their role, their team, whether they own the code.
