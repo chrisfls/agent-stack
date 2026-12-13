@@ -91,7 +91,7 @@ Each skill is one of three kinds. In [Skills](#skills), each group lists its lis
 | ✨ | Command | No | You, with the command from [Quick start](#quick-start), or a skill that names it |
 | | Hidden | No | A skill that names it, or you |
 
-`engineering` is an index skill: a listed skill that points the agent to the skills of everyday engineering when their situation comes up. Some of them are commands, such as `stop-digging`. Commands that only you start, such as `ship-task` and the modes, stay out of it.
+`engineering` is an index skill: a listed skill that points the agent to the skills of everyday engineering when their situation comes up. Some of them are commands, such as `stop-digging` and `ship-task`. Commands that you only ever start by name, such as the modes, stay out of it.
 
 `scripts/skills.sh` prints each skill's kind. [How skills load](https://github.com/chrisfls/chrisfls-stack/wiki/How-skills-load) explains how each harness loads hidden skills, and where a skill's folder goes.
 
