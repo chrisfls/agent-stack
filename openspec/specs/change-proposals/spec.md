@@ -63,9 +63,9 @@ Each pull request body SHALL follow `.github/pull_request_template.md`: a short 
 
 ### Requirement: Skill-test results stay out of the body
 
-The template SHALL NOT ask for skill-test results. They go in the comment from `scripts/skill-test.sh comment`.
+The template SHALL NOT ask for skill-test results. They stay in the repository's results log, as the `skill-tests` spec says, and never in the pull request.
 
 #### Scenario: A pull request changes a skill
 
 - WHEN its author fills in the template
-- THEN the body has no test results, and the skill-test comment holds them
+- THEN the body has no test results, and neither does any comment on the pull request

@@ -8,4 +8,4 @@
 
 ## 2. After merge
 
-- [ ] 2.1 Archive this change on `master`
+- [x] 2.1 Archive this change on `master`

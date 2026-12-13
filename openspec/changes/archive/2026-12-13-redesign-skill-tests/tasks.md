@@ -24,7 +24,7 @@ The test of this change: `evals/changes/20261213T0422Z-test-a-fix.md`.
 - [x] 2.2 In `.agents/skills/propose-changes/SKILL.md`, replace the line "Skill-test results go in the comment from `scripts/skill-test.sh comment`, never in the body" with one that says pull requests carry no skill-test results, and that `tasks.md` lists the change's tests
 - [x] 2.3 Remove the skill-test line from the comment at the top of `.github/pull_request_template.md`
 - [x] 2.4 Update the mentions of `skill-test.sh` in `.agents/skills/writing-scripts/SKILL.md` and `.agents/skills/harness-parity/SKILL.md` if they no longer read correctly
-- [ ] 2.5 Once `adopt-openspec` is archived, change its requirement "Skill-test results stay out of the body" in the `change-proposals` spec, which still names the comment
+- [x] 2.5 Once `adopt-openspec` is archived, change its requirement "Skill-test results stay out of the body" in the `change-proposals` spec, which still names the comment
 
 ## 3. Migration of today's cases
 
@@ -51,5 +51,5 @@ The test of this change: `evals/changes/20261213T0422Z-test-a-fix.md`.
 
 ## 6. After merge
 
-- [ ] 6.1 Archive this change on `master`, and update the `skill-tests` purpose, which still speaks of a reviewer
-- [ ] 6.2 In any add-on that vendors this plugin, propose a change named `redesign-skill-tests` that links this change and its pull request. It moves the submodule pointer, migrates the add-on's own cases with the same script, runs its first full Haiku run, and updates the skill-test step of its commit skill. Its pointer moves together with its migrated cases, because `check-sync.sh` runs the new check as soon as the pointer moves.
+- [x] 6.1 Archive this change on `master`, and update the `skill-tests` purpose, which still speaks of a reviewer
+- [x] 6.2 Each add-on tracks this in its own repository. In any add-on that vendors this plugin, propose a change named `redesign-skill-tests` that links this change and its pull request. It moves the submodule pointer, migrates the add-on's own cases with the same script, runs its first full Haiku run, and updates the skill-test step of its commit skill. Its pointer moves together with its migrated cases, because `check-sync.sh` runs the new check as soon as the pointer moves.
