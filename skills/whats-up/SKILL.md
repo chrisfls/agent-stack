@@ -16,8 +16,7 @@ The user, or the skill that runs this one, can name a scope. Without one, read e
 - `pr`: reads each pull request's state, and its feedback from people and bots that waits on the user
 - `pr-humans`: the same, with feedback from people only
 - `pr-bots`: the same, with feedback from bots only
-
-- `whats-up pr-bots 1234`: the bots' feedback on pull request 1234
+  - `whats-up pr-bots 1234`: the bots' feedback on pull request 1234
 
 ## Steps
 

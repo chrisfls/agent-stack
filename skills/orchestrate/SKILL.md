@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Use when leading work that other threads or agents do, from a central thread that starts them, talks with them and gathers their results.
+description: Use when leading work that child threads or agents do from this thread.
 disable-model-invocation: true
 ---
 

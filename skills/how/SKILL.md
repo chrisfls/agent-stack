@@ -1,23 +1,15 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+description: Use when the user asks how code works, wants a walkthrough before changing it, or asks where something should live, such as which package or layer owns it.
 disable-model-invocation: true
 ---
 
-<!-- Adapted from pstack's how skill, by poteto, MIT licensed: see LICENSE. Only the subagent call changed. -->
+<!-- Adapted from pstack's how skill, by poteto, MIT licensed: see LICENSE. -->
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+Answer how code works, without changing it.
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
-
-## 1. Explain
-
-Start one subagent, as [[skill:harnesses]] says, that explores and explains in one pass, and tell it to change no file. Give it the user's question and this brief:
-
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
-
-## 2. Present
-
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+1. When the scope is ambiguous, state your reading and go on.
+2. Start one subagent, as [[skill:harnesses]] says, with the user's question and this brief: "Explore the codebase and explain this area's architecture to a senior engineer new to it, so that they get a mental model good enough to start working in it confidently. Change no file."
+3. Present its answer, with only light edits for clarity or context from the conversation.
