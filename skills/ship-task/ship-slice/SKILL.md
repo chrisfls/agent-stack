@@ -4,8 +4,6 @@ description: Use when taking a change from the request to a pushed branch, or to
 disable-model-invocation: true
 metadata:
   owner: ship-task
-  index: engineering
-  index-trigger: when shipping a change
 ---
 
 # Ship slice

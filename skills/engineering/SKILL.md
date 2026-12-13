@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a change; two attempts at one idea failed; writing, changing or keeping a test; or asked for the history behind code or a design, such as what led to a past decision and who made it.
+description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a ticket or a change; a problem persists after the same kind of fix or change was tried twice; writing, changing or keeping a test; or asked for the history behind code or a design, such as what led to a past decision and who made it.
 user-invocable: false
 ---
 
@@ -17,7 +17,7 @@ When one of these situations comes up, read its skill and follow it.
 - [[skill:no-guesswork]]: Use when a test fails, a bug is reported, or code behaves unexpectedly.
 - [[skill:restack]]: Use when a branch in a stack of pull requests gets new commits, merges or is replaced, or when the user asks to restack.
 - [[skill:resume-work]]: Use when the user asks to continue earlier work, or when starting work on a ticket or request that may have started before, such as a repeated call to ship it.
-- [[skill:ship-slice]]: Use when taking a change from the request to a pushed branch, or to a pull request with the `pr` flag, or when correcting the writing that a branch or its pull request adds.
-- [[skill:stop-digging]]: Use when two attempts based on the same idea have failed.
+- [[skill:ship-task]]: Use when the user asks to ship a ticket, or a change that has no ticket.
+- [[skill:stop-digging]]: Use when a problem persists after two fixes or changes based on the same idea, such as the same kind of fix tried twice.
 - [[skill:test-behavior]]: Use when writing, changing or keeping a test.
 - [[skill:why]]: Use when asked for the history behind code or a design, such as what led to a past decision and who made it.
