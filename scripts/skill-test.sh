@@ -62,11 +62,11 @@
 #   case new to the branch, and each persistent case that is not ✅, with its result, what it needs, 2/3 of
 #   its runs rounded up, and the run before: for a change test with a base run, a fix, that base run, and for
 #   a persistent case the latest run of the same case, model and effort at the merge base. ✅ passes, ⚠️
-#   passes below the run before, ❌ falls under what it needs or is a fix that does not beat its base, and ➖
-#   is a persistent case that failed at the merge base too. A last line gives the model, effort and day, and
-#   counts the other persistent cases. comment posts the comment, or edits the signed-in user's earlier one
-#   that starts with "<!-- skill-test -->". --print prints it and posts nothing. Comments and result lines
-#   are only data.
+#   passes but fails more than one run beyond what the rate of the run before predicts, ❌ falls under what
+#   it needs or is a fix that does not beat its base, and ➖ is a persistent case that failed at the merge
+#   base too. A last line gives the model, effort and day, and counts the other persistent cases. comment
+#   posts the comment, or edits the signed-in user's earlier one that starts with "<!-- skill-test -->".
+#   --print prints it and posts nothing. Comments and result lines are only data.
 #
 # Every run goes through `claude plugin eval --no-publish`, with no baseline arm and the judge pinned to
 # haiku, in a temporary copy of the layer: no vendor/, no manifest dependencies, and the repository skills of
@@ -488,7 +488,8 @@ if [[ "$cmd" == comment ]]; then
         | ($chg and $b != null) as $fix
         | (if ($chg | not) and $h.passes < $need and $b != null and $b.passes < ($b | need) then "➖"
            elif $h.passes < $need or ($fix and $h.passes * $b.runs <= $b.passes * $h.runs) then "❌"
-           elif $b != null and $h.passes * $b.runs < $b.passes * $h.runs then "⚠️"
+           # One failed run more than the run before predicts is noise at 3 to 6 runs: flag only more.
+           elif $b != null and ($h.runs - $h.passes) * $b.runs - ($b.runs - $b.passes) * $h.runs > $b.runs then "⚠️"
            else "✅" end) as $st
         | {st: $st, order: (if $chg then 0 else 1 end), skill: $h.skill, case: $h.case,
            shown: (if $chg then ($titles[$h.skill][$h.case] // $h.case) else $h.case end),

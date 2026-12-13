@@ -47,7 +47,7 @@ Graders: `says: /re/flags` on the last message, `trace: /re/flags` on the sessio
 
 Commit `evals.jsonl` with the change and push it. Then run `skill-test.sh comment <PR>`, which posts one pull request comment from the latest run of each case the branch ran, and edits it when you run it again after a rerun. `--print` shows it without posting. The body carries no results.
 
-The comment's headline is ✅ pass, or ❌ fail when a row fails. It has a row for each change test, by its title, each new persistent case, and each persistent case that is not ✅: result, needed (2/3 of the runs, rounded up), and before, the base run of a fix or the default branch's run of a persistent case. ✅ passes, ⚠️ passes below before, ❌ is under needed or a fix that does not beat its base, ➖ fails on the default branch too. A last line counts the other persistent cases.
+The comment's headline is ✅ pass, or ❌ fail when a row fails. It has a row for each change test, by its title, each new persistent case, and each persistent case that is not ✅: result, needed (2/3 of the runs, rounded up), and before, the base run of a fix or the default branch's run of a persistent case. ✅ passes, ⚠️ passes but fails more than one run beyond what before's rate predicts, so 2/3 against 3/3 is still ✅, ❌ is under needed or a fix that does not beat its base, ➖ fails on the default branch too. A last line counts the other persistent cases.
 
 ## The check
 
