@@ -1,6 +1,6 @@
 # Demo video
 
-Decide whether the pull request deserves a demo video, and say in its body what the video shows.
+Say in the pull request's body what the demo video shows.
 
 - It deserves one when it changes a flow in the UI that a reviewer grasps faster by watching than by reading the diff.
   - Steps a user clicks through, an animation, a state that changes over time.

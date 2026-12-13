@@ -12,7 +12,7 @@ metadata:
 
 A slice is the part of a ticket, or of a change with no ticket, that one branch and its pull request hold. Take the branch of this thread's checkout from the request to a pushed, checked branch. Open or update its pull request only with the `pr` flag, which the user passes, such as `ship-slice pr`, or your brief sets.
 
-1. Find where the work stopped, as [[skill:resume-work]] says, and continue from the first step not done. Ask the user only about product behavior they leave open.
+1. Find where the work stopped, as [[skill:resume-work]] says. Ask the user only about product behavior they leave open.
    - When the branch's pull request is open, address its feedback first, with [[skill:address-code-reviews]].
 2. Work only in this checkout, as `chrisfls-stack:stay-in-your-lane` says. When the branch below in a stack has commits this one lacks, merge them first, as [[skill:restack]] says.
 3. Before changing code, write or update the documents the project asks for, as [[skill:know-your-audience]] says for docs.
