@@ -1,6 +1,6 @@
 ---
 name: skill-tests
-description: Use when a change adds or changes a skill, when writing or running a skill's trigger or change test, or after a model update.
+description: Use when a change adds or changes a skill, when writing or running a skill's persistent or change test, or after a model update.
 ---
 
 # Skill tests
