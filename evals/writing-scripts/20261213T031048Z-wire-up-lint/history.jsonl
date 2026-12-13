@@ -1,0 +1,2 @@
+{"date":"2026-12-13","sha":"85432da","model":"haiku","effort":"low","passes":0,"runs":6,"cost":0.02227695,"ref":"pre-pr-14","mode":"feature"}
+{"date":"2026-12-13","sha":"d6c6158","model":"haiku","effort":"low","passes":1,"runs":6,"cost":0.021829409999999997,"ref":"writing-scripts-change-tests","mode":"feature"}
