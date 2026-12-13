@@ -16,7 +16,7 @@ This stack follows the Pareto principle, also called the 80/20 rule: about 20% o
 
 - A skill is the default unit for knowledge, workflows, principles and conventions.
 - Add a rule, an always-loaded instruction, a custom agent, a hook or plugin code only when a skill cannot provide the behavior. Say why in the commit message.
-- Keep the always-loaded bootstrap to a few lines that tell the agent which skill to load first.
+- Keep the session context, which loads in every session, to a few lines for behavior that must hold from the first turn, such as a mode that starts on or which skill to load first.
 - Behavior that must always happen belongs in a script, a hook or a permission, not in prose. Prose is guidance, not enforcement.
 - Before adding a rule or skill, look for one that already covers the subject, and change it instead.
 
@@ -24,12 +24,16 @@ This stack follows the Pareto principle, also called the 80/20 rule: about 20% o
 
 Each fact lives in one place, and everything else points at it. A copy drifts from its source without anyone noticing.
 
-- Give each skill one concern, and keep that concern out of every other skill, so that each skill has a clear distinction from the rest.
+- Keep each concern in one skill and out of every other, so that no two skills overlap.
 - A skill builds on another by naming it at the step that needs it, and leaves that skill's details to it.
   - `address-reviews` runs `address-code-reviews` for each pull request, and says nothing about how to read pull requests or their comments.
 - When two skills need the same rule, keep it in the skill whose concern it is, and have the other name that skill.
 - When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
-- An add-on names the skill or file of this plugin that holds a fact, instead of copying it. When it changes a convention, it names the source it overrides and states only the difference.
+
+## Which plugin
+
+- Put a change generic to any project or person in this plugin. Put one specific to an employer, client, product or person in an add-on that builds on it, because this plugin is public, as `AGENTS.md` says.
+- An add-on names the skill or file of this plugin that holds a fact, instead of copying it. It changes a skill of this plugin only through an override, as the `override-skills` repository skill says.
 
 ## What stays in AGENTS.md
 
