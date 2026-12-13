@@ -4,7 +4,7 @@
 # put them (see check-placement.sh), that their overrides are declared (see check-overrides.sh), that
 # their skills are within the size limit (see check-skill-size.sh), that their skills' frontmatter
 # parses in Amp (see check-frontmatter.sh), that a README's skill catalog lists exactly their
-# skills (see check-readme.sh), and that each skill changed in their unpushed commits has its test
+# skills (see check-readme.sh), that Codex hides their hidden skills (see codex-skill-policy.sh), and that each skill changed in their unpushed commits has its test
 # recorded (see skill-test.sh check).
 #
 # Usage: check-sync.sh [--fetch] [path]
@@ -35,7 +35,7 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme skilltests
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme codex skilltests
   [[ "$path" == . ]] && dir="$root"
 
   if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
@@ -60,6 +60,10 @@ check() {
 
   if [[ -f "$dir/.claude-plugin/plugin.json" ]] && ! readme="$("$here/check-readme.sh" "$dir" 2>&1)"; then
     report "$path" "$readme"
+  fi
+
+  if ! codex="$("$here/codex-skill-policy.sh" --check "$dir" 2>&1)"; then
+    report "$path" "$codex"
   fi
 
   changes="$(git -C "$dir" status --porcelain --ignore-submodules=none)"

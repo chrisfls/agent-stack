@@ -1,0 +1,7 @@
+{
+  "session-context": {
+    "SessionStart": [
+      { "type": "command", "command": "./scripts/session-context.sh antigravity", "timeout": 10 }
+    ]
+  }
+}
