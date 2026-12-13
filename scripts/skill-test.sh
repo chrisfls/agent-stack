@@ -470,13 +470,15 @@ if [[ "$cmd" == comment ]]; then
       jq --arg s "$s" --arg c "$c" --arg t "$t" '.[$s][$c] = $t' "$tmp/titles.json" >"$tmp/titles.new"
       mv "$tmp/titles.new" "$tmp/titles.json"
     done
-  jq -nRr --slurpfile old "$tmp/before.json" --slurpfile titles "$tmp/titles.json" '
+  # The persistent tests the head still has, so that a test renamed with its skill shows no stale row.
+  g ls-tree --name-only "$head_oid" evals/ | sed -n 's|^evals/\(.*\)\.md$|\1|p' | jq -Rn '[inputs]' >"$tmp/kept.json"
+  jq -nRr --slurpfile old "$tmp/before.json" --slurpfile titles "$tmp/titles.json" --slurpfile kept "$tmp/kept.json" '
     def cell: tostring | gsub("[\r\n]+"; " ") | gsub("\\|"; "\\|");
     def key: [.kind, .skill, .case, .model, .effort] | map(tostring) | join("\u0000");
     def need: (2 * .runs + 2) / 3 | floor;
     def pr: "\(.passes)/\(.runs)";
-    $old[0] as $old | $titles[0] as $titles
-    | '"$lines"' | group_by(key) | map(
+    $old[0] as $old | $titles[0] as $titles | $kept[0] as $kept
+    | '"$lines"' | map(select(.kind == "change" or (.skill as $s | $kept | index($s)))) | group_by(key) | map(
         sort_by(.date) as $runs
         | ($runs | map(select(.ref != "base")) | last) as $h
         | ($runs | map(select(.ref == "base")) | last) as $base
