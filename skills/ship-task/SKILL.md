@@ -2,6 +2,9 @@
 name: ship-task
 description: Use when the user asks to ship a ticket, or a change that has no ticket.
 disable-model-invocation: true
+metadata:
+  index: engineering
+  index-trigger: when shipping a ticket or a change
 ---
 
 # Ship task
