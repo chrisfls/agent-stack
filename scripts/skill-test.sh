@@ -25,6 +25,7 @@
 #     says: /regex/flags   the last message matches     trace: /regex/flags   the session trace matches
 #     reads: regex         a Read of a matching path    uses: Tool [regex]    a call of Tool, with matching input
 #     judge: question      a model answers yes; at most one per case
+#     not says: or not trace: passes when the regex does not match
 #   Every case also gets a generated "loaded" grader, a regex over the trace that sees a Skill call for the
 #   skill or a Read of its SKILL.md. It must match, except in a skip case or a change test with expect: skip,
 #   where it must not, and a case that expects a load and whose prompt starts with the skill's own command,
@@ -200,9 +201,11 @@ split_test() {
       target = out "/" cur "/prompt.md"; label = "the prompt of " c
     }
     # One "- <kind>: <argument>" line of a Passes when list, as a native grader file named <kind>-<n>.
-    function grader(t,   k, arg, re, flags, tool, f) {
+    function grader(t,   k, arg, re, flags, tool, f, neg) {
+      neg = sub(/^not[[:space:]]+/, "", t)
       k = t; sub(/:.*/, "", k); arg = trim(substr(t, length(k) + 2))
       if (t !~ /^[a-z]+:/ || k !~ /^(says|trace|reads|uses|judge)$/) { err("\"- " t "\" under Passes when is not says:, trace:, reads:, uses: or judge:"); return }
+      if (neg && k !~ /^(says|trace)$/) { err("\"- not " t "\": only says: and trace: take not"); return }
       if (arg == "") { err("\"- " t "\" needs an argument"); return }
       graders[cur]++
       f = out "/" cur "/graders/" k "-" (++count[cur SUBSEP k]) ".md"
@@ -210,7 +213,7 @@ split_test() {
       if (k == "says" || k == "trace") {
         if (arg !~ /^\/.+\/[a-z]*$/) { err(k ": takes a /regex/ with optional flags, such as /typecheck/i, in " cur); return }
         flags = arg; sub(/.*\//, "", flags); re = substr(arg, 2, length(arg) - length(flags) - 2)
-        printf "---\ntype: regex\nmatch: contains\ntarget: %s\n%s---\n%s\n", (k == "says" ? "last_message" : "trace"),
+        printf "---\ntype: regex\nmatch: %s\ntarget: %s\n%s---\n%s\n", (neg ? "not_contains" : "contains"), (k == "says" ? "last_message" : "trace"),
           (flags == "" ? "" : "flags: " flags "\n"), re > f
       } else if (k == "reads" || k == "uses") {
         if (k == "reads") { tool = "Read"; re = arg } else { tool = arg; sub(/[[:space:]].*/, "", tool); re = trim(substr(arg, length(tool) + 1)) }

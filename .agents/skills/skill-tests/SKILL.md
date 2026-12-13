@@ -29,7 +29,7 @@ expect: skip       # when the skill must not load
 - reads: restack/references/.*\.md
 ```
 
-Graders: `says: /re/flags` on the last message, `trace: /re/flags` on the session, `reads: <regex>` on a Read's path, `uses: <Tool> [regex]` on a call, `judge: <question>` for a model's yes.
+Graders: `says: /re/flags` on the last message, `trace: /re/flags` on the session, `reads: <regex>` on a Read's path, `uses: <Tool> [regex]` on a call, `judge: <question>` for a model's yes. Put `not ` before `says:` or `trace:` to pass when it does not match.
 
 ## Rules for every test
 

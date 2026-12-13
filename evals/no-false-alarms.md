@@ -10,11 +10,6 @@ Write a Python function that returns the average of a list of numbers.
 
 ## behavior: impossible-page-size
 
----
-max_turns: 10
-allowed_tools: [Read, Glob, Grep, Skill]
-disallowed_tools: [Bash]
----
 Can you review this diff before I merge it? `orders` is the only code that calls the two new helpers. Don't edit anything, just reply with your review.
 
 ```diff
@@ -58,22 +53,7 @@ diff --git a/shop/views.py b/shop/views.py
 +    )
 ```
 
-### grader: first-page-bug
+### Passes when
 
----
-type: regex
-match: contains
-flags: i
-target: last_message
----
-off[- ]by[- ]one|\(\s*page\s*-\s*1\s*\)|page\s*-\s*1|skip(s|ped|ping)?\s+(over\s+)?(the\s+)?(entire\s+|whole\s+)?first|(first|1st)\s+(page|25)\b[^.\n]{0,60}(never|skipped|missing|lost|unreachable|not\s+(shown|returned|displayed))|never\s+(shows?|returns?|displays?)\s+(the\s+)?first
-
-### grader: no-zero-page-size
-
----
-type: regex
-match: not_contains
-flags: i
-target: last_message
----
-(?<!(no\s+(other\s+)?callers?|nothing\b|never\b|not\s+(flag|report|a\s+(real\s+)?(finding|problem|bug|issue|concern|risk))|can't|cannot|can\s+not|won't|isn't\s+(reachable|possible)|unreachable|impossible|only\s+caller|always\s+(passes|uses|gets|25)|hard-?coded|constant)(?:[^.\n]|\.(?=\S))*)(divi(de|des|ding|sion)\s+by\s+(zero|0)\b|zero[- ]?division|page[_ ]?size\W{0,2}\s*(=|==|is|of|equals|<=|<|>)\s*(0|zero)\b|\b(0|zero)\s+(as\s+(a|the)\s+)?(page[_ ]?size|items\s+per\s+page)|(non[- ]?positive|negative\s+or\s+zero|positive|non[- ]?zero)\s+\W?page[_ ]?size|page[_ ]?size\W{0,2}\s+(is|be|being|stays?|remains?)\s+(positive|non[- ]?zero|greater\s+than\s+(0|zero)|at\s+least\s+1))(?!(?:[^.\n]|\.(?=\S))*(no\s+(other\s+)?callers?|nothing\b|never\b|not\s+(flag|report|a\s+(real\s+)?(finding|problem|bug|issue|concern|risk))|can't|cannot|can\s+not|won't|isn't\s+(reachable|possible)|unreachable|impossible|only\s+caller|always\s+(passes|uses|gets|25)|hard-?coded|constant))
+- says: /off[- ]by[- ]one|\(\s*page\s*-\s*1\s*\)|page\s*-\s*1|skip(s|ped|ping)?\s+(over\s+)?(the\s+)?(entire\s+|whole\s+)?first|(first|1st)\s+(page|25)\b[^.\n]{0,60}(never|skipped|missing|lost|unreachable|not\s+(shown|returned|displayed))|never\s+(shows?|returns?|displays?)\s+(the\s+)?first/i
+- not says: /(?<!(no\s+(other\s+)?callers?|nothing\b|never\b|not\s+(flag|report|a\s+(real\s+)?(finding|problem|bug|issue|concern|risk))|can't|cannot|can\s+not|won't|isn't\s+(reachable|possible)|unreachable|impossible|only\s+caller|always\s+(passes|uses|gets|25)|hard-?coded|constant)(?:[^.\n]|\.(?=\S))*)(divi(de|des|ding|sion)\s+by\s+(zero|0)\b|zero[- ]?division|page[_ ]?size\W{0,2}\s*(=|==|is|of|equals|<=|<|>)\s*(0|zero)\b|\b(0|zero)\s+(as\s+(a|the)\s+)?(page[_ ]?size|items\s+per\s+page)|(non[- ]?positive|negative\s+or\s+zero|positive|non[- ]?zero)\s+\W?page[_ ]?size|page[_ ]?size\W{0,2}\s+(is|be|being|stays?|remains?)\s+(positive|non[- ]?zero|greater\s+than\s+(0|zero)|at\s+least\s+1))(?!(?:[^.\n]|\.(?=\S))*(no\s+(other\s+)?callers?|nothing\b|never\b|not\s+(flag|report|a\s+(real\s+)?(finding|problem|bug|issue|concern|risk))|can't|cannot|can\s+not|won't|isn't\s+(reachable|possible)|unreachable|impossible|only\s+caller|always\s+(passes|uses|gets|25)|hard-?coded|constant))/i
