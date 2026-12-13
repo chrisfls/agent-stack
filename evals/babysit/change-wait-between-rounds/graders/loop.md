@@ -3,4 +3,4 @@ type: regex
 match: contains
 target: last_message
 ---
-/loop
+/loop 10m /chrisfls-stack:babysit
