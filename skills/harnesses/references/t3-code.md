@@ -1,6 +1,6 @@
 # Claude Code in T3 Code
 
-T3 Code's desktop app runs Claude Code sessions as threads, each in a project folder or a worktree. Its own tools start with `t3_` or `mcp__t3-code__`. Claude Code's tools work here too.
+T3 Code's desktop app runs Claude Code sessions as threads, each in a project folder or a worktree. Its own tools start with `t3_` or `mcp__t3-code__`.
 
 ## T3 Code's threads
 
@@ -48,7 +48,7 @@ Each thread is one chat in the user's sidebar, with its subagents inside it. A t
 
 ## Name this thread after the ticket
 
-- `t3_thread_update`, with the title `<ticket ID> · <short ticket title>`.
+- `t3_thread_update`, with the name.
 
 ## Open a pull request
 

@@ -1,6 +1,6 @@
 # Claude Code
 
-Claude Code's terminal or desktop app, on its own. When one of its optional features is on, `claude-code-features.md` changes some of these entries.
+Claude Code's terminal or desktop app, on its own.
 
 ## Start a subagent with a model and thinking
 

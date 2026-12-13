@@ -1,9 +1,8 @@
 # Claude Code in Paseo
 
-Paseo is a daemon on the user's machine that runs coding agents, which the user drives from Paseo's desktop, phone or web app. It gives each agent its `mcp__paseo__*` tools and sets `PASEO_AGENT_ID` to the agent's own ID. Claude Code's tools work here too.
+Paseo is a daemon on the user's machine that runs coding agents, which the user drives from Paseo's desktop, phone or web app. It gives each agent its `mcp__paseo__*` tools and sets `PASEO_AGENT_ID` to the agent's own ID.
 
 - A workspace is a project folder or a worktree, and holds the agents that work in it.
-- An agent that this agent starts with `create_agent` is its subagent, and Paseo tells this agent when it finishes. End the turn and wait for that, instead of polling it.
 - Leave the `follow_*` tools alone, because Paseo does not document them.
 
 ## Start a subagent with a model and thinking

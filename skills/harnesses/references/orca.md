@@ -1,6 +1,6 @@
 # Claude Code in Orca
 
-Orca is a desktop app that runs terminal agents, such as Claude Code, in parallel worktrees, each a workspace in its sidebar. Claude Code's tools work here too.
+Orca is a desktop app that runs terminal agents, such as Claude Code, in parallel worktrees, each a workspace in its sidebar.
 
 - Agents drive Orca with its command-line tool. Run the one that `ORCA_CLI_COMMAND` names when it is set, and `orca` otherwise. Below, `orca` stands for it.
 - Before the first Orca command, load the guide that matches the installed version: `orca skills get orca-cli`. Load `orca skills get orchestration` for agents that report back, and `orca skills get orca-computer-use` for a desktop app.

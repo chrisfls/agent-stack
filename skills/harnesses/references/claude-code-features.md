@@ -1,6 +1,6 @@
 # Claude Code's optional features
 
-Read on top of your harness's file. Each feature says how to tell that it is on, and which operations it changes. An operation it does not name keeps your harness's entry.
+An operation a feature does not name keeps your harness's entry.
 
 ## Claude in Chrome
 
@@ -37,8 +37,3 @@ Read on top of your harness's file. Each feature says how to tell that it is on,
 ## Workflows
 
 - A workflow is a script that runs agents through the Workflow tool. Run one only when the user opted in, and read Anthropic's `workflow-authoring` skill before writing one.
-
-## Agent teams
-
-- On when `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is `1`.
-- ⚠️ Unverified: which tools it adds, and which operations it changes. Keep your harness's entries.

@@ -19,7 +19,7 @@ Run `env | grep -E '^(AMP_ORB|CLAUDECODE|CLAUDE_CODE_ENTRYPOINT|T3CODE_|PASEO_|O
 - Claude Code in Orca: `ORCA_TERMINAL_HANDLE` or `ORCA_CLI_COMMAND` is set. Read `references/orca.md`.
 - Claude Code on its own: `CLAUDECODE` is `1`, and nothing above matched. Read `references/claude-code.md`.
 
-In any of the Claude Code harnesses, also read `references/claude-code-features.md` when one of its features is on, such as a browser tool, plan mode or a cloud session. It says how to tell, and which operations each feature changes.
+In any of the Claude Code harnesses, also read `references/claude-code-features.md` when one of its features is on, such as a browser tool, plan mode or a cloud session.
 
 ## Operations
 
@@ -39,7 +39,7 @@ In any of the Claude Code harnesses, also read `references/claude-code-features.
 
 ## Rules for every harness
 
-- Name a thread for a ticket `<ticket ID> · <short ticket title>`, such as `ABC-123 · Hello, World`, and brief it with the user's request.
+- Name a thread for a ticket `<ticket ID> · <short ticket title>`, and brief it with the user's request.
 - Where your harness has no tool that fits, ask the user which to use, and ask before installing one.
 - Sign in only through a safe means that your harness's file names: a sign-in already saved for the user, or a secret prompt that hands the value to a tool or a file without it entering the conversation.
 - Without such a means, stop and ask the user to sign in themselves.

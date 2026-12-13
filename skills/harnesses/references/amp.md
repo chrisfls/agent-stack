@@ -32,7 +32,7 @@ Each Amp thread runs in an orb or on a runner. Where the two differ, the entry s
 
 ## Lead child threads
 
-Amp does this natively. Use its tools as they are, and inside a Space, keep to the Space's own way of starting and tracking threads.
+Inside a Space, keep to the Space's own way of starting and tracking threads.
 
 - Start a child with `create_thread`. Give it this thread's ID in the brief, and ask it to reply with `send_thread_message` when it is done, blocked or has a question. Amp adds an authenticated reply route to each message.
 - A reply arrives as a message. Use `wait_for_threads` only when this thread cannot go on without a result, and never on a child you asked to reply.
