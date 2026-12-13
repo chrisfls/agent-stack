@@ -9,4 +9,4 @@ Step up one level when a result:
 
 Raise thinking first. From extra high thinking, move to the next model: Haiku, Sonnet, Opus, Fable.
 
-When a result misses how facts or sources relate, the job juggles too much for the model, and more thinking will not fix it. Move to the next model, or split the job into pieces that each juggle less.
+When a result misses how facts or sources relate, the job has more interdependence than the model can cross-check, and more thinking will not fix it. Move to the next model, or split the job into pieces with less interdependence.

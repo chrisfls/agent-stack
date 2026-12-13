@@ -6,40 +6,40 @@ user-invocable: false
 
 # Right-size agents
 
-Pick each agent's model and thinking from its job, for the best accuracy at the speed the job needs. Each model has its strength:
+Pick each agent's model and thinking from its job, for the best accuracy at the speed the job needs.
 
-- Haiku: speed, for high volume, and deep checks of a few facts.
-- Sonnet: precision, for edits and other exact work.
-- Opus: attention and creativity, for new code, planning, review, insight and work the user must trust.
-- Fable: the widest knowledge, for the deepest insight and creativity, high-risk plans and crises.
+## Interdependence and depth
 
-## Juggling
+Interdependence is how many facts, sources or constraints of a job depend on each other, so that the agent must cross-check them at once:
 
-<!-- provisional name -->
-Juggling is how many facts, sources or constraints an agent must hold at once and check against each other, apart from how hard each is and how much it reads. More thinking does not make up for weak juggling.
+- None: each item can be checked on its own, such as three fields of one file.
+- Two-way: each check compares two things, such as code against its spec.
+- Many-way: a check depends on three or more things, or on how other results relate, such as an endpoint across its docs, schema and handler.
 
-- Low, such as checking a few properties of one thing: Haiku at high or extra high thinking.
-- Moderate, such as comparing two sources: Sonnet, never Haiku. For a lot of it, split it into low-juggling pieces, or use Opus.
-- High, such as cross-checking three or more sources, files or claims: Opus or Fable.
+Depth is how hard the reasoning about each item is: shallow to look up, match or compare, deep to reason through cases, causes or edge conditions.
 
-## By job
+| Interdependence | Shallow | Deep |
+|---|---|---|
+| None | Haiku low | Haiku high or extra high |
+| Two-way | Sonnet low or medium | Sonnet high or extra high |
+| Many-way | Opus low | Opus medium or high |
 
-- Large-volume research or reading needing little judgment: Haiku, the lowest thinking
-  - Large volume: a whole repository or more, or open-ended logs, notes or web results.
-- Editing existing code: Sonnet high, or extra high when accuracy matters over speed
-- Writing new code: Opus medium
-- Code review: Opus medium
-- Reviewing a draft message: Sonnet high
-- Orchestrating threads, or leading a long session: Opus low or medium. Start each agent on the model its job calls for, cheaper or stronger than yours, and lead them as [[skill:orchestrate]] says.
-- Validation, such as checking a change or a claim: Haiku high or extra high when each check juggles little, or else Opus low
-- Planning and architecture: Opus high, or Fable low for the hardest or riskiest designs
-- Verifying a high-risk plan, or a fix during a crisis such as an outage: Fable low or medium
-- Deciding in the user's place, when they are not to be asked: Opus high, or Fable low, medium or high as the decision gets more critical
-  - A decision gets more critical as its complexity, blast radius and risk grow, such as a risk to data or money.
-- Insight or creative work across many fields, such as the cause of a hard problem: Fable medium
-- Anything else: Sonnet medium
+Opus low suits work that is wide but shallow, such as orchestrating agents, leading a long session, triaging review findings, checking a change stays consistent across files, or a quick call that weighs several constraints.
 
-Keep Opus off high volume, except code review. For low juggling, Haiku extra high beats Sonnet low.
+More thinking moves a pick right, and never makes up for interdependence. When a result misses how things relate, move down a row.
+
+## Then adjust
+
+- Large volume, a whole repository or more, or open-ended logs, notes or web results: split it into pieces with no interdependence, for Haiku. Keep Opus off it, except code review.
+- Validation, such as checking a change, a claim or a config: the Deep column, since a missed error costs more than the thinking.
+- Writing new code: Opus medium. Editing existing code: Sonnet high, or extra high when accuracy matters over speed.
+- Code review: Opus medium. Reviewing a draft message: Sonnet high.
+- Planning and architecture: Opus high, or Fable low for the hardest or riskiest designs.
+- Verifying a high-risk plan, or a fix during a crisis such as an outage: Fable low or medium.
+- Deciding in the user's place, when they are not to be asked: Opus high, or Fable low to high as complexity, blast radius and risk to data or money grow.
+- Insight or creative work across many fields, such as the cause of a hard problem: Fable medium.
+
+Start each agent on the model its job calls for, cheaper or stronger than yours, and lead them as [[skill:orchestrate]] says.
 
 ## Step up
 
