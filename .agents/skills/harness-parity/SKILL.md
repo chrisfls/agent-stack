@@ -11,7 +11,7 @@ Every harness must behave the same way. They do not need to use the same mechani
 
 Read the file in `references/` that the change needs:
 
-- An adapter, a hook, the session context, skill visibility, nested skills, `AGENTS.md` or repository skills: `skill-delivery.md`.
+- An adapter, a hook, the session context, hidden skills (`disable-model-invocation`), nested skills, `AGENTS.md` or repository skills: `skill-delivery.md`.
 - A repository that vendors this one, or a change to what it copies or links: `vendoring.md`.
 
 ## Skills
