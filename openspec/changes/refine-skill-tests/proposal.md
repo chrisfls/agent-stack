@@ -15,7 +15,7 @@ Two open pull requests also wrote change tests for changes that alter no require
 
 - A change test may say `expect: skip`. The generated `loaded` grader then passes only when the skill stays unloaded, as in a skip case.
 - A change test lives in `evals/<skill>/<YYYYMMDDTHHMMZ>.md`, with seconds when two tests of a skill fall in one minute. The folder names the skill, so `skill:` leaves the frontmatter.
-- A change test is one frontmatter block, a `# title`, the prompt, and a `## Passes when` list of one-line graders: `says:`, `trace:`, `reads:`, `uses:` and `judge:`. Behavior cases in `evals/<skill>.md` use the same list under `### Passes when`. Tools and turns have defaults.
+- A change test is one frontmatter block, a `# title`, the prompt, and a `## Passes when` list of one-line graders: `says:`, `trace:`, `reads:`, `uses:` and `judge:`, and `not says:` or `not trace:` for a pattern that must be absent. Behavior cases in `evals/<skill>.md` use the same list under `### Passes when`. Tools and turns have defaults.
 - `change:` names a folder of `openspec/changes/`, active or archived, or says `none` for a change that alters no requirement. `check` verifies it.
 - Results go to `evals.jsonl` at the layer root, and each line's `date` is a full UTC time. Readers take the older date-only lines as they are, and pick the latest run by time.
 - Every existing change test and behavior case is converted. Nothing reads the old format.

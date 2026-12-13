@@ -16,6 +16,7 @@ A change to a skill's behavior SHALL add a change test, one file `evals/<skill>/
 - GIVEN a change test
 - WHEN the agent writes its `## Passes when` list
 - THEN each line is `says: /regex/flags` on the last message, `trace: /regex/flags` on the session, `reads: <regex>` on the path of a Read, `uses: <Tool> [regex]` on a tool call, or `judge: <question>` for a model's yes
+- AND `not` before `says:` or `trace:` passes when the regex does not match
 - AND the test has at most one `judge:`
 - AND it runs with at most 10 turns and only Read, Glob, Grep and Skill, unless its frontmatter sets `max_turns`, `tools` or `disallowed_tools`
 
