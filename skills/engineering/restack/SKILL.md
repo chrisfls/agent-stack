@@ -23,8 +23,11 @@ In a stack of pull requests, each pull request's base is the branch of the one b
    - Hurry rule: restack at once, without waiting for the stack to be idle.
    - Retarget a pull request as soon as the branch below it merges or is replaced, even when the stack is not idle.
    - Merge the branch below into a branch you are about to edit, even when the stack is not idle. The branches above that one still wait.
-3. For each branch above the change, lowest first, retarget its pull request and merge, by what happened to the branch below. Merge in a temporary worktree, so that no thread's checkout changes.
-   - Read `references/retarget-and-merge.md` for each case.
+3. For each branch above the change, lowest first, retarget its pull request and merge. Merge in a temporary worktree, so that no thread's checkout changes.
+   - New commits below: same base; merge `origin/<branch below>`.
+   - Merged below: retarget to the default branch; merge `origin/<default branch>`.
+   - Replaced below: retarget to the replacement; merge `origin/<replacement>`.
+   - GitHub often retargets after a merged branch is deleted: read the base before `gh pr edit <number> --base <branch>`.
    - `git worktree add --detach <dir> origin/<branch>`
 4. Merge with `git -c rerere.enabled=false merge <ref>`, so that an old conflict resolution is not reused unseen.
    - Rebase instead only a branch that was never pushed and has no branch above it, because rebasing a pushed branch needs a force-push.

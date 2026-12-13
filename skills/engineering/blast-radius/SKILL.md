@@ -31,12 +31,18 @@ Level 4 is usually one small script that imports the library the app ships, and 
 ## Steps
 
 1. Read the change: the pull request and its commits, the symbols it adds, changes and deletes, and what it now does differently, including what the diff does not spell out.
-2. Find the one fact it is safe because of, such as "this call only drops cache entries that are already dead". When it holds, most risky cases clear at once. Spend your time here, not on a long list of maybes.
+2. Find the one fact it is safe because of. When it holds, most risky cases clear at once. Spend your time here, not on a long list of maybes.
+   - "This call only drops cache entries that are already dead."
 3. Look where a search stops.
    - The source of each library it calls, at its pinned version, with any local patch.
    - When things run: microtasks, teardown, the framework's lifecycle.
    - What a symbol search misses: JSON an API returns, a database column, a wire format, another language that reads the same bytes, a feature flag, code a few hops downstream.
-4. Give each risk a real chance of happening and a real cost. Keep the confirmed risks, and list the ones you checked and cleared apart. Cite a real `file:line`. A search that finds nothing is an answer too. Never invent a caller or an API.
+4. Weigh each risk.
+   - Give each risk a real chance of happening and a real cost.
+   - Keep the confirmed risks, and list the ones you checked and cleared apart.
+   - Cite a real `file:line`.
+   - A search that finds nothing is an answer too.
+   - Never invent a caller or an API.
 5. Prove the one fact with a script or test that runs the real code, and show its output.
 
 ## Report

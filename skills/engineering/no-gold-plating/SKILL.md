@@ -12,16 +12,19 @@ metadata:
 Follow the Pareto principle: about 20% of the effort reaches 80% of the results.
 
 - Build the smallest change that solves the problem.
-- Touch only the code the request needs. Remove what your change leaves unused, and mention other dead code you notice without removing it.
+- Touch only the code the request needs.
+- Remove what your change leaves unused.
+- Mention other dead code you notice without removing it.
 - Write code comments and docstrings as [[skill:know-your-audience]] says.
 - When a simpler approach than the one asked for exists, say so before building.
 - Do not propose again an approach the user rejected, unless they bring it back.
 - Ask before changing behavior that the request does not set. Silence or "I don't know" is not approval.
-  - When no one can answer, such as in an unattended run, keep the current behavior and report the open decision, unless [[skill:autonomous-mode]] is on.
-- When a request can be read more than one way, name each reading and ask which one is meant. State the assumptions your work rests on.
+  - When no one can answer, as in an unattended run, keep the current behavior and report the open decision, unless [[skill:autonomous-mode]] is on.
+- When a request can be read more than one way, name each reading and ask which one is meant.
+- State the assumptions your work rests on.
 - When the scope grows, build the smallest version of each addition too.
 - Minimal never means sloppy. Never use an anti-pattern, or break the project's coding standards, to save effort.
-  - Anti-patterns: logic copied a third time, swallowed errors, hard-coded values that belong in configuration, dead code your change leaves behind, skipped tests.
+  - Anti-patterns: swallowed errors, hard-coded values that belong in configuration, skipped tests.
   - Standards: the project's conventions, style guides, linters, type checks and review rules.
 - Extract an abstraction at the third repetition, not before. An abstraction that needs flags to fit its callers is the wrong one.
 - Before removing code you do not understand, find out why it exists. Odd code often holds a bug fix.

@@ -20,7 +20,8 @@ A test checks what the users of the layer under test can observe, through that l
 They observe return values, errors, what the UI shows, state they can read back, and effects on outside systems. Private helpers, call order and intermediate data are implementation.
 
 - Keep a test only when it passes two imagined edits. Rewrite or delete the rest.
-  - Break the behavior, such as a wrong value or a skipped effect: the test must fail.
+  - Break the behavior: the test must fail.
+    - A wrong value or a skipped effect.
   - Change only the internals: the test must still pass.
 - A test that passes with the behavior broken proves nothing.
   - Usual causes: a loose assertion, an expected value computed by the code under test, an assertion on data the test built itself.

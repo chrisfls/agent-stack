@@ -20,4 +20,5 @@ Two attempts share an idea when they assume the same cause or the same fix, even
 6. Stop and report the idea, each attempt, the check and its result, and ask how to go on, when:
    - that attempt failed too;
    - you have no other cause to test;
-   - the next attempt can't be reverted, or takes more than about ten minutes, such as a full CI run.
+   - the next attempt can't be reverted, or takes more than about ten minutes.
+     - A full CI run.
