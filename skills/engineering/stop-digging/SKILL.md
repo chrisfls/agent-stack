@@ -1,11 +1,11 @@
 ---
 name: stop-digging
-description: Use when two attempts based on the same idea have failed.
+description: Use when a problem persists after two fixes or changes based on the same idea, such as the same kind of fix tried twice.
 disable-model-invocation: true
 metadata:
   owner: engineering
   index: engineering
-  index-trigger: when two attempts at one idea failed
+  index-trigger: when a problem persists after the same kind of fix or change was tried twice
 ---
 
 # Stop digging
