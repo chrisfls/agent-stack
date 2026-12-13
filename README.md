@@ -60,6 +60,7 @@ Start a command with `/chrisfls-stack:<name>` in Claude Code, or with `Use <name
 | Continue work that stopped | `resume-work` |
 | See what could break outside a change | `blast-radius` |
 | Answer the feedback on your pull requests | `address-reviews` |
+| Keep answering it until nothing waits on you | `babysit` |
 | See your pull requests, tickets and the feedback on them | `whats-up` |
 
 ## How the skills load
@@ -94,6 +95,7 @@ Each name links to the skill's instructions.
 | ✨ [`address-reviews`](skills/address-reviews/SKILL.md) | Address the feedback on a ticket and its pull requests. |
 | ✨ [`address-code-reviews`](skills/address-reviews/address-code-reviews/SKILL.md) | Address the reviews of a pull request. |
 | ✨ [`address-product-reviews`](skills/address-reviews/address-product-reviews/SKILL.md) | Address the questions and requests in a ticket's comments. |
+| ✨ [`babysit`](skills/babysit/SKILL.md) | Address the feedback on your work in rounds, until nothing waits on you. |
 | [`keep-work-pushed`](skills/always-push-mode/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
 | [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md) | Run the project's checks before committing or pushing. |
 | [`ask-before-notifying`](skills/draft-first-mode/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |

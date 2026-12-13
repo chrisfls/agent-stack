@@ -52,6 +52,10 @@ Paseo is a daemon on the user's machine that runs coding agents, which the user 
 
 - `gh pr checks <number> --watch`.
 
+## Watch a pull request
+
+- Claude Code has no tool that wakes on a new review. End the turn, and tell the user to start the rounds with `/loop 10m /chrisfls-stack:babysit <number>`.
+
 ## Run the app for the user to try
 
 - When the repository declares scripts, which `list_workspace_scripts` lists: `start_workspace_script`, and give the user the proxy URL it reports, which also opens from Paseo's phone app.
