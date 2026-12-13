@@ -65,7 +65,11 @@ Inside a Space, keep to the Space's own way of starting and tracking threads.
 
 ## Watch a pull request
 
-- Amp has no tool that wakes on a new review. End the turn, and tell the user to run babysit again when feedback arrives.
+- Subscribe this thread, with Amp's GitHub subscription, to the pull request's comments and reviews, and to the checks of its head commit. Events then continue this thread, not a new one.
+- Subscribe to the checks again after each push, because a checks subscription follows one commit.
+- End the turn. On each event, run the next round: the subscription carries no instructions.
+- It needs the Amp GitHub App on the repository. Without it, tell the user to run babysit again when feedback arrives.
+- Unverified: whether an event wakes a paused orb, and what happens to events while a runner is offline.
 
 ## Run the app for the user to try
 
