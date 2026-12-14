@@ -12,7 +12,7 @@ Pick the model and thinking for a subagent or a new thread, never for work you d
 
 Start these jobs here, and skip the rest:
 
-- Planning, architecture, or deciding in the user's place: Opus high, or Fable low for the hardest or riskiest.
+- Planning, architecture, or deciding in the user's place: Fable low when it is open-ended, Opus high when it is well defined.
 - Changing, deleting or deploying data, or other work that is hard to undo: Opus high. Only checking such things is not this.
 - Insight or creative work across fields, such as the cause of a hard problem: Fable medium.
 - Writing new code, or reviewing code: Opus medium. Editing existing code: Sonnet high.
