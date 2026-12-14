@@ -19,8 +19,15 @@ Antigravity reads hooks only from a root `hooks.json`, as named groups, and read
 
 Antigravity honors `disable-model-invocation`, so hidden skills need nothing more there.
 
+## Checked in each harness
+
+Codex CLI 0.174.0 and Antigravity CLI 1.5.28, each with the plugin installed from a local clone:
+
+- The model's skill list held only the six listed skills.
+- The session note arrived, with the path of the installed copy. In Codex it arrived only once the hook was trusted, as the README says.
+- A hidden command typed by the user, `$chrisfls-stack:how` in Codex and `/how` in Antigravity, read its `SKILL.md` from that path and answered.
+
 ## Open questions
 
 - Antigravity offers every skill it registers as `/<name>`, hidden top-level skills included, and has no field that hides one from that list.
-- Neither harness was run with a model, so no session confirmed that the note arrives or that a hidden skill loads from it.
 - Add-ons are left to a later change.
