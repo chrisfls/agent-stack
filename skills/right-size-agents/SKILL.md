@@ -14,9 +14,11 @@ Start these jobs here, and skip the rest:
 
 - Planning, architecture, or deciding in the user's place: Fable low when it is open-ended, Opus high when it is well defined.
 - Changing, deleting or deploying data, or other work that is hard to undo: Opus high. Only checking such things is not this.
-- Insight or creative work across fields, such as the cause of a hard problem: Fable medium.
-- Writing new code, or reviewing code: Opus medium. Editing existing code: Sonnet high.
+- Brainstorming, or insight across fields, such as the cause of a hard problem: Fable medium.
+- Writing new code, or routine code review: Opus medium. Reviewing a complex architecture: Fable low. Editing existing code: Sonnet high.
 - Orchestrating agents or leading a long session: Opus low or medium.
+
+Fable decides what to do far better than Opus, but does it only a little better, at about twice the price. Pick it only when you are sure the job needs it, and Opus extra high when unsure. Give Fable the goal and constraints, not the steps, since a detailed brief wastes its advantage.
 
 ## Model
 
