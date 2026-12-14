@@ -1,3 +1,7 @@
+---
+fixture: none
+---
+
 # harness-parity
 
 ## trigger

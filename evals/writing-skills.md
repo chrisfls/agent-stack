@@ -1,5 +1,6 @@
 ---
 max_turns: 12
+fixture: none
 ---
 
 # writing-skills

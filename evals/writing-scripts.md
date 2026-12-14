@@ -1,3 +1,7 @@
+---
+fixture: none
+---
+
 # writing-scripts
 
 ## behavior: header-names-env-vars
