@@ -19,5 +19,5 @@ When one of these situations comes up, read its skill and follow it.
 - [[skill:resume-work]]: Use when the user asks to continue earlier work, or when starting work on a ticket or request that may have started before, such as a repeated call to ship it.
 - [[skill:ship-task]]: Use when the user asks to ship a ticket, or a change that has no ticket.
 - [[skill:stop-digging]]: Use when a problem persists after two fixes or changes based on the same idea, such as the same kind of fix tried twice.
-- [[skill:test-behavior]]: Use when writing, changing or keeping a test.
+- [[skill:testing]]: Use when writing, changing or keeping a test.
 - [[skill:why]]: Use when asked for the history behind code or a design, such as what led to a past decision and who made it.

@@ -1,3 +1,7 @@
+---
+fixture: none
+---
+
 # skill-tests
 
 ## trigger
