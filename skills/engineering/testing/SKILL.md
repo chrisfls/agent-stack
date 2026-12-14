@@ -1,5 +1,5 @@
 ---
-name: test-behavior
+name: testing
 description: Use when writing, changing or keeping a test.
 disable-model-invocation: true
 user-invocable: false
@@ -9,7 +9,7 @@ metadata:
 
 <!-- Adapted from pstack's principle-test-behavior-not-implementation skill, by poteto, MIT licensed: see LICENSE. -->
 
-# Test behavior
+# Testing
 
 A test checks what the users of the layer under test can observe, through that layer's public interface. Who the users are depends on the test:
 
