@@ -1,6 +1,6 @@
 # chrisfls-stack
 
-chrisfls-stack is a set of skills for coding agents in Claude Code and Amp. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
+chrisfls-stack is a set of skills for coding agents in Claude Code, Amp, Codex and Antigravity. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
 A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 1,100 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
 <!-- context-cost: 3199 characters -->
@@ -39,16 +39,34 @@ claude plugin install chrisfls-stack@chrisfls-stack
 > [!TIP]
 > To install it for one project only, clone it into that project's `.amp/plugins/chrisfls-stack` instead, and add that folder to the project's `.gitignore`.
 
+### Codex
+
+```sh
+codex plugin marketplace add chrisfls/chrisfls-stack
+codex plugin add chrisfls-stack@chrisfls-stack
+```
+
+> [!IMPORTANT]
+> Codex runs a plugin's hooks only after you trust them. Open `/hooks` in Codex and trust the plugin's SessionStart hook, which tells the agent where to find the hidden skills.
+
+### Antigravity
+
+```sh
+agy plugin install https://github.com/chrisfls/chrisfls-stack
+```
+
 ### Update or remove
 
-| | Claude Code | Amp |
+| | Update | Remove |
 | --- | --- | --- |
-| Update | Run `claude plugin marketplace update chrisfls-stack`, then `claude plugin update chrisfls-stack@chrisfls-stack`, and restart Claude Code. | Run `git pull` in the clone, and reload the configuration. |
-| Remove | Run `claude plugin uninstall chrisfls-stack@chrisfls-stack`, then `claude plugin marketplace remove chrisfls-stack`. | Delete the clone. |
+| Claude Code | Run `claude plugin marketplace update chrisfls-stack`, then `claude plugin update chrisfls-stack@chrisfls-stack`, and restart Claude Code. | Run `claude plugin uninstall chrisfls-stack@chrisfls-stack`, then `claude plugin marketplace remove chrisfls-stack`. |
+| Amp | Run `git pull` in the clone, and reload the configuration. | Delete the clone. |
+| Codex | Run `codex plugin marketplace upgrade chrisfls-stack`, then `codex plugin add chrisfls-stack@chrisfls-stack` again, and restart Codex. | Run `codex plugin remove chrisfls-stack@chrisfls-stack`, then `codex plugin marketplace remove chrisfls-stack`. |
+| Antigravity | Run the install command again. | Run `agy plugin uninstall chrisfls-stack`. |
 
 ## Quick start
 
-Start a command with `/chrisfls-stack:<name>` in Claude Code, or with `Use <name>` in Amp's command palette, which writes the start of a prompt for you to finish and send. For example, this explains where a project reads its settings, without changing anything:
+Start a command with `/chrisfls-stack:<name>` in Claude Code, `$chrisfls-stack:<name>` in Codex, `/<name>` in Antigravity, or `Use <name>` in Amp's command palette, which writes the start of a prompt for you to finish and send. For example, this explains where a project reads its settings, without changing anything:
 
 ```text
 /chrisfls-stack:how where does this project read its settings?
@@ -71,7 +89,7 @@ Each skill is one of three kinds. In [Skills](#skills), each group lists its lis
 | | Kind | In the agent's skill list | Loaded by |
 | --- | --- | --- | --- |
 | 🌐 | Listed | Yes | The agent, when the skill's description fits the task |
-| ✨ | Command | No | You, with `/chrisfls-stack:<name>` in Claude Code or `Use <name>` in Amp, or a skill that names it |
+| ✨ | Command | No | You, with the command from [Quick start](#quick-start), or a skill that names it |
 | | Hidden | No | A skill that names it, or you |
 
 `engineering` is an index skill: a listed skill that points the agent to the skills of everyday engineering when their situation comes up. Some of them are commands, such as `stop-digging` and `ship-task`. Commands that you only ever start by name, such as the modes, stay out of it.
@@ -132,7 +150,7 @@ Each name links to the skill's instructions.
 | --- | --- |
 | 🌐 [`right-size-agents`](skills/right-size-agents/SKILL.md) | Pick each subagent's model and thinking from its job. |
 | ✨ [`orchestrate`](skills/orchestrate/SKILL.md) | Lead work from one thread that starts other threads, talks with them and gathers their results. |
-| [`harnesses`](skills/harnesses/SKILL.md) | Say how to do each operation in the app the agent runs in, such as Claude Code or Amp. |
+| [`harnesses`](skills/harnesses/SKILL.md) | Say how to do each operation in the app the agent runs in, such as Claude Code, Amp, Codex or Antigravity. |
 | [`browser-and-desktop`](skills/harnesses/browser-and-desktop/SKILL.md) | Choose a browser or desktop tool for a task. |
 
 ### Writing

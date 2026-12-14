@@ -13,7 +13,8 @@
 # Claude Code registers only skills/<name>/SKILL.md by itself. A skill that lives deeper and that
 # people see, a command or a listed skill, needs its own folder in the "skills" array of
 # .claude-plugin/plugin.json, as "./skills/<parent>/<name>". A hidden skill that is no command
-# needs no entry, because Claude Code loads it by path.
+# needs no entry, because Claude Code loads it by path. Antigravity also scans only skills/<name>,
+# so .antigravity-plugin/plugin.json, when the plugin has one, lists the same folders.
 #
 # This script fails, one line per problem, when:
 #   - two skills share a name, or a skill is not in the folder that its parent gives;
@@ -23,6 +24,7 @@
 #     or to route to it;
 #   - a deeper command or listed skill is missing from plugin.json, or plugin.json lists a folder
 #     that holds none;
+#   - .antigravity-plugin/plugin.json lists other folders under "skills" than .claude-plugin/plugin.json;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
 #     from that file's folder;
 #   - a relative link in README.md, such as [x](skills/y/SKILL.md#z), does not resolve from that
@@ -86,9 +88,9 @@ while IFS= read -r file; do
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$folder" "$name" "$owner" "$index" "$template" "$hidden" "$command" >>"$rows"
 done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 
-# The folders that .claude-plugin/plugin.json lists under "skills", without "./" and a final "/".
-listed="$work/listed"
-awk '
+# The folders that manifest $1 lists under "skills", without "./" and a final "/".
+manifest_skills() {
+  awk '
   /"skills"[[:space:]]*:/ { on = 1 }
   on {
     line = $0
@@ -101,7 +103,16 @@ awk '
       print value
     }
     if ($0 ~ /\]/) exit
-  }' "$manifest" >"$listed"
+  }' "$1"
+}
+listed="$work/listed"
+manifest_skills "$manifest" >"$listed"
+
+# Antigravity's manifest lists the same folders.
+antigravity="$root/.antigravity-plugin/plugin.json"
+if [[ -f "$antigravity" ]] && ! diff -q <(sort "$listed") <(manifest_skills "$antigravity" | sort) >/dev/null; then
+  report ".antigravity-plugin/plugin.json: Antigravity registers only skills/<name>, so list under \"skills\" the same folders as .claude-plugin/plugin.json"
+fi
 
 pairs="$work/pairs"
 : >"$pairs"

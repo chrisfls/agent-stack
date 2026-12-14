@@ -1,0 +1,56 @@
+# Antigravity
+
+Google Antigravity, with the plugin installed from `.antigravity-plugin/plugin.json`. Skills are commands named `/<name>`, without the plugin.
+
+## Start a subagent with a model and thinking
+
+- `invoke_subagent`, with a subagent that `define_subagent` made for the model, or the built-in research one. ⚠️ Whether a subagent takes a thinking setting is untested.
+
+## Start an agent on a branch in a new worktree
+
+- Make the worktree with `git worktree add`, then `invoke_subagent`, briefed to work only in that folder. ⚠️
+
+## Move this thread to a new worktree
+
+- Antigravity has no tool for it. Make the worktree with `git worktree add`, and ask the user to open that folder in a new conversation with the brief. ⚠️
+
+## Hand work to another thread
+
+- `send_message` to the other agent, with a self-contained brief. ⚠️
+
+## Lead child threads
+
+- Start each child with `invoke_subagent`, or ask the user to start a swarm with `/swarm`, and brief each child to end its run with its question or blocker. ⚠️
+
+## Find earlier sessions on a ticket or branch
+
+- Ask the user which earlier conversation covers it. ⚠️
+
+## Start a thread for a ticket
+
+- Ask the user to start a conversation for it, with the name and the brief.
+
+## Name this thread after the ticket
+
+- Ask the user to name the conversation, when they want it named. ⚠️
+
+## Open a pull request
+
+- `gh pr create --draft`.
+
+## Wait for CI
+
+- `gh pr checks <number> --watch`.
+
+## Watch a pull request
+
+- Antigravity has no tool that wakes on a new review. End the turn, and tell the user to run `/babysit <number>` again after reviews arrive. ⚠️
+
+## Run the app for the user to try
+
+- Start it on this machine, and give the user its local URL. The browser subagent can open it to check the page first. ⚠️
+
+## Sign in to a page
+
+- A saved sign-in: the browser subagent's own browser profile, where the user signed in before. ⚠️
+- Antigravity has no secret prompt, so without a saved sign-in, ask the user to sign in themselves.

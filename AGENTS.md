@@ -1,6 +1,6 @@
 # Developing chrisfls-stack
 
-This repository is a plugin that installs a set of skills, and the few pieces that deliver them, into Claude Code and Amp. These guidelines are for agents that work on the repository. They are not part of what the plugin installs.
+This repository is a plugin that installs a set of skills, and the few pieces that deliver them, into Claude Code, Amp, Codex and Antigravity. These guidelines are for agents that work on the repository. They are not part of what the plugin installs.
 
 ## Public content
 
@@ -25,7 +25,7 @@ The rules for developing this repository live in repository skills, in `.agents/
 - `writing-skills`: a skill, a template or an index skill.
 - `writing-scripts`: a script, a command-line tool or plugin code.
 - `override-skills`: a skill that changes a skill of another plugin, or a split that lets one do so.
-- `harness-parity`: anything that differs between Amp and Claude Code, an adapter, a hook, or vendoring this repository.
+- `harness-parity`: anything that differs between harnesses, an adapter, a hook, or vendoring this repository.
 - `audit-skill-size-exceptions`: a skill past the size limit, or a split skill whose every use reads the same reference file.
 - `update-writing-patterns`: a pattern of `skills/hard-unslop/ai-writing-patterns`, or a check of its sources for new ones.
 - `skill-tests`: testing a skill change, or whether a skill triggers.

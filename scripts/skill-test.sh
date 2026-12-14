@@ -46,8 +46,9 @@
 # Both append one line per case to evals.jsonl at the layer root, which Git merges by union (see
 #   .gitattributes). A change test's case is its timestamp. A line's "date" is the UTC time of the run, such
 #   as 2026-12-13T04:22:31Z; older lines hold only the day, and every reader takes both. A line's hash covers
-#   the skill's folder and the test file, by Git blob id, so the same files give the same hash from the
-#   working tree or from a commit. Where several lines match, the latest by date wins.
+#   the skill's folder, except the agents/openai.yaml that codex-skill-policy.sh writes, and the test file,
+#   by Git blob id, so the same files give the same hash from the working tree or from a commit. Where
+#   several lines match, the latest by date wins.
 # check starts no model. For every test file at the end of RANGE, outside evals/fixtures/, it checks names, headings, graders, that
 #   no prompt names its skill, and that a change: other than none names a folder of openspec/changes/, active
 #   or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
@@ -151,7 +152,7 @@ skill_blobs() { # root source dir [file...]
   } | awk -v d="$dir" '
     { line[NR] = $0; split($0, a, " "); path[NR] = a[1]
       if (path[NR] ~ /\/SKILL\.md$/) { s = path[NR]; sub(/\/SKILL\.md$/, "", s); own[s] = 1 } }
-    END { for (i = 1; i <= NR; i++) { p = path[i]; keep = 1
+    END { for (i = 1; i <= NR; i++) { p = path[i]; keep = (p != d "/agents/openai.yaml")
             while (p ~ /\//) { sub(/\/[^\/]*$/, "", p); if (p == d) break; if (p in own) { keep = 0; break } }
             if (keep) print line[i] } }'
   for f in "$@"; do
@@ -606,7 +607,7 @@ if [[ "$cmd" == check ]]; then
     for c in $(g rev-list --no-merges "$base..$end" -- "$d"); do
       own=0
       while IFS= read -r f; do
-        [[ -n "$f" ]] || continue
+        [[ -n "$f" && "$f" != "$d/agents/openai.yaml" ]] || continue
         if [[ -z "$nested" ]] || ! awk -v f="$f" 'index(f, $0 "/") == 1 { hit = 1 } END { exit !hit }' <<<"$nested"; then own=1; break; fi
       done < <(g diff-tree --no-commit-id --name-only -r --no-renames --root "$c" -- "$d")
       ((own)) || continue
