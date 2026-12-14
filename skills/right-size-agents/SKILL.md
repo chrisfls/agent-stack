@@ -6,49 +6,46 @@ user-invocable: false
 
 # Right-size agents
 
-Pick each agent's model and thinking from its job, for the best accuracy at the speed the job needs.
+Pick the model and thinking for a subagent or a new thread, never for work you do yourself in this thread.
 
-## Interdependence and depth
+## Set starts
 
-Interdependence is how many facts, sources or constraints of a job depend on each other, so that the agent must cross-check them at once:
+Start these jobs here, and skip the rest:
 
-- None: each item can be checked on its own, such as three fields of one file.
-- Two-way: each check compares two things, such as code against its spec.
-- Many-way: a check depends on three or more things, or on how other results relate, such as an endpoint across its docs, schema and handler.
+- Planning, architecture, or deciding in the user's place: Opus high, or Fable low for the hardest or riskiest.
+- Changing, deleting or deploying data, or other work that is hard to undo: Opus high. Only checking such things is not this.
+- Insight or creative work across fields, such as the cause of a hard problem: Fable medium.
+- Writing new code, or reviewing code: Opus medium. Editing existing code: Sonnet high.
+- Orchestrating agents or leading a long session: Opus low or medium.
 
-Depth is how hard the reasoning about each item is: shallow to look up, match or compare, deep to reason through cases, causes or edge conditions.
+## Model
 
-| Interdependence | Shallow | Deep |
-|---|---|---|
-| None | Haiku low | Haiku high or extra high |
-| Two-way | Sonnet low or medium | Sonnet high or extra high |
-| Many-way | Opus low | Opus medium or high |
+Split the work where you can. Then count the places one item must agree across, such as an endpoint's doc, schema and handler. A place is a version of the item, not a file: two in one file count as two, and a rule stated in the task counts as none.
 
-Opus low suits work that is wide but shallow, such as orchestrating agents, leading a long session, triaging review findings, checking a change stays consistent across files, or a quick call that weighs several constraints.
+- Haiku: one place with judgment, or up to three when every check is mechanical, such as an exact match. Take the word of whoever calls the work mechanical.
+- Sonnet: two or three places with judgment, such as code against its spec, or hard reasoning on one, such as tracing a bug.
+- Opus: four or more places that must agree at once, or results weighed against each other.
 
-More thinking moves a pick right, and never makes up for interdependence. When a result misses how things relate, move down a row.
+Use the cheapest model that handles the job.
 
-## Then adjust
+## Thinking
 
-- Large volume, a whole repository or more, or open-ended logs, notes or web results: split it into pieces with no interdependence, for Haiku. Keep Opus off it, except code review.
-- Validation, such as checking a change, a claim or a config: the Deep column, since a missed error costs more than the thinking.
-- Writing new code: Opus medium. Editing existing code: Sonnet high, or extra high when accuracy matters over speed.
-- Code review: Opus medium. Reviewing a draft message: Sonnet high.
-- Planning and architecture: Opus high, or Fable low for the hardest or riskiest designs.
-- Verifying a high-risk plan, or a fix during a crisis such as an outage: Fable low or medium.
-- Deciding in the user's place, when they are not to be asked: Opus high, or Fable low to high as complexity, blast radius and risk to data or money grow.
-- Insight or creative work across many fields, such as the cause of a hard problem: Fable medium.
+Start from the level the hardest check needs:
 
-Start each agent on the model its job calls for, cheaper or stronger than yours, and lead them as [[skill:orchestrate]] says.
+- low: look up, copy or match exactly;
+- medium: compare against a rule or another place, such as a value against its allowed range, or everyday judgment;
+- high: reason through cases, causes or edge cases the task does not spell out;
+- extra high: a few items at the top of the model's range, such as Haiku with three places.
 
-## Step up
+Then adjust it for the number of items:
 
-When a result fails, is incomplete, loops or cannot decide, read `references/step-up.md`.
+- Up to about five, such as one file: one level higher, for a more assertive result.
+- Dozens or more, or open-ended logs and web results: never extra high, and a job just past the cheaper model may stay on it at high.
 
-## Never max
+Otherwise: Sonnet medium. Never pick max thinking unless the user names it.
 
-Never pick max thinking, the level above extra high, unless the user asks for it by name. It costs many times as much for about a point of accuracy, and can stall for hours. Use a stronger model instead.
+## After a failure
 
-## Harnesses
+Raise thinking one level. From extra high, move to the next model: Haiku, Sonnet, Opus, Fable. When a result misses how places relate, more thinking will not fix it: split the job or move to the next model.
 
-Set each agent's model and thinking as [[skill:harnesses]] says.
+Start agents as [[skill:orchestrate]] says, and set their model and thinking as [[skill:harnesses]] says.
