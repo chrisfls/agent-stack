@@ -56,3 +56,8 @@ OpenAI's Codex CLI, with the plugin installed from `.codex-plugin/plugin.json`. 
 ## Sign in to a page
 
 - Codex has no saved sign-in or secret prompt, so ask the user to sign in themselves. ⚠️
+
+## Check that instruction files load
+
+- The global file is `${CODEX_HOME:-~/.codex}/AGENTS.md`. A project's file is `AGENTS.md`.
+- `codex debug prompt-input "<text>"` prints what the model sees, without a model call. Search its output for the canaries. It does not run hooks, so it shows no session note: send the prompt in a real session for that, after trusting the plugin's hook in `/hooks`.

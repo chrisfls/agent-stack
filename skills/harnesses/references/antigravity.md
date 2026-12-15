@@ -54,3 +54,10 @@ Google Antigravity, with the plugin installed from `.antigravity-plugin/plugin.j
 
 - A saved sign-in: the browser subagent's own browser profile, where the user signed in before. ⚠️
 - Antigravity has no secret prompt, so without a saved sign-in, ask the user to sign in themselves.
+
+## Check that instruction files load
+
+- A project's file is `AGENTS.md`. Antigravity reads that file in the folders above the project's too, so a canary in a parent folder also shows. ⚠️ It also reads `GEMINI.md` and `.agents/rules/*.md`, which no test confirmed.
+- ⚠️ The global file is `~/.gemini/GEMINI.md` or `~/.gemini/AGENTS.md`. No test confirmed either.
+- ⚠️ Antigravity's release notes say it cuts the end off a rule file past a size limit. The canary line goes last, so that a cut shows.
+- `agy -p "<prompt>"` sends the prompt in one non-interactive run.

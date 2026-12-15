@@ -1,6 +1,6 @@
 ---
 name: harnesses
-description: Use when a step needs a harness's own tool, such as starting an agent or a thread, naming a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, running the app for the user to try, driving a browser or a desktop app, or signing in to a page.
+description: Use when a step needs a harness's own tool, such as starting an agent or a thread, naming a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, running the app for the user to try, driving a browser or a desktop app, signing in to a page, or checking that instruction files load.
 disable-model-invocation: true
 user-invocable: false
 ---
@@ -39,6 +39,7 @@ In any of the Claude Code harnesses, also read `references/claude-code-features.
 - Run the app for the user to try
 - Drive a browser or a desktop app: [[skill:browser-and-desktop]] says how, for every harness.
 - Sign in to a page
+- Check that instruction files load: read `references/canary-check.md` first, then your harness's entry.
 
 ## Rules for every harness
 

@@ -56,3 +56,8 @@ Claude Code's terminal or desktop app, on its own.
 
 - A saved sign-in: the user's own Chrome through Claude in Chrome, or the desktop app's browser, as `claude-code-features.md` says.
 - Claude Code has no secret prompt, so without a saved sign-in, ask the user to sign in themselves.
+
+## Check that instruction files load
+
+- The global file is `~/.claude/CLAUDE.md`. A project's file is `CLAUDE.md`. When it holds only `@AGENTS.md`, which imports the project's `AGENTS.md`, put the canary in `AGENTS.md`.
+- Claude Code skips instruction files under a session's scratchpad folder, so run the check in a folder outside one.

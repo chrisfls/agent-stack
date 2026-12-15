@@ -65,3 +65,7 @@ Paseo is a daemon on the user's machine that runs coding agents, which the user 
 
 - A saved sign-in: the tabs of Paseo's browser share one profile, with its cookies and sign-ins, so a sign-in the user made there holds.
 - ⚠️ Unverified: Paseo has no secret prompt. Without a saved sign-in, ask the user to sign in themselves in Paseo's browser.
+
+## Check that instruction files load
+
+- The same files as `claude-code.md`. Run the check in a session that Paseo started, not in a terminal, because Paseo may start Claude Code with settings of its own. ⚠️

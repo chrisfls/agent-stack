@@ -71,3 +71,7 @@ Each thread is one chat in the user's sidebar, with its subagents inside it. A t
 ## Sign in to a page
 
 - A secret prompt: `request_secret` asks the user in a private card. Use `delivery: "file"` for a command, and read the file only inside that command, such as `"$(cat <file>)"`. The default, a one-use `secretRef`, is for a T3 Code tool that takes one.
+
+## Check that instruction files load
+
+- The same files as `claude-code.md`. Run the check in a session that T3 Code started, not in a terminal, because T3 Code may start Claude Code with settings of its own. ⚠️
