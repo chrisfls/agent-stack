@@ -2,7 +2,7 @@
 
 ### Requirement: Pull request template
 
-Each pull request body SHALL follow `.github/pull_request_template.md`, which has three sections: a TL;DR of one sentence with a table that pairs each pain point, before, with what the change does about it, after; a Merging it list of pros, costs and steps after merging, and how to undo the change; and a How section for whoever reads the diff, which links the change it implements. The template SHALL ask to say each fact once, in bullets with nested bullets for detail.
+Each pull request body SHALL follow `.github/pull_request_template.md`, which has three sections: a TL;DR of one sentence with a table that pairs each problem with its solution; a Merging it list of pros, costs and steps after merging, and how to undo the change; and a How section for whoever reads the diff, which links the change it implements. The template SHALL ask to say each fact once, in bullets with nested bullets for detail.
 
 #### Scenario: A reader skims the body
 

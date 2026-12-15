@@ -5,7 +5,7 @@ The template from `friendlier-pr-template` still makes a body say each fact seve
 ## What Changes
 
 - `.github/pull_request_template.md` has three sections instead of six headings:
-  - ⚡ TL;DR: one sentence, then one table with a row per pain point, the why before and the what after.
+  - ⚡ TL;DR: one sentence, then one table with a row per problem and its solution.
   - ⚖️ Merging it: ✅, ⚠️ and ↩️ bullets for pros, costs and steps after merging, and how to undo it.
   - 🛠️ How?: the change link, one bullet per file or group of files, and an optional 🧪 line for checks done by hand.
 - The template asks to say each fact once.

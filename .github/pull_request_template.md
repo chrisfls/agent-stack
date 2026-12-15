@@ -8,9 +8,9 @@ Write for someone who reads for 30 seconds. Say each fact once.
 
 <!-- One sentence: what changes, and for whom. -->
 
-<!-- One row per pain point: what was wrong or missing, then what this does about it. No file names. -->
+<!-- One row per problem: what was wrong or missing, then how this solves it. No file names. -->
 
-| 🤔 Why? Before | 🎯 What? After |
+| 😣 Problem | 💡 Solution |
 |---|---|
 | … | … |
 
