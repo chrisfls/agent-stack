@@ -1,25 +1,31 @@
 <!--
-Write for someone who reads for 30 seconds. Use plain words and short sentences, and delete these comments.
+Write for someone who reads for 30 seconds. Say each fact once.
+- Plain words. One row or bullet per point, with detail in nested bullets.
+- Replace every …, and delete these comments.
 -->
 
-<!-- One or two sentences: what this changes, and for whom. -->
+## ⚡ TL;DR
 
-Change: <!-- Link to openspec/changes/<name>/ on this branch, or write "none" and why. -->
+<!-- One sentence: what changes, and for whom. -->
 
-## Before
+<!-- One row per problem: what was wrong or missing, then how this solves it. No file names. -->
 
-<!-- What was wrong or missing. -->
+| 😣 Problem | 💡 Solution |
+|---|---|
+| … | … |
 
-## After
+## ⚖️ Merging it
 
-<!-- What it is like now. -->
+<!-- ⚠️ is what could break, what it costs, and any step after merging. "None known" is fine. ↩️ is how to undo it. -->
 
-## Merging it
+- ✅ …
+- ⚠️ …
+- ↩️ …
 
-Pros:
+## 🛠️ How?
 
--
+<!-- For whoever reads the diff: one bullet per file or group of files, saying only what the table does not. -->
 
-Cons:
-
-- <!-- What could break, what it costs, and how to undo it. -->
+- 📋 Change: <!-- Link to openspec/changes/<name>/ on this branch, or write "none" and why. -->
+- `path`: …
+- 🧪 Checked by hand: … Not checked: … <!-- Optional. Never skill-test results. -->

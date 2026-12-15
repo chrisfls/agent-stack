@@ -467,7 +467,7 @@ if [[ "$cmd" == comment ]]; then
   trap 'rm -rf "$tmp"' EXIT
   g show "$mb:$results" >"$tmp/before" 2>/dev/null || : >"$tmp/before"
   g show "$head_oid:$results" >"$tmp/after" 2>/dev/null || : >"$tmp/after"
-  awk 'NR == FNR { seen[$0] = 1; next } !($0 in seen)' "$tmp/before" "$tmp/after" >"$tmp/added"
+  awk 'FILENAME == ARGV[1] { seen[$0] = 1; next } !($0 in seen)' "$tmp/before" "$tmp/after" >"$tmp/added"
   lines='[inputs | fromjson? | select(type == "object" and (.skill | type) == "string" and (.case | type) == "string"
     and (.passes | type) == "number" and (.runs | type) == "number" and .runs > 0)]'
   jq -nRc "$lines" "$tmp/before" >"$tmp/before.json"
