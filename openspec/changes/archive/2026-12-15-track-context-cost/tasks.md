@@ -16,4 +16,4 @@ This change adds no skill and changes none, so it has no skill tests.
 
 ## 3. After merging
 
-- [ ] 3.1 Say on the wiki's Context cost page to run `scripts/check-context-cost.sh --approve <tokens>` after measuring
+- [x] 3.1 Say on the wiki's Context cost page to run `scripts/check-context-cost.sh --approve <tokens>` after measuring
