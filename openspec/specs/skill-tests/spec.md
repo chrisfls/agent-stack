@@ -199,3 +199,61 @@ A pull request body SHALL carry no skill-test results. The author SHALL post the
 - GIVEN a pull request with or without a `<!-- skill-test -->` comment
 - WHEN its checks run
 - THEN no check reads the comment or `evals.jsonl`
+
+### Requirement: The comment works when the base has no results
+
+`scripts/skill-test.sh comment <PR>` SHALL treat every line of the head's `evals.jsonl` as added when the pull request's merge base has no `evals.jsonl` or an empty one. It MUST NOT stop with "adds no line" in that case.
+
+#### Scenario: The base has no results file
+
+- GIVEN a pull request whose base branch has no `evals.jsonl`
+- AND whose head has two lines in it
+- WHEN `scripts/skill-test.sh comment <PR>` builds the comment
+- THEN both lines count as added by the branch
+
+#### Scenario: The branch adds nothing
+
+- GIVEN a pull request whose base and head have the same `evals.jsonl`
+- WHEN `scripts/skill-test.sh comment <PR>` builds the comment
+- THEN no line counts as added, and the script says so
+
+### Requirement: A persistent miss gets one decision
+
+A persistent trigger or skip case that fails on Haiku at low effort SHALL be rerun 5 times on that model and effort. When it still fails, it SHALL also run 5 times on a stronger model or at a higher effort. It SHALL then get one decision, fix the skill, change the test or accept the miss, recorded with its runs in the `design.md` of an OpenSpec change. A test MUST change only to remove a cause that is not the skill's, never only to make the skill load more often.
+
+#### Scenario: A stronger model fixes the miss
+
+- GIVEN a trigger case that passes 2 of 5 runs on Haiku at low effort and 5 of 5 on Sonnet at low effort
+- WHEN the agent settles it
+- THEN the decision records both rates
+- AND the case is accepted, unless a small fix to the skill's description is clear
+
+#### Scenario: Every model misses
+
+- GIVEN a skip case that every model fails
+- WHEN the agent reads the traces
+- THEN the decision names what the models read and why
+- AND the test changes only when its prompt is not on the skip side
+
+### Requirement: Tests run in a fixture repository
+
+Every case that `scripts/skill-test.sh run` runs SHALL start in a copy of the fixture in `evals/fixtures/`: a small made-up app, made into a Git repository with commits, branches and earlier work in progress, so that prompts that assume a repository find one. No test SHALL need a scaffold of its own. A test file whose frontmatter says `fixture: none` MUST run its cases in an empty folder instead.
+
+#### Scenario: A prompt that assumes a repository
+
+- GIVEN a trigger case "Continue the work from my last session on the invoice export feature."
+- WHEN `scripts/skill-test.sh run` runs it
+- THEN the run starts in a Git repository with an `invoice-export` branch that holds work in progress
+- AND the agent can read its files with Read, Glob and Grep
+
+#### Scenario: A test about the plugin itself
+
+- GIVEN `evals/<skill>.md` whose frontmatter says `fixture: none`
+- WHEN its cases run
+- THEN each starts in an empty folder
+
+#### Scenario: The check reads tests only
+
+- GIVEN `evals/fixtures/`
+- WHEN `scripts/skill-test.sh check` runs
+- THEN it reports nothing about the files in it
