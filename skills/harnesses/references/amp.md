@@ -86,3 +86,9 @@ Inside a Space, keep to the Space's own way of starting and tracking threads.
 - In an orb, the orb's Chrome keeps its profile, so a sign-in the user made by hand in the Desktop tab also holds.
 - A secret prompt: Amp's secret-reading tool, `read_secret_securely`, when this thread has it, asks the user for a password or code and writes it to a file. Pass the file as `browser-use` says, such as `fill <ref> "$(cat <path>)"`.
 - In an orb, hand a CAPTCHA or a passkey prompt to the user in the Desktop tab, as `browser-use` says.
+
+## Check that instruction files load
+
+- The global file is `~/.config/amp/AGENTS.md`. A project's file is `AGENTS.md`.
+- On a runner, both files apply.
+- ⚠️ In an orb, run the check there too. An orb holds only what Git or Amp's hosted repositories hold, so the global file may not reach it.

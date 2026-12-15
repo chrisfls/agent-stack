@@ -64,6 +64,10 @@ agy plugin install https://github.com/chrisfls/chrisfls-stack
 | Codex | Run `codex plugin marketplace upgrade chrisfls-stack`, then `codex plugin add chrisfls-stack@chrisfls-stack` again, and restart Codex. | Run `codex plugin remove chrisfls-stack@chrisfls-stack`, then `codex plugin marketplace remove chrisfls-stack`. |
 | Antigravity | Run the install command again. | Run `agy plugin uninstall chrisfls-stack`. |
 
+### Check the install
+
+A harness can skip an instruction file without an error. After each install or update, on each machine, send one prompt in each harness that you use, to see that it loaded your instruction files and the plugin's session note. [`canary-check.md`](skills/harnesses/references/canary-check.md) has the steps.
+
 ## Quick start
 
 Start a command with `/chrisfls-stack:<name>` in Claude Code, `$chrisfls-stack:<name>` in Codex, `/<name>` in Antigravity, or `Use <name>` in Amp's command palette, which writes the start of a prompt for you to finish and send. For example, this explains where a project reads its settings, without changing anything:

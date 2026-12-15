@@ -34,4 +34,4 @@ For which visibility to give a skill, and where it lives, load `writing-skills`.
 - Keep repository rules in `AGENTS.md`, which Amp reads. Claude Code reads `CLAUDE.md` instead, so keep `CLAUDE.md` as the single line `@AGENTS.md`.
 - Keep repository skills in `.agents/skills/`, which Amp reads. Claude Code reads only `.claude/skills/`, so that folder holds a link to each of them and nothing else, made by `scripts/link-repository-skills.sh`. Amp lists a skill that it finds in both folders once, from `.agents/skills/`.
 - Keep logic in `scripts/`. The harness adapters only call it: `.claude-plugin/` and `hooks/` for Claude Code, `amp/` for Amp, `.codex-plugin/` for Codex, and `.antigravity-plugin/` and `hooks.json` for Antigravity.
-- ⚠️ Codex and Antigravity read `AGENTS.md` in a repository, and Codex reads repository skills in `.agents/skills/`. No test confirmed either.
+- Codex reads `AGENTS.md` in a repository, the global `${CODEX_HOME:-~/.codex}/AGENTS.md`, and repository skills in `.agents/skills/`. Antigravity reads `AGENTS.md` in a repository. `codex debug prompt-input` and an `agy -p` run confirmed each.
