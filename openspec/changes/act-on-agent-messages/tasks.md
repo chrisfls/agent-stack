@@ -5,5 +5,5 @@
 
 ## 2. Checks
 
-- [x] 2.1 Check that a T3 Code-labeled message from another agent still gets acted on, with the plugin from this branch: 4 runs on Sonnet 5.5, by hand, since no skill changes.
+- [x] 2.1 Check that a message from another thread or session still gets acted on, with the plugin from this branch, labeled as T3 Code, Amp and Claude Code label one: runs on Sonnet 5.5 in Claude Code, by hand, since no skill changes.
 - [x] 2.2 `claude plugin validate .`, the OpenSpec validation and `scripts/check-sync.sh --fetch .`.
