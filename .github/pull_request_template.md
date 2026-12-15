@@ -5,6 +5,25 @@ Write for someone who reads for 30 seconds.
 - 🔄 Before / after and ⚖️ Pros / cons are optional: delete either one when it does not apply.
 -->
 
+## ⚡ TL;DR
+
+<!-- One or two lines: what changes, and why. -->
+
+### 🔄 Before / after
+
+| | ⬅️ Before | ➡️ After |
+|---|---|---|
+| … | … | … |
+
+### ⚖️ Pros / cons
+
+<!-- Cons include what could break, what it costs, and how to undo it. -->
+
+| | Merging it |
+|---|---|
+| ✅ | … |
+| ⚠️ | … |
+
 ## 🎯 What?
 
 <!-- What this adds, removes or changes, in plain words. One bullet each. -->
@@ -27,24 +46,3 @@ Write for someone who reads for 30 seconds.
 - 📋 Change: <!-- Link to openspec/changes/<name>/ on this branch, or write "none" and why. -->
 - …
   - …
-
----
-
-## ⚡ TL;DR
-
-<!-- One or two lines: what changes, and why. -->
-
-### 🔄 Before / after
-
-| | ⬅️ Before | ➡️ After |
-|---|---|---|
-| … | … | … |
-
-### ⚖️ Pros / cons
-
-<!-- Cons include what could break, what it costs, and how to undo it. -->
-
-| | Merging it |
-|---|---|
-| ✅ | … |
-| ⚠️ | … |

@@ -34,7 +34,7 @@ An add-on that vendors this plugin keeps its own `openspec/`. Its spec of a capa
 
 ## The pull request
 
-- Read `.github/pull_request_template.md` and fill it in as its comments say, then apply `hard-unslop` to the body. Keep the emojis, headings, rule and tables the template sets.
+- Read `.github/pull_request_template.md` and fill it in as its comments say, then apply `hard-unslop` to the body. Keep the emojis, headings and tables the template sets.
 - Link the change folder on the pull request's branch, or say why there is none.
 - The body carries no skill-test results. The change's `tasks.md` lists its tests by path.
 - Once the tests have run and `evals.jsonl` is pushed, run `scripts/skill-test.sh comment <PR>` to post the runs as one comment. Run it again after each rerun: it edits that comment.

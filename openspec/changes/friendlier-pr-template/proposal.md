@@ -6,13 +6,13 @@ The maintainer found the pull request bodies too long and hard to scan. The temp
 
 ## What changes
 
-- `.github/pull_request_template.md` gets three main sections, then a TL;DR:
+- `.github/pull_request_template.md` has four sections:
+  - ⚡ TL;DR, first: one or two lines, then an optional before and after table and an optional pros and cons table.
   - 🎯 What?: what is added, removed or changed, in plain words.
   - 🤔 Why?: the pain points it fixes.
   - 🛠️ How?: how it works, in technical terms, with the link to the change folder.
-  - ⚡ TL;DR, after a rule: one or two lines, then an optional before and after table and an optional pros and cons table.
 - The template asks for bullets, with nested bullets for detail, and sets emojis in the headings and tables.
-- `propose-changes` says to fill the template in as its comments say, and to keep its emojis, headings, rule and tables when `hard-unslop` runs on the body.
+- `propose-changes` says to fill the template in as its comments say, and to keep its emojis, headings and tables when `hard-unslop` runs on the body.
 - Add-ons that point at this template take it as it is, so their pull requests change too.
 
 ## Impact
