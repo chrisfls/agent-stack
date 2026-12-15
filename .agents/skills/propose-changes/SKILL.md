@@ -10,6 +10,7 @@ description: Use when proposing a change to this repository, writing or archivin
 ## Before the work
 
 1. Archive each change in `openspec/changes/` whose pull request has merged, as "Archive" says, in a commit of its own on `master`.
+   - Then publish the wiki, as "The wiki" says, when a merged pull request changed `docs/`.
 2. A change that adds, changes or removes a requirement gets `openspec/changes/<name>/`, with a short kebab-case name:
    - `proposal.md`: why, what changes, and the impact.
    - `tasks.md`: the steps, as `- [ ] 1.1` checkboxes. Tick each as it is done.
@@ -31,6 +32,14 @@ With the CLI, run `npx -y @fission-ai/openspec@2.3.0 archive <name> --yes`. By h
 ## Across repositories
 
 An add-on that vendors this plugin keeps its own `openspec/`. Its spec of a capability builds on the spec of the same name here, and states only what it adds. A change that needs both gets one folder in each repository, with the same name, proposed here first. The add-on's proposal links this repository's change and pull request.
+
+## The wiki
+
+`docs/<Page>.md` is the source of each page of the repository's GitHub wiki. Never edit the wiki itself: `scripts/publish-wiki.sh` makes it the same as `docs/` on `master`, and removes a page that `docs/` lacks.
+
+- Each page opens with `<!-- covers: <path> ... -->`, the repository paths it describes, or `<!-- covers: -->` for none. A commit that changes a covered path changes the page too, or carries the trailer `Docs: unchanged (<reason>)`. `check-sync.sh` fails for a commit that does neither.
+- Link between pages as the wiki does, `[text](Page-name#anchor)`, without `.md`.
+- After a pull request that changed `docs/` merges, run `scripts/publish-wiki.sh` from `master`. `check-sync.sh --fetch` fails until the wiki matches.
 
 ## The pull request
 
