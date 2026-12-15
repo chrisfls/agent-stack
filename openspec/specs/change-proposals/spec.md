@@ -54,12 +54,18 @@ A change SHALL be archived on `master` after its pull request merges, which move
 
 ### Requirement: Pull request template
 
-Each pull request body SHALL follow `.github/pull_request_template.md`: a short summary, a link to the change it implements, what was wrong or missing before, what it is like after, and the pros and cons of merging.
+Each pull request body SHALL follow `.github/pull_request_template.md`: first a TL;DR of one or two lines with an optional before and after table and an optional pros and cons table, then a What section in plain words, a Why section with the pain points, and a How section in technical terms that links the change it implements. The template SHALL ask for bullets, with nested bullets for detail.
 
 #### Scenario: A reader skims the body
 
-- WHEN someone reads only the summary and the headings
-- THEN they know what the pull request changes and what merging it costs
+- WHEN someone reads only the TL;DR and its tables
+- THEN they know what the pull request changes, why, and what merging it costs
+
+#### Scenario: A section does not apply
+
+- GIVEN a change with nothing to compare before and after, or no cons worth naming
+- WHEN its author fills in the template
+- THEN they delete that optional table, and keep What, Why, How and the TL;DR
 
 ### Requirement: Skill-test results stay out of the body
 
