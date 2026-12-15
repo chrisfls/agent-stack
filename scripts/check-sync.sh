@@ -5,9 +5,11 @@
 # their skills are within the size limit (see check-skill-size.sh), that their skills' frontmatter
 # parses in Amp (see check-frontmatter.sh), that a README's skill catalog lists exactly their
 # skills (see check-readme.sh), that Codex hides their hidden skills (see codex-skill-policy.sh), that a
-# README's context cost was measured on what they load now (see check-context-cost.sh), and that each
-# skill changed in their unpushed commits has its test
-# recorded (see skill-test.sh check).
+# README's context cost was measured on what they load now (see check-context-cost.sh), that the pages of
+# docs/ follow the paths they cover (see check-docs.sh), that the GitHub wiki holds the docs/ of the
+# default branch (see publish-wiki.sh, run with --check, and only with --fetch because it needs the
+# network), and that each skill changed in their unpushed commits has its test recorded (see
+# skill-test.sh check).
 #
 # Usage: check-sync.sh [--fetch] [path]
 #   --fetch  fetch each repository's upstream first, to catch upstream commits not pulled yet
@@ -37,7 +39,7 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme codex cost skilltests
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme codex cost docs wiki rc skilltests
   [[ "$path" == . ]] && dir="$root"
 
   if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
@@ -70,6 +72,20 @@ check() {
 
   if [[ -f "$dir/.claude-plugin/plugin.json" ]] && ! cost="$("$here/check-context-cost.sh" "$dir" 2>&1)"; then
     report "$path" "$cost"
+  fi
+
+  if [[ -d "$dir/docs" ]] && ! docs="$("$here/check-docs.sh" "$dir" 2>&1)"; then
+    report "$path" "$docs"
+  fi
+
+  if ((fetch)) && [[ -d "$dir/docs" ]]; then
+    wiki="$("$here/publish-wiki.sh" --check "$dir" 2>&1)"
+    rc=$?
+    if ((rc == 1)); then
+      report "$path" "$wiki"
+    elif ((rc)); then
+      echo "$path: warning: $wiki; the wiki was not checked"
+    fi
   fi
 
   changes="$(git -C "$dir" status --porcelain --ignore-submodules=none)"
