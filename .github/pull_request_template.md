@@ -1,25 +1,48 @@
 <!--
-Write for someone who reads for 30 seconds. Use plain words and short sentences, and delete these comments.
+Write for someone who reads for 30 seconds.
+- Plain words, short bullets. Put detail in nested bullets under the point it belongs to.
+- Replace every placeholder, and delete these comments.
+- 🔄 Before / after and ⚖️ Pros / cons are optional: delete either one when it does not apply.
 -->
 
-<!-- One or two sentences: what this changes, and for whom. -->
+## ⚡ TL;DR
 
-Change: <!-- Link to openspec/changes/<name>/ on this branch, or write "none" and why. -->
+<!-- One or two lines: what changes, and why. -->
 
-## Before
+### 🔄 Before / after
 
-<!-- What was wrong or missing. -->
+| | ⬅️ Before | ➡️ After |
+|---|---|---|
+| … | … | … |
 
-## After
+### ⚖️ Pros / cons
 
-<!-- What it is like now. -->
+<!-- Cons include what could break, what it costs, and how to undo it. -->
 
-## Merging it
+| | Merging it |
+|---|---|
+| ✅ | … |
+| ⚠️ | … |
 
-Pros:
+## 🎯 What?
 
--
+<!-- What this adds, removes or changes, in plain words. One bullet each. -->
 
-Cons:
+- ➕ Added …
+- ➖ Removed …
+- ✏️ Changed …
 
-- <!-- What could break, what it costs, and how to undo it. -->
+## 🤔 Why?
+
+<!-- The pain points this fixes: what was wrong or missing, and for whom. -->
+
+- …
+  - …
+
+## 🛠️ How?
+
+<!-- How it works, in technical terms: files, scripts, skills, specs. -->
+
+- 📋 Change: <!-- Link to openspec/changes/<name>/ on this branch, or write "none" and why. -->
+- …
+  - …
