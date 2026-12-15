@@ -1,0 +1,46 @@
+---
+name: check-dont-ask
+description: Use when a task runs or reruns a job, sync, upload, import or export, or before asking the user to approve or confirm a step.
+disable-model-invocation: true
+user-invocable: false
+metadata:
+  index: engineering
+  index-trigger: when a task runs or reruns a job, sync, upload, import or export, or before asking the user to approve a step
+---
+
+# Check, don't ask
+
+Asking the user to approve a step they would approve costs them a turn and stalls the work. Run the checks that show the step is safe, then take it.
+
+## Steps that need approval
+
+Ask before a step only when nothing the user said, no rule and no design of the project already allows it, and one of these holds:
+
+- Nothing can undo it, such as spending money. For deletions, follow [[skill:safe-delete]].
+- It reaches people, as [[skill:ask-before-notifying]] says.
+- It changes what other people use, such as shared data, a deploy, or a branch someone else works on.
+- The user said to ask before this kind of step.
+
+Take every other step without asking, such as:
+
+- The work the user asked for, and the steps it needs.
+- The project's normal operation, such as its sync or import, when its design makes a rerun safe, such as one that resumes or skips what is done.
+- A change that Git, a backup or a rerun can undo.
+
+## What counts as approval
+
+- An approval covers that kind of step for the rest of the work, not one run. Ask again only when the risk grows, such as a larger scope or a new destination.
+- A later message from the user beats an earlier rule. A rule from a handoff, note or memory, such as "no uploads without the user's go-ahead", ends once the user approves that kind of step.
+- An answer the user gave, or a fact the project's design states, is settled. Never ask it again.
+
+## Check instead
+
+- When a fact would settle a question, find it: read the code, the design, the data, the logs and the history, or send a subagent.
+- Before a step, run the checks that would catch harm, such as a dry run, a status read, a look at what it will touch, or a check that a backup exists.
+- Keep a list of each check and what it showed. Report the step with that list, so the user sees why it was safe.
+- When a check shows a risk the user has not accepted, stop, and ask with what the check showed.
+
+## Asking
+
+- Never end a turn with a question you could act on, such as "Can I rerun the sync now?". Take the step, then report it.
+- When you need an answer, first do every part of the work that does not depend on it, then ask once.
