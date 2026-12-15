@@ -20,7 +20,9 @@
 #   evals/<skill>/<YYYYMMDDTHHMMZ>.md, the test of one change, named by the UTC time it was written, with
 #     seconds, YYYYMMDDTHHMMSSZ, when two tests of a skill fall in one minute. Its frontmatter has kind
 #     (feature or fix), change, the OpenSpec change or none, and optionally expect: skip, for a change after
-#     which the skill must not load for the prompt, max_turns, tools, disallowed_tools and fixture. Then a "# title",
+#     which the skill must not load for the prompt, effort (low, medium, high, xhigh or max; low when
+#     absent), for a test whose reader would run at that effort, max_turns, tools, disallowed_tools and
+#     fixture. Then a "# title",
 #     the prompt, and "## Passes when" with its graders.
 #   A behavior case or a change test runs with at most 10 turns, the tools Read, Glob, Grep and Skill, and
 #   never Bash, unless its frontmatter says otherwise. Each grader is one "- " line:
@@ -40,7 +42,8 @@
 # run with skill names, or none for every evals/<skill>.md, runs persistent cases, by default on haiku at low
 #   effort, 3 times each, and passes a case at 2 of 3 runs. It prints each case beside the previous result on
 #   the same model and effort, and exits 1 when a case fails.
-# run with a change test runs it 6 times on haiku at low effort, on the working tree, and passes it at 4. For
+# run with a change test runs it 6 times on haiku at the effort its frontmatter sets, low when it sets none,
+#   on the working tree, and passes it at 4. For
 #   kind fix it also runs it against the skill as it is at the merge base with the default branch of origin,
 #   which the head must beat. It refuses a test that has landed: one the default branch of origin holds.
 # Both append one line per case to evals.jsonl at the layer root, which Git merges by union (see
@@ -257,8 +260,9 @@ split_test() {
       }
       else if (k == "fixture") { if (v != "none") err("fixture: takes only none, for a test that starts in an empty folder") }
       else if (mode == "change" && k ~ /^(kind|change|expect)$/) { }
+      else if (mode == "change" && k == "effort") { if (v !~ /^(low|medium|high|xhigh|max)$/) err("effort: takes low, medium, high, xhigh or max") }
       else if (mode == "change" && k == "skill") err("drop skill: from the frontmatter; the folder evals/<skill>/ names the skill")
-      else if (k != "") err("the frontmatter has no key " k ":" (mode == "change" ? "; it takes kind, change, expect, max_turns, tools, disallowed_tools and fixture" : "; it takes max_turns, tools and disallowed_tools, for the behavior cases, and fixture"))
+      else if (k != "") err("the frontmatter has no key " k ":" (mode == "change" ? "; it takes kind, change, expect, effort, max_turns, tools, disallowed_tools and fixture" : "; it takes max_turns, tools and disallowed_tools, for the behavior cases, and fixture"))
       next
     }
     # A change test: a # title, the prompt, then ## Passes when.
@@ -629,9 +633,10 @@ if [[ "$cmd" == check ]]; then
       ! landed "$root" "$n" || continue
       if [[ -z "$(frontmatter "$f" change)" ]]; then why="$why; $n has no change:, the OpenSpec change or none"; continue; fi
       want="$(hash_of "$root" "$end" "$d" "$n")"
+      ef="$(frontmatter "$f" effort)" ef="${ef:-low}"
       head="$(latest "$log" '.kind == "change" and .skill == $s and .case == $id and .ref == "head" and .hash == $h
-        and .model == "haiku" and .effort == "low" and .runs == 6' --arg s "$s" --arg id "$id" --arg h "$want")"
-      if [[ -z "$head" ]]; then why="$why; $n has no 6-run haiku, low result line for the skill and test as they are; run skill-test.sh run $n"; continue; fi
+        and .model == "haiku" and .effort == $ef and .runs == 6' --arg s "$s" --arg id "$id" --arg h "$want" --arg ef "$ef")"
+      if [[ -z "$head" ]]; then why="$why; $n has no 6-run haiku, $ef result line for the skill and test as they are; run skill-test.sh run $n"; continue; fi
       hp="$(jq -r .passes <<<"$head")"
       if ((hp < 4)); then why="$why; $n passed $hp of 6, under 4"; continue; fi
       if [[ "$(frontmatter "$f" kind)" == fix ]]; then
@@ -674,8 +679,10 @@ plugin="$(jq -r .name "$root/.claude-plugin/plugin.json")"
 
 change_kind="" change_name="" change_expect="" test_rel=""
 if [[ -n "$change_file" ]]; then
-  [[ -z "$model$effort$runs$kind$max_cost" ]] || die "a change test always runs 6 times on haiku at low effort; it takes no --model, --effort, --runs, --kind or --max-cost"
-  model=haiku effort=low runs=6
+  [[ -z "$model$effort$runs$kind$max_cost" ]] || die "a change test always runs 6 times on haiku, at the effort: of its frontmatter or low; it takes no --model, --effort, --runs, --kind or --max-cost"
+  model=haiku runs=6
+  effort="$(frontmatter "$change_file" effort)" effort="${effort:-low}"
+  [[ "$effort" =~ ^(low|medium|high|xhigh|max)$ ]] || die "$change_file: effort: takes low, medium, high, xhigh or max"
   test_rel="${change_file#"$root"/}"
   [[ "$test_rel" =~ ^evals/[^/]+/[^/]+$ ]] || die "$change_file is not under $root/evals/<skill>/"
   [[ "$(basename "$test_rel")" =~ $change_re ]] || die "a change test is named <YYYYMMDDTHHMMZ>.md, from date -u +%Y%m%dT%H%MZ"
