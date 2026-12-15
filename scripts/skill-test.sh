@@ -66,7 +66,8 @@
 # comment builds the skill-test comment of pull request PR, a number, from its base and head as `gh pr view`
 #   gives them, fetching either from origin when it is missing. It reads the evals.jsonl lines the head adds
 #   since its merge base with the base, and only the latest run of each case. Its headline is "✅ pass", or
-#   "❌ fail" when any row is ❌. Its table has a row for each change test, by its # title, each persistent
+#   "❌ fail" when any row is ❌. Its table has a row for each change test the head has, by its # title, from
+#   runs at the effort its frontmatter sets now, each persistent
 #   case new to the branch, and each persistent case that is not ✅, with its result, what it needs, 2/3 of
 #   its runs rounded up, and the run before: for a change test with a base run, a fix, that base run, and for
 #   a persistent case the latest run of the same case, model and effort at the merge base. ✅ passes, ⚠️
@@ -470,14 +471,17 @@ if [[ "$cmd" == comment ]]; then
   lines='[inputs | fromjson? | select(type == "object" and (.skill | type) == "string" and (.case | type) == "string"
     and (.passes | type) == "number" and (.runs | type) == "number" and .runs > 0)]'
   jq -nRc "$lines" "$tmp/before" >"$tmp/before.json"
-  # The # title of each change test the branch ran, as the head has it.
+  # The # title and effort of each change test the branch ran, as the head has it. A test the head no longer
+  # has, and a run at another effort than the test now sets, get no row.
   echo '{}' >"$tmp/titles.json"
   jq -nRr "$lines"' | .[] | select(.kind == "change") | "\(.skill)\t\(.case)"' "$tmp/added" | sort -u |
     while IFS=$'\t' read -r s c; do
       [[ "$s" =~ $slug_re && "$c.md" =~ $change_re ]] || continue
-      t="$(g show "$head_oid:evals/$s/$c.md" 2>/dev/null | awk '/^# / { sub(/^# +/, ""); print; exit }')"
+      g show "$head_oid:evals/$s/$c.md" >"$tmp/case.md" 2>/dev/null || continue
+      t="$(awk '/^# / { sub(/^# +/, ""); print; exit }' "$tmp/case.md")"
       [[ -n "$t" ]] || continue
-      jq --arg s "$s" --arg c "$c" --arg t "$t" '.[$s][$c] = $t' "$tmp/titles.json" >"$tmp/titles.new"
+      ef="$(frontmatter "$tmp/case.md" effort)" ef="${ef:-low}"
+      jq --arg s "$s" --arg c "$c" --arg t "$t" --arg ef "$ef" '.[$s][$c] = {title: $t, effort: $ef}' "$tmp/titles.json" >"$tmp/titles.new"
       mv "$tmp/titles.new" "$tmp/titles.json"
     done
   # The persistent tests the head still has, so that a test renamed with its skill shows no stale row.
@@ -488,7 +492,7 @@ if [[ "$cmd" == comment ]]; then
     def need: (2 * .runs + 2) / 3 | floor;
     def pr: "\(.passes)/\(.runs)";
     $old[0] as $old | $titles[0] as $titles | $kept[0] as $kept
-    | '"$lines"' | map(select(.kind == "change" or (.skill as $s | $kept | index($s)))) | group_by(key) | map(
+    | '"$lines"' | map(select(if .kind == "change" then $titles[.skill][.case].effort == .effort else (.skill as $s | $kept | index($s)) end)) | group_by(key) | map(
         sort_by(.date) as $runs
         | ($runs | map(select(.ref != "base")) | last) as $h
         | ($runs | map(select(.ref == "base")) | last) as $base
@@ -504,7 +508,7 @@ if [[ "$cmd" == comment ]]; then
            elif $b != null and ($h.runs - $h.passes) * $b.runs - ($b.runs - $b.passes) * $h.runs > $b.runs then "⚠️"
            else "✅" end) as $st
         | {st: $st, order: (if $chg then 0 else 1 end), skill: $h.skill, case: $h.case,
-           shown: (if $chg then ($titles[$h.skill][$h.case] // $h.case) else $h.case end),
+           shown: (if $chg then $titles[$h.skill][$h.case].title else $h.case end),
            kind: (if $chg then (if $fix then "fix" else "feature" end) else $h.kind end),
            result: ($h | pr), need: "\($need)/\($h.runs)",
            before: (if $b == null then "—" else ($b | pr) + (if $fix then " at base" else "" end) end),
