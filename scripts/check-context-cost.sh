@@ -12,7 +12,7 @@
 # Usage: check-context-cost.sh [plugin root]
 #   Prints the problem and exits 1 when the count moved, 0 otherwise.
 # Usage: check-context-cost.sh --approve <tokens> [plugin root]
-#   After you measure the cost, as the Context cost page of the wiki says, writes <tokens>, such as
+#   After you measure the cost, as docs/Context-cost.md says, writes <tokens>, such as
 #   1,100, into the README's "about <tokens> input tokens" and records the current count. Exits 1 when
 #   the README has no record line or not exactly one such figure.
 #
@@ -70,14 +70,14 @@ if [[ -n "$tokens" ]]; then
   fi
   tmp="$(mktemp)"
   sed -E "s/$figure/about $tokens input tokens/; s/^<!-- context-cost: [0-9]+ characters -->$/<!-- context-cost: $count characters -->/" "$readme" >"$tmp" && mv "$tmp" "$readme"
-  echo "check-context-cost: README.md now says about $tokens input tokens, measured at $count characters. Update the table of the wiki's Context cost page with the parts you measured, and its Claude Code version and date."
+  echo "check-context-cost: README.md now says about $tokens input tokens, measured at $count characters. Update the table of docs/Context-cost.md with the parts you measured, and its Claude Code version and date."
   exit 0
 fi
 
 diff=$((count - recorded))
 if ((diff > slack || -diff > slack)); then
   stated="$(grep -oE "$figure" "$readme" | head -n 1)"
-  echo "README.md: the skill list, session context and hooks are now $count characters, $diff from the $recorded its context cost was measured at, so \"${stated:-its figure}\" may be wrong. Measure the cost as the wiki's Context cost page says, run scripts/check-context-cost.sh --approve <tokens>, and update that page's table."
+  echo "README.md: the skill list, session context and hooks are now $count characters, $diff from the $recorded its context cost was measured at, so \"${stated:-its figure}\" may be wrong. Measure the cost as docs/Context-cost.md says, run scripts/check-context-cost.sh --approve <tokens>, and update that page's table."
   exit 1
 fi
 exit 0
