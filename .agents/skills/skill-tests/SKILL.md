@@ -10,7 +10,7 @@ description: Use when a change adds or changes a skill, when writing or running 
 ## Two kinds of test
 
 - Persistent, `evals/<skill>.md`: `## trigger`, a request the skill should load for; `## skip`, the nearby request where it would most likely load by mistake; and `## behavior: <slug>`, a request and its `### Passes when` list, for what must stay true for good. Every skill has a trigger and a skip, except one only the user can invoke that no index lists. Runs 3 times and passes at 2.
-- Change, `evals/<skill>/<YYYYMMDDTHHMMZ>.md`, from `date -u +%Y%m%dT%H%MZ`. `<skill>` is the skill's bare name, never its path: `evals/restack/`, even though restack lives in `skills/engineering/restack/`. Runs 6 times on Haiku at low effort and passes at 4. A fix must also beat the skill at the merge base, which `run` tests too. List it in the change's `tasks.md`.
+- Change, `evals/<skill>/<YYYYMMDDTHHMMZ>.md`, from `date -u +%Y%m%dT%H%MZ`. `<skill>` is the skill's bare name, never its path: `evals/restack/`, even though restack lives in `skills/engineering/restack/`. Runs 6 times on Haiku and passes at 4, at low effort unless its frontmatter sets `effort:`, for a reader that would run at another. A fix must also beat the skill at the merge base, which `run` tests too. List it in the change's `tasks.md`.
 
 ```markdown
 ---
