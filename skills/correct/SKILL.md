@@ -19,6 +19,7 @@ Get the agent stack changed so that the next agent cannot repeat a mistake, inst
    3. Write a rule last, only for a judgment call, in the skill that owns the concern.
    - When a rule already covered the mistake and nothing enforced it, the prose failed, so pick a higher level.
    - When the mistake is in one project's code, propose a lint or test in that project instead, because that change goes through the project's own review.
+     - When the pattern already exists in the code, ratchet it: ban it with a lint rule that runs in CI, such as an ast-grep rule, and keep a checked-in ignore list of the existing hits that may only shrink. Pair the ban with a throwaway migration skill that states the before, the after and how to move from one to the other, and delete that skill once the list is empty. A rule alone gets worked around, and a skill alone gets abandoned part-way.
 4. Pick the plugin each fix belongs to: the one whose skill it changes, or, for a new rule, the most widely shared plugin whose readers may see it.
 5. Open one issue per class in that plugin's repository, the `repository` field of its `.claude-plugin/plugin.json`, as [[skill:ask-before-notifying]] says. Give the mistake, its evidence, the level you picked and why no higher level works, and the change.
    - Name the past mistake that a new check must fail on.
