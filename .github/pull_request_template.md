@@ -1,48 +1,31 @@
 <!--
-Write for someone who reads for 30 seconds.
-- Plain words, short bullets. Put detail in nested bullets under the point it belongs to.
-- Replace every placeholder, and delete these comments.
-- 🔄 Before / after and ⚖️ Pros / cons are optional: delete either one when it does not apply.
+Write for someone who reads for 30 seconds. Say each fact once.
+- Plain words. One row or bullet per point, with detail in nested bullets.
+- Replace every …, and delete these comments.
 -->
 
 ## ⚡ TL;DR
 
-<!-- One or two lines: what changes, and why. -->
+<!-- One sentence: what changes, and for whom. -->
 
-### 🔄 Before / after
+<!-- One row per pain point: what was wrong or missing, then what this does about it. No file names. -->
 
-| | ⬅️ Before | ➡️ After |
-|---|---|---|
-| … | … | … |
-
-### ⚖️ Pros / cons
-
-<!-- Cons include what could break, what it costs, and how to undo it. -->
-
-| | Merging it |
+| 🤔 Why? Before | 🎯 What? After |
 |---|---|
-| ✅ | … |
-| ⚠️ | … |
+| … | … |
 
-## 🎯 What?
+## ⚖️ Merging it
 
-<!-- What this adds, removes or changes, in plain words. One bullet each. -->
+<!-- ⚠️ is what could break, what it costs, and any step after merging. "None known" is fine. ↩️ is how to undo it. -->
 
-- ➕ Added …
-- ➖ Removed …
-- ✏️ Changed …
-
-## 🤔 Why?
-
-<!-- The pain points this fixes: what was wrong or missing, and for whom. -->
-
-- …
-  - …
+- ✅ …
+- ⚠️ …
+- ↩️ …
 
 ## 🛠️ How?
 
-<!-- How it works, in technical terms: files, scripts, skills, specs. -->
+<!-- For whoever reads the diff: one bullet per file or group of files, saying only what the table does not. -->
 
 - 📋 Change: <!-- Link to openspec/changes/<name>/ on this branch, or write "none" and why. -->
-- …
-  - …
+- `path`: …
+- 🧪 Checked by hand: … Not checked: … <!-- Optional. Never skill-test results. -->
