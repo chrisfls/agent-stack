@@ -1,53 +1,55 @@
 ---
 name: right-size-agents
-description: Use when starting a subagent or handing work to another agent.
+description: Use when starting a subagent or a thread, or handing work to another agent.
 user-invocable: false
 ---
 
 # Right-size agents
 
-Pick the model and thinking for a subagent or a new thread, never for work you do yourself in this thread.
+Pick model and thinking for a subagent or new thread, never for your own work.
 
-## Set starts
+## Exceptions
 
-Start these jobs here, and skip the rest:
+Take these picks as written:
 
-- Planning, architecture, or deciding in the user's place: Fable low when it is open-ended, Opus high when it is well defined.
-- Changing, deleting or deploying data, or other work that is hard to undo: Opus high. Only checking such things is not this.
-- Insight or creative work across fields, such as the cause of a hard problem: Fable medium.
-- Writing new code, or routine code review: Opus medium. Reviewing a complex architecture: Fable low. Editing existing code: Sonnet high.
-- Orchestrating agents or leading a long session: Opus low or medium.
+- Researching a job to rate it, good first when there is no hurry: Haiku high.
+- Finding where work stands: Sonnet medium.
+- Deciding in the user's place: Opus extra high, or Fable medium if complex.
+- A general helper for mixed or unknown work: Sonnet high, or Opus low if complex.
+- A thread leading agents or a long session: Opus low, or Opus medium if complex.
+- Driving a live app as a user would: Sonnet high locally, Opus low on remote envs.
 
-Fable decides what to do far better than Opus, but does it only a little better, at about twice the price. Pick it only when you are sure the job needs it, and Opus extra high when unsure. Give Fable the goal and constraints, not the steps, since a detailed brief wastes its advantage.
+## Axes
 
-## Model
+Any other job gets a weight from three axes, 0 by default:
 
-Split the work where you can. Then count the places one item must agree across, such as an endpoint's doc, schema and handler. A place is a version of the item, not a file: two in one file count as two, and a rule stated in the task counts as none.
+- Thinking, how much the agent must work out itself. -1 rote: the request says what and how. 0 routine: everyday work. 1 judgment: real trade-offs, or more trust than usual, such as long or complex text. Take the requester's word for simple, mechanical, everyday or demanding.
+- Degrees, how wide and loosely connected the places that must agree are. 0 under four places named in the job. From four, the job's weight is 2 in place of its thinking. Do not add them. Sections of one text are one place.
+- Volume, what the agent reads. 0 under 1,000,000 characters. Large is 1,000,000 or more, or many independent items. A volume with no bound is large. Large takes 1 off the job's weight, not below -1.
 
-- Haiku: one place with judgment, or up to three when every check is mechanical, such as an exact match. Take the word of whoever calls the work mechanical.
-- Sonnet: two or three places with judgment, such as code against its spec, or hard reasoning on one, such as tracing a bug.
-- Opus: four or more places that must agree at once, or results weighed against each other.
+## Tasks
 
-Use the cheapest model that handles the job.
+Add the weight of the job's one main task:
 
-## Thinking
+- Scanning, such as finding, collecting, checking or comparing sources: 1.
+- Analysis, such as understanding code or tracing a cause: 3.
+- Modification of existing code: 3.
+- Review of a code change or findings, or revising text: 4.
+- Creation of new code: 6.
+- Planning, architecture or reviewing a design: 7.
 
-Start from the level the hardest check needs:
+Take the total's pick, as written: 0 Haiku low; 1 Haiku medium; 2 Haiku extra high; 3 Sonnet medium; 4 Sonnet high; 5 Opus low, but Sonnet extra high for new code; 6 Opus medium; 7 Opus high; 8 Opus extra high, but Fable low for new code; 9 Fable medium.
 
-- low: look up, copy or match exactly;
-- medium: compare against a rule or another place, such as a value against its allowed range, or everyday judgment;
-- high: reason through cases, causes or edge cases the task does not spell out;
-- extra high: a few items at the top of the model's range, such as Haiku with three places.
+Split a job that spans tasks into one agent per task, or take their highest pick.
 
-Then adjust it for the number of items:
+## Escalation
 
-- Up to about five, such as one file: one level higher, for a more assertive result.
-- Dozens or more, or open-ended logs and web results: never extra high, and a job just past the cheaper model may stay on it at high.
+- After a failure, do not rate again: next model up, one thinking level lower, such as Opus extra high to Fable high.
+- A critical review or critical code change: at least Opus high.
+- Never max thinking, or Fable extra high, unless the user names it.
+- Fable low: creativity over trust, such as new directions; poorly defined planning that is not critical.
+- Fable medium: planning with no or unclear requirements; critical planning, even when well defined.
 
-Otherwise: Sonnet medium. Never pick max thinking unless the user names it.
+Critical: a mistake would deeply and irreversibly affect a person or group. A sensitive subject is not enough. Unsure about Fable: Opus extra high.
 
-## After a failure
-
-Raise thinking one level. From extra high, move to the next model: Haiku, Sonnet, Opus, Fable. When a result misses how places relate, more thinking will not fix it: split the job or move to the next model.
-
-Start agents as [[skill:orchestrate]] says, and set their model and thinking as [[skill:harnesses]] says.
+Start agents as [[skill:orchestrate]] says, and set model and thinking as [[skill:harnesses]] says.
