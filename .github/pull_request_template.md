@@ -14,6 +14,12 @@ Write for someone who reads for 30 seconds. Say each fact once.
 |---|---|
 | … | … |
 
+## 🤔 Pending decisions
+
+<!-- What waits on the maintainer, or "None". One bullet per decision, with its options and what each changes. Link the lines it needs read in the Files changed tab. -->
+
+- …
+
 ## ⚖️ Merging it
 
 <!-- ⚠️ is what could break, what it costs, and any step after merging. "None known" is fine. ↩️ is how to undo it. -->
