@@ -10,5 +10,5 @@ The test of this change: `evals/benchmarking/20261216T2328Z.md`, which checks th
 
 ## 2. Tests and checks
 
-- [ ] 2.1 Write and run the change test
-- [ ] 2.2 Run `claude plugin validate .` and `scripts/check-sync.sh .`
+- [x] 2.1 Write and run the change test
+- [x] 2.2 Run `claude plugin validate .` and `scripts/check-sync.sh .`
