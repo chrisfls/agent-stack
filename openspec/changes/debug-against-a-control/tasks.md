@@ -10,4 +10,4 @@ The test of this change: `evals/no-guesswork/20261216T2332Z.md`, which checks th
 ## 2. Tests and checks
 
 - [x] 2.1 Write and run the change test
-- [ ] 2.2 Run `claude plugin validate .` and `scripts/check-sync.sh .`
+- [x] 2.2 Run `claude plugin validate .` and `scripts/check-sync.sh .`
