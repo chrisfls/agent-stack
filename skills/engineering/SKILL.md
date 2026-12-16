@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a ticket or a change; a problem persists after the same kind of fix or change was tried twice; writing, changing or keeping a test; or asked for the history behind code or a design, such as what led to a past decision and who made it.
+description: Use when measuring performance; checking what a change could break; reviewing code; writing code; debugging; a stacked branch changes; resuming work; shipping; two fixes of one idea failed; working on tests; or asked why code or a past decision is as it is.
 user-invocable: false
 ---
 

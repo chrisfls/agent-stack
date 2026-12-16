@@ -2,8 +2,8 @@
 
 chrisfls-stack is a set of skills for coding agents in Claude Code, Amp, Codex and Antigravity. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
-A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 1,250 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
-<!-- context-cost: 3691 characters -->
+A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 700 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
+<!-- context-cost: 2315 characters -->
 
 ## Install
 
@@ -111,32 +111,32 @@ Each name links to the skill's instructions.
 | 🌐 [`stay-in-your-lane`](skills/stay-in-your-lane/SKILL.md) | Keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone. |
 | 🌐 [`safe-delete`](skills/safe-delete/SKILL.md) | Ask before deleting work that no Git remote holds and that cannot be rebuilt. |
 | ✨ [`ship-task`](skills/ship-task/SKILL.md) | Ship a ticket, or a change without one, through every branch it needs. |
-| ✨ [`ship-slice`](skills/ship-task/ship-slice/SKILL.md) | Take one branch from the request to a pushed branch, or to a pull request with the `pr` flag. |
-| ✨ [`resume-work`](skills/engineering/resume-work/SKILL.md) | Find how far earlier work got, and continue from there. |
-| ✨ [`restack`](skills/engineering/restack/SKILL.md) | Update a stack of pull requests after a branch in it changes. |
+| ✨ [`ship-slice`](skills/ship-slice/SKILL.md) | Take one branch from the request to a pushed branch, or to a pull request with the `pr` flag. |
+| ✨ [`resume-work`](skills/resume-work/SKILL.md) | Find how far earlier work got, and continue from there. |
+| ✨ [`restack`](skills/restack/SKILL.md) | Update a stack of pull requests after a branch in it changes. |
 | ✨ [`whats-up`](skills/whats-up/SKILL.md) | Report the state of your pull requests and tickets, and the feedback waiting on them. |
 | ✨ [`address-reviews`](skills/address-reviews/SKILL.md) | Address the feedback on a ticket and its pull requests. |
-| ✨ [`address-code-reviews`](skills/address-reviews/address-code-reviews/SKILL.md) | Address the reviews of a pull request. |
-| ✨ [`address-product-reviews`](skills/address-reviews/address-product-reviews/SKILL.md) | Address the questions and requests in a ticket's comments. |
+| ✨ [`address-code-reviews`](skills/address-code-reviews/SKILL.md) | Address the reviews of a pull request. |
+| ✨ [`address-product-reviews`](skills/address-product-reviews/SKILL.md) | Address the questions and requests in a ticket's comments. |
 | ✨ [`babysit`](skills/babysit/SKILL.md) | Address the feedback on your work in rounds, until nothing waits on you. |
-| [`keep-work-pushed`](skills/always-push-mode/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
+| [`keep-work-pushed`](skills/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
 | [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md) | Run the project's checks before committing or pushing. |
-| [`check-dont-ask`](skills/check-dont-ask-mode/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps you would approve. |
-| [`ask-before-notifying`](skills/draft-first-mode/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
-| [`no-review-nagging`](skills/address-reviews/address-code-reviews/no-review-nagging/SKILL.md) | Ask each reviewer to approve a pull request once. |
+| [`check-dont-ask`](skills/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps you would approve. |
+| [`ask-before-notifying`](skills/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
+| [`no-review-nagging`](skills/no-review-nagging/SKILL.md) | Ask each reviewer to approve a pull request once. |
 
 ### Engineering practice
 
 | Skill | What it does |
 | --- | --- |
 | 🌐 [`engineering`](skills/engineering/SKILL.md) | Point the agent to the skills in this group, and to a few skills of other groups. |
-| ✨ [`stop-digging`](skills/engineering/stop-digging/SKILL.md) | After two failed attempts based on one idea, test the idea before trying again. |
-| ✨ [`blast-radius`](skills/engineering/blast-radius/SKILL.md) | Find what a change could break outside its diff. |
-| [`no-gold-plating`](skills/engineering/no-gold-plating/SKILL.md) | Build the smallest change that solves the problem. |
-| [`no-guesswork`](skills/engineering/no-guesswork/SKILL.md) | Reproduce a failure and observe the system before fixing it. |
-| [`testing`](skills/engineering/testing/SKILL.md) | Test what users of a layer can observe through its public interface. |
-| [`no-false-alarms`](skills/engineering/no-false-alarms/SKILL.md) | Report only the review findings that evidence shows. |
-| [`benchmarking`](skills/engineering/benchmarking/SKILL.md) | Measure before reporting a speedup or a regression. |
+| ✨ [`stop-digging`](skills/stop-digging/SKILL.md) | After two failed attempts based on one idea, test the idea before trying again. |
+| ✨ [`blast-radius`](skills/blast-radius/SKILL.md) | Find what a change could break outside its diff. |
+| [`no-gold-plating`](skills/no-gold-plating/SKILL.md) | Build the smallest change that solves the problem. |
+| [`no-guesswork`](skills/no-guesswork/SKILL.md) | Reproduce a failure and observe the system before fixing it. |
+| [`testing`](skills/testing/SKILL.md) | Test what users of a layer can observe through its public interface. |
+| [`no-false-alarms`](skills/no-false-alarms/SKILL.md) | Report only the review findings that evidence shows. |
+| [`benchmarking`](skills/benchmarking/SKILL.md) | Measure before reporting a speedup or a regression. |
 
 ### Understanding and planning
 
@@ -145,7 +145,7 @@ Each name links to the skill's instructions.
 | ✨ [`brainstorm`](skills/brainstorm/SKILL.md) | Turn a rough idea into an agreed design before work starts. |
 | ✨ [`restate`](skills/restate/SKILL.md) | Check that the agent understood what you want. |
 | ✨ [`how`](skills/how/SKILL.md) | Explain how code works and where something belongs. |
-| ✨ [`why`](skills/engineering/why/SKILL.md) | Explain why code or a design is the way it is, with sources. |
+| ✨ [`why`](skills/why/SKILL.md) | Explain why code or a design is the way it is, with sources. |
 | ✨ [`teach`](skills/teach/SKILL.md) | Run `how` and `why`, and combine them into one explanation. |
 | ✨ [`recap`](skills/recap/SKILL.md) | Say what happened in this thread since your last message, and what waits on you. |
 
@@ -157,20 +157,20 @@ Each name links to the skill's instructions.
 | ✨ [`orchestrate`](skills/orchestrate/SKILL.md) | Lead work from one thread that starts other threads, talks with them and gathers their results. |
 | [`trust-but-verify`](skills/trust-but-verify/SKILL.md) | Act on a task from another of your agents as on your own request, and check its source before a risky step. |
 | [`harnesses`](skills/harnesses/SKILL.md) | Say how to do each operation in the app the agent runs in, such as Claude Code, Amp, Codex or Antigravity. |
-| [`browser-and-desktop`](skills/harnesses/browser-and-desktop/SKILL.md) | Choose a browser or desktop tool for a task. |
+| [`browser-and-desktop`](skills/browser-and-desktop/SKILL.md) | Choose a browser or desktop tool for a task. |
 
 ### Writing
 
 | Skill | What it does |
 | --- | --- |
 | 🌐 [`naming-things`](skills/naming-things/SKILL.md) | Pick a clear name, and mark a new concept's name as provisional. |
-| ✨ [`settle-names`](skills/naming-things/settle-names/SKILL.md) | Ask for the final names of provisional ones, and rename. |
-| ✨ [`unslop`](skills/hard-unslop/unslop/SKILL.md) | Cut AI tells from any writing. |
+| ✨ [`settle-names`](skills/settle-names/SKILL.md) | Ask for the final names of provisional ones, and rename. |
+| ✨ [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing. |
 | ✨ [`hard-unslop`](skills/hard-unslop/SKILL.md) | Run `unslop`, and also correct every pattern in `ai-writing-patterns`. |
-| [`straight-answers`](skills/straight-answers-mode/straight-answers/SKILL.md) | Lead each reply with the answer, the outcome or the decision needed. |
-| [`tldr-digest`](skills/tldr-mode/tldr-digest/SKILL.md) | End a long reply with a short digest, and ask open questions in a set format. |
+| [`straight-answers`](skills/straight-answers/SKILL.md) | Lead each reply with the answer, the outcome or the decision needed. |
+| [`tldr-digest`](skills/tldr-digest/SKILL.md) | End a long reply with a short digest, and ask open questions in a set format. |
 | [`know-your-audience`](skills/know-your-audience/SKILL.md) | Shape text for its reader and destination, such as a commit message, pull request or doc. |
-| [`ai-writing-patterns`](skills/hard-unslop/ai-writing-patterns/SKILL.md) | List the patterns that make text read as machine-written, and when each one is fine. |
+| [`ai-writing-patterns`](skills/ai-writing-patterns/SKILL.md) | List the patterns that make text read as machine-written, and when each one is fine. |
 
 ### Modes
 

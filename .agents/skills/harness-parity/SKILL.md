@@ -11,7 +11,7 @@ Every harness must behave the same way. They do not need to use the same mechani
 
 Read the file in this skill's `references/` folder that the change needs:
 
-- An adapter, a manifest, a hook, the session context, hidden skills (`disable-model-invocation`, or Codex's `agents/openai.yaml`), nested skills, `AGENTS.md` or repository skills: `references/skill-delivery.md`.
+- An adapter, a manifest, a hook, the session context, hidden skills (`disable-model-invocation`, or Codex's `agents/openai.yaml`), where skills register, `AGENTS.md` or repository skills: `references/skill-delivery.md`.
 - A repository that vendors this one, or a change to what it copies or links: `references/vendoring.md`.
 - An adapter, a manifest, a hook, the session context or the loading of `AGENTS.md`, once it is made, to confirm it reaches each harness: `references/canary-check.md`.
 

@@ -4,7 +4,7 @@ description: Use when the user asks to ship a ticket, or a change that has no ti
 disable-model-invocation: true
 metadata:
   index: engineering
-  index-trigger: when shipping a ticket or a change
+  index-trigger: when shipping
 ---
 
 # Ship task
