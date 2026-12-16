@@ -1,11 +1,10 @@
 ---
 name: check-dont-ask
-description: Use when a task runs or reruns a job, sync, upload, import or export, or before asking the user to approve or confirm a step.
+description: Use when about to take a step, or to ask the user to approve or confirm one.
 disable-model-invocation: true
 user-invocable: false
 metadata:
-  index: engineering
-  index-trigger: when a task runs or reruns a job, sync, upload, import or export, or before asking the user to approve a step
+  owner: check-dont-ask-mode
 ---
 
 # Check, don't ask
