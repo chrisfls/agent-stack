@@ -30,12 +30,11 @@ Each fact lives in one place, and everything else points at it, because a copy d
 - When two skills need the same rule, keep it in the skill whose concern it is, and have the other name that skill.
 - When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
 
-## Processes, not procedures
+## Describe processes, not how to act within them
 
-The stack teaches the processes work must respect and leaves the work to the agent's reasoning, because a fixed script breaks in cases nobody foresaw.
+A way of working, such as shipping a task, is a process: what the work must deliver and the rules it must respect. Describe it, and leave how to meet it to the agent, so it can reason through cases nobody foresaw.
 
-- Describe a way of working as a process: its deliverables, their order and their rules, leaving how to make each to the agent.
-- Write steps for the agent to carry out only in a workflow, for one task whose steps are known but need an agent.
+- One task that needs an agent, with known steps, is a workflow: a procedure, its right form. A process names it as available, and never copies its steps.
 - `writing-skills` defines each type of skill.
 
 ## Which plugin

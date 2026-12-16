@@ -10,7 +10,7 @@ How something works, or why it was made as it is, such as a convention or the hi
 
 ## Workflow
 
-The steps of one task, which the agent carries out in order with its tools, such as rotating a key.
+A procedure: the steps of one task, which the agent carries out in order with its tools, such as rotating a key.
 
 - Write a workflow instead of a script only when the task needs an agent, because a script costs nothing to load and does the same thing every time. A task needs one when:
   - finishing it takes judgment, such as deciding what a failure means;
@@ -20,7 +20,7 @@ The steps of one task, which the agent carries out in order with its tools, such
 
 ## Process
 
-The deliverables a piece of work must produce, and the rules they must meet, such as a pull request with the plan before one with the code. It leaves the core of the work to the agent.
+The deliverables a way of working must produce, and the rules they must meet, such as a pull request with the plan before one with the code. It describes the process to respect, not how to act within it, and leaves the core of the work to the agent.
 
 - List the deliverables. Say which come in order, which can run in parallel and which have no order.
 - For each, state what makes it done, such as an approval or a passing check, not how to produce it.

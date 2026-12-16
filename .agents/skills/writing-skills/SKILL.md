@@ -20,8 +20,8 @@ Read the `references/` files the change needs:
 Read the type's rules in `references/skill-types.md` before drafting.
 
 - Knowledge: how something works, or why it was made as it is.
-- Workflow: the ordered actions of one task that a script cannot do.
-- Process: what a piece of work must deliver and its rules, not how to do it, such as a review before merging.
+- Workflow: a procedure, the ordered steps of one task that a script cannot do.
+- Process: what a way of working must deliver and its rules, not how to do it, such as a review before merging.
 
 ## Rules
 
