@@ -9,18 +9,31 @@ metadata:
 
 # Ship task
 
-Ship a ticket through every branch it needs, each shipped as a slice with [[skill:ship-slice]]. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket.
+Shipping a ticket delivers every branch it needs, each a slice as [[skill:ship-slice]] defines. Without a ticket, the user's request takes its place, and branches take the project's name form for work without a ticket. How to build each slice is left to the agent that ships it.
 
 - The `pr` flag is as [[skill:ship-slice]] defines it, such as `ship-task pr`.
 
-1. Find where the work stopped, as [[skill:resume-work]] says. Name this thread after the ticket, as [[skill:harnesses]] says.
-   - When pull requests of the ticket are open, address their feedback first, with [[skill:address-reviews]]. Then go on with the branches not shipped yet, or report when none are left.
-2. Plan the branches from the size of the code change, estimated from the ticket or the request.
-   - Under 500 changed lines: one branch that holds the documents and the code, in one pull request.
-   - 500 lines or more: a documents branch first, then code branches, each a slice that reviewers should see apart. Base each code branch on the documents branch, or on the code branch whose code it needs.
-   - When the plan in the documents moves the estimate across 500 lines, plan again before any code.
-3. Name each branch as the project's branch rule says.
-4. With one branch, ship it with [[skill:ship-slice]] in this thread, with the `pr` flag when it is set, moving to its worktree as `chrisfls-stack:stay-in-your-lane` says, and skip the feedback that step 1 already addressed. The rest of these steps are for several branches.
-5. Show the user the plan, with each branch's slice and base, and wait for approval, because it starts one agent per branch.
-6. For each branch, start an agent on it in a new worktree created from its base, as [[skill:harnesses]] says, as soon as its base has pushed, so that branches with the same base run at the same time. Brief it to follow [[skill:ship-slice]], with the ticket or request, its slice, its base, the user's decisions, and whether the `pr` flag is set.
-7. Collect each agent's last line. When one ended before its checks finished, wait for CI on its pull request, as [[skill:harnesses]] says. Then report branch by branch.
+## Deliverables
+
+In this order:
+
+1. Feedback answered: the feedback on the ticket and its open pull requests is addressed as [[skill:address-reviews]] says, before new work starts. With no branch left to ship, the report comes next.
+2. A branch plan, sized by the code change the ticket or request implies:
+   - Under 500 changed lines: one branch, with the documents and the code in one pull request.
+   - 500 lines or more: a documents branch first, then code branches, each a slice that reviewers should see apart. Each code branch is based on the documents branch, or on the code branch whose code it needs.
+   - Each branch is named as the project's branch rule says.
+   - When the plan in the documents moves the estimate across 500 lines, the plan is redone before any code.
+3. With several branches, the user's approval of the plan, with each branch's slice and base, before any branch starts.
+4. Every branch shipped, meeting [[skill:ship-slice]]'s deliverables, with the `pr` flag when it is set. Branches with the same base ship at the same time, once their base has pushed.
+5. A report, branch by branch, once each pull request's checks have finished, waited for as [[skill:harnesses]] says.
+
+## Rules
+
+- This thread is named after the ticket, as [[skill:harnesses]] says.
+- Each branch is worked in its own worktree, as `chrisfls-stack:stay-in-your-lane` says.
+
+## Hints
+
+- [[skill:resume-work]] finds where earlier work stopped.
+- One branch: ship it in this thread, without addressing its feedback again.
+- Several branches: start one agent per branch, in a new worktree created from its base, as [[skill:harnesses]] says. Brief it to ship its branch as [[skill:ship-slice]] says, with the ticket or request, its slice, its base, the user's decisions, and whether the `pr` flag is set. Its last line gives its state.

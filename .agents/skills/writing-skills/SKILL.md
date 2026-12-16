@@ -17,19 +17,20 @@ Read the `references/` files the change needs:
 
 ## One type per skill
 
-Read the type's rules in `references/skill-types.md` before drafting.
+Read the type's form in `references/skill-types.md` before drafting.
 
-- Knowledge: how something works, or why it was made as it is.
-- Workflow: a procedure, the ordered steps of one task that a script cannot do.
-- Process: what a way of working must deliver and its rules, not how to do it, such as a review before merging.
+- Knowledge: how something works, or why it was made so.
+- Rules: what to do or avoid when a situation comes up.
+- Workflow: the steps of one task that needs an agent, with fixed steps in a script.
+- Process: the bureaucracy around work, such as review before merge: its deliverables and rules, not the work itself.
 
-## Rules
+## Writing
 
 - Write short, unambiguous rules, one per line. Leave out what the agent would do anyway or its harness says, because needless rules lower success and raise cost.
 - Write plain Markdown: headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
-  - Fine: a marker the skill defines, such as ⚠️ for an inference, and formatting in a template or example of the skill's output.
+  - Fine: a marker the skill defines, such as ⚠️, and formatting in a template or output example.
 - Add a rule only for a failure agents have shown, named in the commit message.
-- Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute, because models read it as one.
+- Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute: models read it as one.
 - Give one short example after "such as", longer or several in sub-bullets.
 - Write `description` as a trigger: "Use when <situation>." Add what it gives only if unclear.
 - Quote a frontmatter value that holds ": " or " #". Amp refuses it and loads none of the plugin.
@@ -37,10 +38,10 @@ Read the type's rules in `references/skill-types.md` before drafting.
 
 ## Size and sources
 
-- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, since every load reads all of it. Move the rest into `references/`, and say when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, exempting index and vendored skills.
+- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, as every load reads all of it. Move the rest into `references/`, saying when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, except index and vendored skills.
   - A longer body needs an audit with the `audit-skill-size-exceptions` repository skill, which any change to the body voids.
   - A reference file is never a skill of its own.
 - Never link a page to read. Write what the agent needs in your own words, since a fetch can fail. Cache a document with the `cache-docs` repository skill.
   - Fine: an address the agent acts on, such as an API endpoint. Never Wikipedia.
-- Put a skill's sources, with links, and the reasons for its rules in the commit message, not the repository.
+- Put a skill's sources, with links, and its rules' reasons in the commit message, not the repository.
 - Test the change as the `skill-tests` repository skill says.
