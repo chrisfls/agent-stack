@@ -8,4 +8,4 @@
 
 ## 3. Land
 
-- [ ] 3.1 Archive the change once it lands on `master`.
+- [x] 3.1 Archive the change once it lands on `master`.
