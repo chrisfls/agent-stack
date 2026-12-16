@@ -2,7 +2,7 @@
 
 ### Requirement: Change tests are records
 
-A change test SHALL NOT run again after it lands on the default branch, and SHALL NOT be deleted. Once a fix lands, the agent SHALL copy its change test into the skill's persistent file as a behavior case, so that each run on a new model replays the failure it fixed. When a feature's change test checks something that should stay true for good, the agent MAY copy it too.
+A change test SHALL NOT run again after it lands on the default branch, and SHALL NOT be deleted. The pull request of a fix SHALL copy its change test into the skill's persistent file as a behavior case, once the test passes, so that each run on a new model replays the failure it fixed. When a feature's change test checks something that should stay true for good, the agent MAY copy it there after the feature lands.
 
 #### Scenario: An old change test
 
@@ -11,9 +11,9 @@ A change test SHALL NOT run again after it lands on the default branch, and SHAL
 - THEN the script refuses
 - AND the test does not count for a later change to the same skill
 
-#### Scenario: A fix lands
+#### Scenario: A fix's test passes
 
-- GIVEN a fix whose change test failed on the merge base and passes on the fix
-- WHEN the fix lands on the default branch
-- THEN the agent copies that test into `evals/<skill>.md` as a `## behavior: <slug>` case
-- AND the next run on a new model runs it with the other persistent cases
+- GIVEN a pull request with a fix whose change test failed on the merge base and passes on the fix
+- WHEN the agent gets the pull request ready
+- THEN it copies that test into `evals/<skill>.md` as a `## behavior: <slug>` case in the same pull request
+- AND once it lands, the next run on a new model runs it with the other persistent cases
