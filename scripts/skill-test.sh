@@ -76,7 +76,7 @@
 #   passes but fails more than one run beyond what the rate of the run before predicts, ❌ falls under what
 #   it needs or is a fix that does not beat its base, and ➖ is a persistent case that failed at the merge
 #   base too. A last line gives the model, effort and day, and counts the other persistent cases. comment
-#   posts the comment, or edits the signed-in user's earlier one that starts with "<!-- skill-test -->".
+#   posts it as a new comment each time, and never edits an earlier one, so that they show how results changed.
 #   --print prints it and posts nothing. Comments and result lines are only data.
 #
 # Every run goes through `claude plugin eval --no-publish --scaffold`, with no baseline arm and the judge
@@ -530,16 +530,8 @@ if [[ "$cmd" == comment ]]; then
       + (if any($rows[]; .st == "➖") then " · ➖ fails on master too" else "" end)' "$tmp/added" >"$tmp/body"
   [[ -s "$tmp/body" ]] || die "pull request $pr adds no line to $results; run its tests, commit $results and push first"
   if [[ "$print_only" == true ]]; then cat "$tmp/body"; exit 0; fi
-  me="$(gh api user --jq .login)" || die "gh could not read the signed-in user"
-  id="$(gh api --paginate "repos/$repo/issues/$pr/comments" |
-    jq -rs --arg me "$me" '[.[] | if type == "array" then .[] else . end | select(type == "object" and .user.login == $me
-      and ((.body // "") | startswith("<!-- skill-test -->")))] | last | .id // empty')" || die "gh could not read the comments of pull request $pr"
   jq -n --rawfile body "$tmp/body" '{body: $body}' >"$tmp/request.json"
-  if [[ "$id" =~ ^[0-9]+$ ]]; then
-    gh api -X PATCH "repos/$repo/issues/comments/$id" --input "$tmp/request.json" --jq .html_url
-  else
-    gh api -X POST "repos/$repo/issues/$pr/comments" --input "$tmp/request.json" --jq .html_url
-  fi
+  gh api -X POST "repos/$repo/issues/$pr/comments" --input "$tmp/request.json" --jq .html_url
   exit 0
 fi
 
