@@ -19,6 +19,7 @@ The user had answered most of these questions before, some many times. Each ques
   - Before a step, the agent finds the facts and runs the checks that would catch harm, keeps a list of the checks and what each showed, and reports the step with it. A check that shows an unaccepted risk is a reason to stop and ask.
   - A turn never ends with a question the agent could act on.
 - `chrisfls-mode` gains the new mode as a part. The README lists the skill and the mode.
+- `chrisfls-mode` says to read each part's skill right away, before any other step of the task. "Before your next reply" let agents put the reading off to a later turn, so a part such as this one was on but never read.
 
 ## Impact
 

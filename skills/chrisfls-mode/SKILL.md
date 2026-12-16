@@ -10,7 +10,7 @@ disable-model-invocation: true
 - Reading it for another reason changes nothing.
 - It starts off, unless the session's context turns it on, and lasts the conversation.
 
-Before your next reply, read the skill each part names. While a part is on, follow it:
+When this turns the parts on, read the skill each part names right away, before any other step of the task, not in a later turn. While a part is on, follow it:
 
 - TL;DR mode: [[skill:tldr-digest]], whenever you write the last message of a turn.
 - Straight-answers mode: [[skill:straight-answers]], in every reply to the user.
