@@ -11,4 +11,4 @@
 
 ## 3. Archive
 
-- [ ] 3.1 Archive the change after the pull request merges.
+- [x] 3.1 Archive the change after the pull request merges.
