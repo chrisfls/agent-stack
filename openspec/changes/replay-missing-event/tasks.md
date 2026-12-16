@@ -1,0 +1,13 @@
+# Tasks
+
+## 1. The skill
+
+- [ ] 1.1 Add the rule for a check whose event has not happened to "Check instead" in `skills/check-dont-ask/SKILL.md`
+
+## 2. Tests
+
+- [ ] 2.1 Change test `evals/check-dont-ask/20261216T2325Z.md`: replay a past item when the poll finds nothing new
+
+## 3. After it lands
+
+- [ ] 3.1 Archive this change on `master`
