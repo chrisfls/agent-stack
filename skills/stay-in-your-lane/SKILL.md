@@ -2,6 +2,7 @@
 name: stay-in-your-lane
 description: Use when starting a task, such as a fix to make and commit, before creating a branch, committing or pushing, or when work touches a branch or checkout other than your own.
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Stay in your lane

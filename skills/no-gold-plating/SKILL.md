@@ -3,6 +3,7 @@ name: no-gold-plating
 description: Use when writing or changing code.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   index: engineering
 ---

@@ -3,6 +3,7 @@ name: tldr-digest
 description: Use when writing the last message of a turn.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   owner: tldr-mode
 ---

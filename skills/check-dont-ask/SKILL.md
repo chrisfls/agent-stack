@@ -3,6 +3,7 @@ name: check-dont-ask
 description: Use when about to take a step, or to ask the user to approve or confirm one.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   owner: check-dont-ask-mode
 ---

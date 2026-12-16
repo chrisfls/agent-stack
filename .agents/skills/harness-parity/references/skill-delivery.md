@@ -15,7 +15,7 @@ For which visibility to give a skill, and where it lives, load `writing-skills`.
 
 - Every skill lives in `skills/<name>/`, which Claude Code and Antigravity register by themselves. Their manifests list no skill folders, and `scripts/check-placement.sh` fails when one does. The Amp adapter registers each skill from the folder that `scripts/skills.sh` gives.
 - Codex registers every `SKILL.md` under `skills/`, from `"skills": "./skills/"` in `.codex-plugin/plugin.json`.
-- Antigravity offers every skill it registers as `/<name>`, hidden ones too.
+- Antigravity offers each skill it registers as `/<name>`, unless the skill sets `disable-slash-command: true`. It ignores `user-invocable`, so every skill that sets `user-invocable: false` also sets `disable-slash-command: true`, and `scripts/check-placement.sh` fails when one field lacks the other.
 - Codex reads `.claude-plugin/marketplace.json` too, so one marketplace entry serves both harnesses.
 - Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
 

@@ -59,6 +59,7 @@ Amp has no dependencies. Install both plugins there, each as the [README's Amp s
 
 - Put each skill in `skills/<name>/SKILL.md`, with `name: <name>` in its frontmatter.
 - Give each skill the narrowest visibility that lets it be found: hidden, with `disable-model-invocation: true` and `user-invocable: false`; a command, with only `disable-model-invocation: true`, which the user starts by name; or listed, with only `user-invocable: false`, which the agent finds from the skill list. A listed skill costs context in every session, so keep them few.
+- Give every skill with `user-invocable: false` the field `disable-slash-command: true` too. Antigravity ignores the first and reads the second, and `check-placement.sh` fails when a skill has one without the other.
 - In skill text, name a listed skill of chrisfls-stack by its qualified name, such as `chrisfls-stack:engineering`, and a hidden skill or a command as `[[skill:<name>]]`, without its plugin. Claude Code's Skill tool refuses a hidden skill, so a qualified name for one would be skipped. [How skills load](How-skills-load) says what the session context makes of each form.
 - Give each skill a name that no skill of chrisfls-stack, or of any other plugin, has, because a shared name can hide one of the two.
 - A hidden skill or a command needs the adapter to load.

@@ -3,6 +3,7 @@ name: browser-and-desktop
 description: Use when a task needs a web browser or a desktop app, such as a page to read or fill, or a screenshot of an app.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   owner: harnesses
 ---

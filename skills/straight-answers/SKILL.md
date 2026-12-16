@@ -3,6 +3,7 @@ name: straight-answers
 description: Use when writing a reply to the user, above all the last message of a turn, or when the user turns TL;DR summaries on or off.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   owner: straight-answers-mode
 ---

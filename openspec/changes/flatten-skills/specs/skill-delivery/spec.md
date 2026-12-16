@@ -49,13 +49,19 @@ The plugin SHALL add the text of `session-context.md` to each session at its sta
 
 ### Requirement: Harness files stay in step
 
-The repository checks SHALL fail when a harness's own files disagree with the skills: when `.claude-plugin/plugin.json` or `.antigravity-plugin/plugin.json` lists skill folders under `"skills"`, or when a hidden skill lacks the generated `agents/openai.yaml`, a listed skill keeps one, or one differs from what `scripts/codex-skill-policy.sh` writes.
+The repository checks SHALL fail when a harness's own files disagree with the skills: when `.claude-plugin/plugin.json` or `.antigravity-plugin/plugin.json` lists skill folders under `"skills"`, when a hidden skill lacks the generated `agents/openai.yaml`, a listed skill keeps one, or one differs from what `scripts/codex-skill-policy.sh` writes, or when a skill sets one of `user-invocable: false` and `disable-slash-command: true` without the other.
 
 #### Scenario: A skill becomes hidden
 
 - GIVEN a listed skill whose frontmatter now sets `disable-model-invocation: true`
 - WHEN `scripts/check-sync.sh` runs before `scripts/codex-skill-policy.sh`
 - THEN it reports the skill's missing `agents/openai.yaml`
+
+#### Scenario: A skill no user may call is offered in Antigravity
+
+- GIVEN a skill whose frontmatter sets `user-invocable: false` but not `disable-slash-command: true`
+- WHEN `scripts/check-placement.sh` runs
+- THEN it fails and says to add `disable-slash-command: true`, because Antigravity would offer the skill as `/<name>`
 
 #### Scenario: A nested skill is listed for Claude Code only
 

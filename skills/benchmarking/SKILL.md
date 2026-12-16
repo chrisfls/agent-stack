@@ -3,6 +3,7 @@ name: benchmarking
 description: Use when measuring performance, or before reporting a speedup or a regression.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   index: engineering
   index-trigger: when measuring or reporting performance

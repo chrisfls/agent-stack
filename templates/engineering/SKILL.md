@@ -2,6 +2,7 @@
 name: engineering
 description: Use when {{triggers}}.
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Engineering rules of thumb

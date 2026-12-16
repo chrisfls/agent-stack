@@ -17,6 +17,8 @@
 #     SKILL.md or its references folder, because it runs that skill or routes to it;
 #   - .claude-plugin/plugin.json or .antigravity-plugin/plugin.json lists folders under "skills",
 #     because each harness registers skills/<name> by itself;
+#   - a skill sets `user-invocable: false` without `disable-slash-command: true`, or the other way
+#     round: Antigravity reads only the second to keep a skill out of its / menu;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
 #     from that file's folder;
 #   - a relative link in README.md, such as [x](skills/y/SKILL.md#z), does not resolve from that
@@ -77,6 +79,15 @@ while IFS= read -r file; do
   hidden=0 command=1
   frontmatter "$file" | grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' && hidden=1
   frontmatter "$file" | grep -Eq '^user-invocable:[[:space:]]*false[[:space:]]*$' && command=0
+  slash=1
+  frontmatter "$file" | grep -Eq '^disable-slash-command:[[:space:]]*true[[:space:]]*$' && slash=0
+  if ((command != slash)); then
+    if ((command)); then
+      report "$folder: remove disable-slash-command: true, or add user-invocable: false; the two must agree, so that every harness offers the same commands"
+    else
+      report "$folder: add disable-slash-command: true after user-invocable: false, or Antigravity offers it as /$name"
+    fi
+  fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$folder" "$name" "$owner" "$index" "$template" "$hidden" "$command" >>"$rows"
 done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 

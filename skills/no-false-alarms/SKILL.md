@@ -3,6 +3,7 @@ name: no-false-alarms
 description: Use when reviewing code, a diff, a design or a pull request, when judging someone else's review finding, or when stating that a review found nothing.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   index: engineering
   index-trigger: when reviewing code or review findings

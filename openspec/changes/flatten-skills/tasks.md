@@ -6,6 +6,7 @@
 - [x] 1.2 Drop `"skills"` from `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json`
 - [x] 1.3 Make `scripts/check-placement.sh` fail for a skill outside `skills/<name>/` or a manifest with `"skills"`, and keep the parent check
 - [x] 1.4 Give the session note one exact path instead of the folder list
+- [x] 1.5 Give every skill with `user-invocable: false` the field `disable-slash-command: true`, which keeps it out of Antigravity's `/` menu, and make `scripts/check-placement.sh` fail when one field lacks the other
 
 ## 2. Shorter always-loaded text
 

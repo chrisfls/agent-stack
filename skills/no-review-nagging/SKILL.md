@@ -3,6 +3,7 @@ name: no-review-nagging
 description: Use when requesting or re-requesting a pull request review, including after pushing new commits.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   owner: address-code-reviews
 ---

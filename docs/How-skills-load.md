@@ -24,7 +24,7 @@ flowchart LR
 | What the context says | `[[skill:<name>]]` means: read the `SKILL.md` in the folder named after the skill under `skills/`, never with the Skill tool, and give that path to a subagent that needs the skill | `[[skill:<name>]]` means: load it with the skill tool, though the skills list leaves it out | The same as Claude Code | The same as Claude Code |
 | How a hidden skill stays out of the list | `disable-model-invocation: true` | The adapter registers it with `listed: false` | Codex ignores that field. `agents/openai.yaml` in the skill's folder sets `allow_implicit_invocation: false`, which `scripts/codex-skill-policy.sh` writes | `disable-model-invocation: true` |
 | How a hidden skill loads | The agent reads its file. The Skill tool refuses a hidden skill and tells the agent not to do its work by other means, so a skill that named it as `plugin:name` would be skipped | Amp's skill tool loads it by its qualified name | The agent reads its file | The agent reads its file |
-| How you start a command | `/<plugin>:<name>` | A `Use <name>` entry in the command palette | `$<plugin>:<name>` | `/<name>`, which Antigravity offers for every skill it registers, hidden ones too |
+| How you start a command | `/<plugin>:<name>` | A `Use <name>` entry in the command palette | `$<plugin>:<name>` | `/<name>`, for each skill without `disable-slash-command: true`, which every skill with `user-invocable: false` sets |
 
 > [!NOTE]
 > Reading a file outside the session's folder needs permission, and an installed plugin is outside it. Claude Code asks for the permission unless the permission mode or the settings allow the read. `claude -p` refuses the read without `--add-dir <plugin folder>`.

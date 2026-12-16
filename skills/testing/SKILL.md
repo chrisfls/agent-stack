@@ -3,6 +3,7 @@ name: testing
 description: Use when writing, changing or keeping a test.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   index: engineering
 ---

@@ -3,6 +3,7 @@ name: pre-commit-checks
 description: Use when committing or pushing in a Git repository, to run the project's checks first.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Pre-commit checks

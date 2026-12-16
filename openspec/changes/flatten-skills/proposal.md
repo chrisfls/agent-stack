@@ -19,6 +19,6 @@ The plugin costs about 1,260 input tokens in every Claude Code session, and the 
 ## Impact
 
 - `skill-delivery`: see the delta. The `context-cost` requirements stay as they are; only the measured figure changes.
-- Antigravity offers every registered skill as `/<name>`, so its menu now shows the hidden skills that were nested. The maintainer accepted that.
+- Antigravity offers every registered skill as `/<name>`, so its menu would show the hidden skills that were nested. Antigravity ignores `user-invocable` but reads `disable-slash-command`, so every skill with `user-invocable: false` also sets `disable-slash-command: true`, and `check-placement.sh` fails when one field lacks the other.
 - An add-on that nests skills keeps working until it updates the vendored scripts, which then fail its `check-placement.sh` until it flattens too.
 - Relative paths inside moved skills, such as `../../scripts/check-sync.sh`, change with the move.

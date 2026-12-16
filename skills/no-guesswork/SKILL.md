@@ -3,6 +3,7 @@ name: no-guesswork
 description: Use when a test fails, a bug is reported, or code behaves unexpectedly.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   index: engineering
   index-trigger: when a test fails or code misbehaves

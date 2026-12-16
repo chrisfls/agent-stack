@@ -3,6 +3,7 @@ name: ai-writing-patterns
 description: Use when correcting or reviewing AI writing patterns in prose.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 metadata:
   owner: hard-unslop
   size-exception: sha256:261099b45621
