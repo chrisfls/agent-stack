@@ -4,7 +4,7 @@ Google Antigravity, with the plugin installed from `.antigravity-plugin/plugin.j
 
 ## Start a subagent with a model and thinking
 
-- `invoke_subagent`, with a subagent that `define_subagent` made for the model, or the built-in research one. ⚠️ Whether a subagent takes a thinking setting is untested.
+- `invoke_subagent`, with a subagent that `define_subagent` made for the model, or the built-in research one. ⚠️ Whether a subagent takes a thinking setting is untested. The model IDs that `agy models` lists end in their thinking level, such as `gemini-4-hydrogen-high`, with `xhigh` for extra high.
 
 ## Start an agent on a branch in a new worktree
 

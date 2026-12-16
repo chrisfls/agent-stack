@@ -14,7 +14,7 @@ Each Amp thread runs in an orb or on a runner. Where the two differ, the entry s
   - `finder` searches the workspace, and `librarian` reads other repositories. Both run on Haiku at the lowest thinking.
   - `oracle` reviews code and advises on hard decisions. It runs on Opus at medium thinking.
 - Install Amp's plugins only when the user asks, with `amp plugins add @amp/<name>`, without `--auto-update`, because an update overwrites the edited model. Then set `MODEL` and `REASONING_EFFORT` at the top of each file.
-  - `amp plugins show-agent-options --json` lists the values.
+  - `amp plugins show-agent-options --json` lists the values. Extra high thinking is `xhigh`.
 
 ## Start an agent on a branch in a new worktree
 
