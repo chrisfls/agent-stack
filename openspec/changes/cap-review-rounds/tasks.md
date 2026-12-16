@@ -7,7 +7,7 @@
 
 ## 2. Tests
 
-- [ ] 2.1 Change test `evals/babysit/20261216T2326Z.md`: stop after the fifth round of bot fixes
+- [x] 2.1 Change test `evals/babysit/20261216T2326Z.md`: stop after the fifth round of bot fixes
 
 ## 3. After it lands
 
