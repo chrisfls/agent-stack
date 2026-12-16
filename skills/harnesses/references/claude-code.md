@@ -4,7 +4,7 @@ Claude Code's terminal or desktop app, on its own.
 
 ## Start a subagent with a model and thinking
 
-- The Agent tool's `model` and `effort`.
+- The Agent tool's `model` and `effort`. Extra high thinking is `xhigh`.
 
 ## Start an agent on a branch in a new worktree
 

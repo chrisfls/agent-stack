@@ -5,6 +5,7 @@ OpenAI's Codex CLI, with the plugin installed from `.codex-plugin/plugin.json`. 
 ## Start a subagent with a model and thinking
 
 - `spawn_agent` with `model` and `reasoning_effort`, which list the models it accepts. Leave both out to inherit this session's.
+- Extra high thinking is `xhigh`. `max`, `ultra` and `persistent` are above it.
 - Pass `fork_turns: "none"` for a fresh agent, with everything it needs in `message`.
 
 ## Start an agent on a branch in a new worktree
