@@ -36,4 +36,6 @@ Stop, and report as the skill for the scope says, when:
 - every pull request merged or closed;
 - a pull request became obsolete, such as its change landing in another one;
 - what remains waits on a person, not on the user;
-- you disagree with a finding, so the reviewer decides.
+- you disagree with a finding, so the reviewer decides;
+- five rounds have pushed fixes for bots' findings, because a bot can find something new after every push;
+- a finding asks to undo what an earlier round fixed, because the rounds would go in circles.
