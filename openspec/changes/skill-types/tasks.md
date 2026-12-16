@@ -11,11 +11,11 @@
 
 ## 3. Tests
 
-- [ ] 3.1 Rewrite the change tests for the approved text, then run each 6 times on Haiku:
-  - `evals/writing-skills/20261216T0921Z.md`
+- [ ] 3.1 Run each change test 6 times on Haiku:
+  - `evals/writing-skills/20261216T223301Z.md`
   - `evals/writing-skills/20261216T0922Z.md`
-  - `evals/writing-skills/20261216T1805Z.md`
-  - `evals/writing-skills/20261216T1927Z.md`
+  - `evals/writing-skills/20261216T223302Z.md`
+  - `evals/writing-skills/20261216T223303Z.md`
   - `evals/ship-task/20261216T1928Z.md`
   - `evals/ship-slice/20261216T1929Z.md`
   - `evals/ship-slice/20261216T1939Z.md`, the verification test of `ship-slice`, again on the rewritten skill.
