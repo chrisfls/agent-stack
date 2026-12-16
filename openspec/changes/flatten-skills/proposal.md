@@ -4,7 +4,7 @@
 
 The plugin costs about 1,260 input tokens in every Claude Code session, and the maintainer wants it closer to 500 to 750. Most of it is three pieces of always-loaded text:
 
-- The session note lists the folder of each hidden skill, because skills nest in their owner's folder and the note may not give a glob: a small model drops the `**/` of `skills/**/<name>/` and reads a path that does not exist.
+- The session note lists the folder of each hidden skill, because skills nest in their owner's folder and the note may not give a glob. A small model drops the `**/` of `skills/**/<name>/` and reads a path that does not exist.
 - The listed description of `engineering` repeats each member's full trigger.
 - The first paragraph of `session-context.md` says more than the first turn needs.
 
@@ -13,7 +13,7 @@ The plugin costs about 1,260 input tokens in every Claude Code session, and the 
 - Every skill moves to `skills/<name>/`. The hierarchy stays only in `README.md`, whose catalog already groups skills by parent. `owner:` and `vendor/owners.tsv` keep naming a parent, for that grouping and for the check that a parent names what it groups.
 - The session note gives one exact path, `<plugin root>/skills/<name>/SKILL.md`, instead of a list of folders.
 - `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json` drop their `"skills"` lists, since both harnesses register `skills/<name>/` by themselves. `check-placement.sh` now fails when a manifest has one, and when a skill lives anywhere but `skills/<name>/`.
-- Each engineering skill gets a short `index-trigger`, and `vendor/index.tsv` an optional fourth column for one, so that `skill-index.sh` builds a shorter `engineering` description. The generated description stays in step with the members, as before.
+- An engineering skill with a long description gets a short `index-trigger`, and `vendor/index.tsv` gets an optional fourth column for one. `skill-index.sh` builds the `engineering` description from these short triggers. Each short trigger keeps every situation of its skill and the words that set the skill apart from the others, such as "a ticket or a change" for `ship-task`, whose `ship-slice` also ships. The generated description stays in step with the members, as before.
 - The first paragraph of `session-context.md` gets shorter.
 
 ## Impact

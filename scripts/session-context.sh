@@ -5,7 +5,7 @@
 # argument: it prints that the form means reading skills/<name>/SKILL.md by path, because Claude
 # Code's Skill tool refuses hidden skills and Codex leaves them out of the skills list, then the
 # plugin's session-context.md, if any. Every skill lives in skills/<name>, so the path follows from
-# the name, and check-placement.sh fails for a skill that lives anywhere else. Antigravity's hook,
+# the name. check-placement.sh fails for a skill that lives anywhere else. Antigravity's hook,
 # in hooks.json, runs it with "antigravity": it prints the same text as one system message of the
 # JSON that Antigravity's hooks return. The Amp adapter runs it with "amp": it
 # prints that the form means loading the skill with Amp's skill tool, though the model's skills list

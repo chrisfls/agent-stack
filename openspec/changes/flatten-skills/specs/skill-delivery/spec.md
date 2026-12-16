@@ -28,9 +28,9 @@ An index skill SHALL list the hidden skills that join it, with when to load each
 
 #### Scenario: A member gives a short trigger
 
-- GIVEN a skill that joins an index with `index-trigger: when debugging` under `metadata:`, or a vendored skill with that trigger in the fourth column of `vendor/index.tsv`
+- GIVEN a skill that joins an index with `index-trigger: when a test fails or code misbehaves` under `metadata:`, or a vendored skill with that trigger in the fourth column of `vendor/index.tsv`
 - WHEN `scripts/skill-index.sh` runs
-- THEN the index skill's description holds "debugging" for it, and its own description stays as it was
+- THEN the index skill's description holds "a test fails or code misbehaves" for it, and its own description stays as it was
 
 ### Requirement: Session context
 

@@ -2,7 +2,7 @@
 
 Every skill lives in `skills/<name>/`, so its path follows from its name. Every harness registers that folder by itself, and the session context can give one path for every hidden skill.
 
-- A skill can still have a parent, the skill it is part of, which groups it in the `README.md` catalog. A hidden skill that is no command and joins an index skill has that index skill for its parent, without declaring it. Any other skill declares one with `owner: <skill>` under `metadata:`.
+- A skill can still have a parent, the skill it is part of, which groups it in the `README.md` catalog. A hidden skill that is not a command and joins an index skill has that index skill for its parent, without declaring it. Any other skill declares one with `owner: <skill>` under `metadata:`.
   - A vendored skill, which cannot carry it, gets a row in `vendor/owners.tsv`: the skill, a tab, its parent.
 - A parent names each skill it groups, as `[[skill:<name>]]` or `<plugin>:<name>`, in its `SKILL.md` or `references/`, because it runs that skill or routes to it. An index skill does so through its generated list.
 - Never list skill folders under `"skills"` in `.claude-plugin/plugin.json` or `.antigravity-plugin/plugin.json`.

@@ -5,7 +5,6 @@ disable-model-invocation: true
 user-invocable: false
 metadata:
   index: engineering
-  index-trigger: when writing code
 ---
 
 # No gold plating

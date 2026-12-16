@@ -5,7 +5,6 @@ disable-model-invocation: true
 user-invocable: false
 metadata:
   index: engineering
-  index-trigger: when working on tests
 ---
 
 <!-- Adapted from pstack's principle-test-behavior-not-implementation skill, by poteto, MIT licensed: see LICENSE. -->

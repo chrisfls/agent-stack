@@ -31,7 +31,7 @@ flowchart LR
 
 ## Where a skill's folder goes
 
-Every skill lives in `skills/<name>/`, so its path follows from its name, and every harness registers it without a list in the manifest. `README.md` groups the skills instead, in sections of its catalog.
+Every skill lives in `skills/<name>/`, so its path follows from its name, and every harness registers it without a list in the manifest. Only the sections of the `README.md` catalog group the skills.
 
 A skill can have a parent, which is another skill of the same plugin that runs it or routes to it. The catalog lists the skill in its parent's section. A skill's parent is the first of these that applies:
 

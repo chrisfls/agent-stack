@@ -16,7 +16,7 @@
 #   - a parent, owner or index, never names its skill as [[skill:<name>]] or <plugin>:<name>, in its
 #     SKILL.md or its references folder, because it runs that skill or routes to it;
 #   - .claude-plugin/plugin.json or .antigravity-plugin/plugin.json lists folders under "skills",
-#     because every skill lives in skills/<name>, which each harness registers by itself;
+#     because each harness registers skills/<name> by itself;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
 #     from that file's folder;
 #   - a relative link in README.md, such as [x](skills/y/SKILL.md#z), does not resolve from that
@@ -80,7 +80,7 @@ while IFS= read -r file; do
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$folder" "$name" "$owner" "$index" "$template" "$hidden" "$command" >>"$rows"
 done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 
-# Skills live in skills/<name>, which every harness registers by itself.
+# No manifest lists skill folders.
 for manifest_file in "$manifest" "$root/.antigravity-plugin/plugin.json"; do
   if [[ -f "$manifest_file" ]] && grep -Eq '"skills"[[:space:]]*:' "$manifest_file"; then
     report "${manifest_file#"$root"/}: remove \"skills\"; every skill lives in skills/<name>, which the harness registers by itself"
