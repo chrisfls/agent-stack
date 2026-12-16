@@ -11,6 +11,8 @@ Autonomous mode lets the agent finish a task without the user, and keeps it from
 While it is on:
 
 - Turn [[skill:hurry-mode]] off.
+- Before the first step, write the run's brief: what done means, covering every part asked for, such as each phase of a plan; the sensitive steps allowed in advance; and what not to do. No code is sacred: delete what the end state does not need.
+- Work until done holds: the end of a phase is not a stop. Stop earlier only when every step left waits on the user, or the run hits a limit, such as one the user set.
 - Write data only to databases on this machine, and change or delete data only in local test databases. Change no data anywhere else, such as a staging database or another person's sandbox.
   - Deploying to staging at the end is the one exception, for the data that the deploy itself changes, such as its migrations.
 - Before each push, run every check that CI runs on this machine, not only those that [[skill:pre-commit-checks]] names, and fix what fails.
