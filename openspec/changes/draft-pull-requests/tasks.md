@@ -6,6 +6,7 @@
 ## 2. Tests
 
 - [x] 2.1 Run `evals/propose-changes/20261216T2203Z.md` 6 times on Haiku.
+- [x] 2.3 Run `evals/skill-tests/20261216T2207Z.md` 6 times on Haiku.
 - [ ] 2.2 Post the results of a pull request that already has a skill-test comment, such as #51, with the new script, and check that it adds a comment and leaves the earlier one as it was.
 
 ## 3. Archive
