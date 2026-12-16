@@ -189,13 +189,10 @@ no_trigger_skill() { # index.tsv or "", name; the SKILL.md on stdin
   [[ -z "$1" ]] || ! awk -F '\t' -v n="$2" '$1 !~ /^#/ && $1 == n { found = 1 } END { exit !found }' "$1"
 }
 
-# A prompt names its skill when it holds the name, or, for a one-word name, a skill-shaped mention of it. Its
-# frontmatter does not count, nor the skill's own command at its start, which is how a test calls a command skill.
+# A prompt names its skill when it holds the name, or, for a one-word name, a skill-shaped mention of it.
 prompt_names_skill() { # file name
   local text spaced
-  text="$(awk -v s="$2" 'NR == 1 && /^---[[:space:]]*$/ { fm = 1; next } fm { if (/^---[[:space:]]*$/) fm = 0; next }
-    !seen && NF { seen = 1; if (match($0, "^/[^ :]+:" s "( |$)")) $0 = substr($0, RLENGTH + 1) } { print }' "$1" |
-    tr '[:upper:]' '[:lower:]')"
+  text="$(tr '[:upper:]' '[:lower:]' <"$1")"
   spaced="${2//-/ }"
   if [[ "$2" == *-* ]]; then
     [[ "$text" == *"$2"* || "$text" == *"$spaced"* ]]
