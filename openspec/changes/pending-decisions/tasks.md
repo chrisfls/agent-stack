@@ -5,7 +5,7 @@
 
 ## 2. Tests
 
-- [ ] 2.1 Run `evals/propose-changes/20261216T2218Z.md` 6 times on Haiku.
+- [x] 2.1 Run `evals/propose-changes/20261216T2218Z.md` 6 times on Haiku.
 
 ## 3. Land
 
