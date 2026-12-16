@@ -6,7 +6,7 @@
 
 ## 2. Tests
 
-- [ ] 2.1 Change test `evals/autonomous-mode/20261216T2342Z.md`: a change that makes the build smaller and slower is not kept
+- [x] 2.1 Change test `evals/autonomous-mode/20261216T2342Z.md`: a change that makes the build smaller and slower is not kept
 
 ## 3. After it lands
 
