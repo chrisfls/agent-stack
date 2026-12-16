@@ -1,6 +1,6 @@
 # Skill content
 
-A skill holds reference content, task content or both.
+A skill holds reference content, task content or both, which is mixed content. Most task skills should be mixed.
 
 ## Reference
 
@@ -32,4 +32,6 @@ Keep numbered steps where:
 
 ## Mixed content
 
-A skill holds both only when every use needs both. Otherwise split it, so that each load reads only what it needs.
+Expect most task skills to be mixed: what can be written as reference is, and steps stay only where "When to keep steps" says, such as `ship-task`, with its deliverables in order and its rules.
+
+- A skill holds both only when every use needs both. Otherwise split it, so that each load reads only what it needs.

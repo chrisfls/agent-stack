@@ -19,7 +19,8 @@ Read the files in `references/` that the change needs:
 
 - Reference: knowledge and patterns to follow, such as a convention.
 - Task: the steps of a procedure hard to automate. One easy to automate is better as a script.
-- Prefer reference, and read `references/skill-content.md` before writing either.
+- Mixed: both, as most task skills should be.
+- Prefer reference. Read `references/skill-content.md` first.
 
 ## Rules
 
