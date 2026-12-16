@@ -17,7 +17,7 @@ Sources: https://www.youtube.com/watch?v=fpjDwg-1ATA, https://www.youtube.com/wa
 ## What changes
 
 - A new reference, `skills/benchmarking/references/hill-climb.md`, for a run that pushes one number toward a target: build and vet the measurement first, with realistic data and every path a user waits on; agree on a numeric target and stop at it; tag every pull request of the run; keep a change only when it beats the variation between runs; land each kept change on its own, as soon as it is measured; never merge a large exploratory branch whole; and keep the gain with a CI check on a proxy whose ceiling only moves down.
-- One line in `benchmarking`, under "Before the first run", says when to read it.
+- One line near the top of `benchmarking`, next to the kinds of number it vets, says when to read it.
 
 Choosing one primary metric with guardrails, and capping a run that stops making progress, are left to a separate change.
 

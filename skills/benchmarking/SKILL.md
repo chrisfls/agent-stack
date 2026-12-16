@@ -16,6 +16,7 @@ metadata:
 Vet every performance number before you report it or act on it. Answer the two checks below for every number, and each question in `references/questions.md` for every number that is not a rough figure, with evidence from a run, not from reading the code.
 
 - Numbers: a pull request's before and after, a regression, or a choice between libraries or settings.
+- Hill-climbs: a run that pushes one number toward a target in many changes, such as halving load time. Read `references/hill-climb.md` first.
 
 When the user asks for a rough figure, one run and the two checks are enough. Say that it was one run. A choice between options is never a rough figure.
 
@@ -32,7 +33,6 @@ When the user asks for a rough figure, one run and the two checks are enough. Sa
 - Read the measurement script, and note what it times, counts and leaves out.
 - Check the machine's load with `uptime`, against its core count: `nproc` on Linux, `sysctl -n hw.ncpu` on macOS. If it is busy, find out what runs. If you cannot stop it, alternate the sides so that both get the same noise, and say so in the report.
 - Unless the user asked for a rough figure, read `references/questions.md`.
-- For a run that pushes a number toward a target in many changes, such as halving load time, read `references/hill-climb.md`.
 
 ## Report
 
