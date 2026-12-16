@@ -165,16 +165,16 @@ Every run of either kind SHALL add one line per case to the layer's committed `e
 - WHEN `scripts/skill-test.sh matrix --at 2026-12-13` runs
 - THEN it reads only lines up to the end of that day
 
-### Requirement: Skill-test runs in one pull request comment
+### Requirement: Skill-test runs in pull request comments
 
-A pull request body SHALL carry no skill-test results. The author SHALL post the runs that the branch adds to `evals.jsonl` as one comment on the pull request, which MUST start with `<!-- skill-test -->`, and after a rerun SHALL update that comment instead of adding another. `scripts/skill-test.sh comment <PR>` SHALL build the comment from the pull request's base and head and post or update it, and with `--print` SHALL only print it. No CI check SHALL read skill-test results.
+A pull request body SHALL carry no skill-test results. The author SHALL post the runs that the branch adds to `evals.jsonl` as a pull request comment that MUST start with `<!-- skill-test -->`, and after a rerun SHALL post a new one, never edit an earlier one. `scripts/skill-test.sh comment <PR>` SHALL build it from the pull request's base and head and post it, and with `--print` only print it. No CI check SHALL read skill-test results.
 
 #### Scenario: A pull request changes a skill
 
 - GIVEN a branch whose change test ran and whose `evals.jsonl` lines are committed and pushed
 - WHEN its author opens the pull request
 - THEN its body follows the template with no test results
-- AND the author runs `scripts/skill-test.sh comment <PR>`, which posts one comment that starts with `<!-- skill-test -->` and lists the runs the branch adds, by case
+- AND the author runs `scripts/skill-test.sh comment <PR>`, which posts a comment that starts with `<!-- skill-test -->` and lists the runs the branch adds, by case
 
 #### Scenario: What the comment shows
 
@@ -190,10 +190,10 @@ A pull request body SHALL carry no skill-test results. The author SHALL post the
 
 #### Scenario: The author reruns a test
 
-- GIVEN a pull request that already has the author's `<!-- skill-test -->` comment
+- GIVEN a pull request that already has a `<!-- skill-test -->` comment
 - WHEN the author pushes new `evals.jsonl` lines and runs `scripts/skill-test.sh comment <PR>` again
-- THEN the script edits that comment, and the pull request still has one such comment
-- AND for each case the comment shows only the runs of its latest version
+- THEN the script posts a new comment, and the earlier one stays as it was
+- AND for each case the new comment shows only the runs of its latest version
 
 #### Scenario: Checking the comment before posting it
 
