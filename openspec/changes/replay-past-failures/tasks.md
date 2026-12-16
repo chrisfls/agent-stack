@@ -2,7 +2,7 @@
 
 ## 1. Skill
 
-- [x] 1.1 Say in `.agents/skills/skill-tests/SKILL.md` to copy a fix's change test into `## behavior:` in the fix's pull request
+- [x] 1.1 Say in `.agents/skills/skill-tests/SKILL.md` to copy a fix's change test into `## behavior:` in the pull request or commit that lands the fix
 
 ## 2. Tests
 

@@ -8,7 +8,7 @@ Practitioners keep a list of prompts that failed before and rerun it on every ne
 
 ## What changes
 
-- The `skill-tests` repository skill says to copy a fix's change test into the skill's `## behavior:` cases in the fix's own pull request, once the test passes, so that each new model replays the failure. A feature's test is still copied after it lands, only when what it checks should stay true for good.
+- The `skill-tests` repository skill says to copy a fix's change test into the skill's `## behavior:` cases in the pull request or commit that lands the fix, once the test passes, so that each new model replays the failure. A feature's test is still copied after it lands, only when what it checks should stay true for good.
 - The `skill-tests` spec says so in "Change tests are records".
 
 ## Impact
