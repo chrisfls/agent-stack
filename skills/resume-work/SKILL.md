@@ -23,4 +23,4 @@ Find how far the work got before doing anything, and continue from there instead
    - When the sources disagree, trust the newest, and say what each one shows.
 3. When you cannot tell where the work stopped, ask the user, with what you found.
 4. Tell the user in one line where you resume, and what showed it.
-5. Continue with what comes next: in the skill that sent you here, or, when the user called this one, in the skill the work was in, such as [[skill:ship-task]].
+5. Continue from the first step after it: in the skill that sent you here, or, when the user called this one, in the workflow the work was in, such as [[skill:ship-task]].

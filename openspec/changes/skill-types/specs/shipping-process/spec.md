@@ -6,14 +6,14 @@ How the shipping skills describe the way from a ticket or request to pushed bran
 
 ### Requirement: Shipping states deliverables, not steps
 
-The `ship-task` and `ship-slice` skills SHALL state what each stage of shipping must deliver, in which order, and what makes each deliverable done, and SHALL leave how to produce the change to the agent. They SHALL name a skill that can help with a deliverable as available, and MUST name a skill whose way is required, such as `ask-before-notifying`, as binding.
+The `ship-task` and `ship-slice` skills SHALL state what each stage of shipping must deliver, in which order, and what makes each deliverable done, and SHALL leave how to produce the change to the agent. They MUST name a skill whose way is required, such as `ask-before-notifying`, as binding.
 
 #### Scenario: Reading a shipping skill
 
 - GIVEN `ship-task` or `ship-slice`
 - WHEN a reader lists what it asks for
 - THEN each item is a deliverable with what makes it done, in a stated order
-- AND a command appears only in a hint, or where only one form works, such as the line another thread reads
+- AND a command appears only as an example, or where only one form works, such as the line another thread reads
 
 #### Scenario: A large ticket
 

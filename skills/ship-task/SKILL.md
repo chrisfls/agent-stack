@@ -17,7 +17,7 @@ Shipping a ticket delivers every branch it needs, each a slice as [[skill:ship-s
 
 In this order:
 
-1. Feedback answered: the feedback on the ticket and its open pull requests is addressed as [[skill:address-reviews]] says, before new work starts. With no branch left to ship, the report comes next.
+1. Feedback answered: when pull requests of the ticket are open, their feedback is addressed first, as [[skill:address-reviews]] says. With no branch left to ship, the report comes next.
 2. A branch plan, sized by the code change the ticket or request implies:
    - Under 500 changed lines: one branch, with the documents and the code in one pull request.
    - 500 lines or more: a documents branch first, then code branches, each a slice that reviewers should see apart. Each code branch is based on the documents branch, or on the code branch whose code it needs.
@@ -29,11 +29,8 @@ In this order:
 
 ## Rules
 
+- Start where earlier work stopped, as [[skill:resume-work]] says.
 - This thread is named after the ticket, as [[skill:harnesses]] says.
 - Each branch is worked in its own worktree, as `chrisfls-stack:stay-in-your-lane` says.
 - One branch ships in this thread, without addressing its feedback again.
 - Several branches: one agent per branch, in a new worktree created from its base, as [[skill:harnesses]] says. Its brief says to ship the branch as [[skill:ship-slice]] says, and gives the ticket or request, its slice, its base, the user's decisions and whether the `pr` flag is set, because the agent does not see this conversation. Its last line gives its state.
-
-## Hints
-
-- [[skill:resume-work]] finds where earlier work stopped.

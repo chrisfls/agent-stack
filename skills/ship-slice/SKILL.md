@@ -16,7 +16,7 @@ In this order:
 
 1. Feedback answered: when the branch's pull request is open, its review feedback is addressed first, as [[skill:address-code-reviews]] says.
 2. The documents the project asks for, written or updated before any code, as [[skill:know-your-audience]] says for docs.
-3. The change, proven by a run of the changed code, such as the tests that cover it. A passing build or a subagent's report is no proof.
+3. The change, proven by the tests that cover it. Only a run of the changed code is proof, not a passing build or a subagent's report.
    - A change that shows in the UI has a screenshot or a recording, unless in a hurry.
    - Its side effects are checked: the saved record, the email sent, the audit or log row.
    - A check that was too easy, such as an emulator or a mock, is rerun in the real environment, unless in a hurry.
@@ -30,10 +30,7 @@ In this order:
 
 ## Rules
 
+- Start where earlier work stopped, as [[skill:resume-work]] says.
 - Ask the user only about product behavior they leave open.
 - Work only in this checkout, as `chrisfls-stack:stay-in-your-lane` says.
 - In a stack, the commits of the branch below are merged in before the change is made, as [[skill:restack]] says.
-
-## Hints
-
-- [[skill:resume-work]] finds where earlier work stopped.

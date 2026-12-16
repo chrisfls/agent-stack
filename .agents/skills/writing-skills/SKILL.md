@@ -5,7 +5,7 @@ description: Use when creating, renaming, splitting or changing a skill, its des
 
 # Writing skills
 
-Read the `references/` files the change needs:
+Read the files in `references/` that the change needs:
 
 - A new skill, or a new visibility or name: `visibility-and-names.md`.
 - A new, moved or renamed skill: `placement.md`.
@@ -17,29 +17,28 @@ Read the `references/` files the change needs:
 
 ## Reference or task
 
-- Reference: knowledge and patterns to apply, such as a convention.
-- Task: the steps of a procedure hard to automate, as its script would be complex, fragile or need hard-to-use dependencies an MCP server simplifies. One easy to automate is better as a script.
-- Mixed: both, such as `ship-task`.
-- Prefer reference, and keep steps only where `references/skill-content.md` says. Read it first.
+- Reference: knowledge and patterns to follow, such as a convention.
+- Task: the steps of a procedure hard to automate. One easy to automate is better as a script.
+- Prefer reference, and read `references/skill-content.md` before writing either.
 
-## Writing
+## Rules
 
 - Write short, unambiguous rules, one per line. Leave out what the agent would do anyway or its harness says, because needless rules lower success and raise cost.
-- Write plain Markdown: headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
-  - Fine: a marker the skill defines, such as ⚠️, and formatting in a template or output example.
+- Write plain Markdown, with headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
+  - Fine: a marker the skill defines, such as ⚠️ for an inference, and formatting in a template or example of the skill's output.
 - Add a rule only for a failure agents have shown, named in the commit message.
-- Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute: models read it as one.
-- Give one short example after "such as", longer or several in sub-bullets.
-- Write `description` as a trigger: "Use when <situation>." Add what it gives only if unclear.
+- Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute, because models read it as one.
+- Give one short example after "such as". Put longer or several in sub-bullets.
+- Write `description` as a trigger: "Use when <situation>." Add what it gives only when that is unclear.
 - Quote a frontmatter value that holds ": " or " #". Amp refuses it and loads none of the plugin.
-- In skill text, name a hidden skill as `[[skill:<name>]]` and a listed one as `<plugin>:<name>`.
+- In skill text, name a hidden skill as `[[skill:<name>]]` and a listed one as `<plugin>:<name>`, the forms the session context defines.
 
 ## Size and sources
 
-- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, as every load reads all of it. Move the rest into `references/`, saying when to read each file. It holds for repository skills too, which `scripts/check-skill-size.sh` skips, as it does index and vendored skills.
+- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, since every load reads all of it. Move the rest into `references/`, and say when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, exempting index and vendored skills.
   - A longer body needs an audit with the `audit-skill-size-exceptions` repository skill, which any change to the body voids.
   - A reference file is never a skill of its own.
 - Never link a page to read. Write what the agent needs in your own words, since a fetch can fail. Cache a document with the `cache-docs` repository skill.
   - Fine: an address the agent acts on, such as an API endpoint. Never Wikipedia.
-- Put a skill's sources, with links, and its rules' reasons in the commit message, not the repository.
+- Put a skill's sources, with links, and the reasons for its rules in the commit message, not the repository.
 - Test the change as the `skill-tests` repository skill says.
