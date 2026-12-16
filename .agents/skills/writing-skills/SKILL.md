@@ -5,7 +5,7 @@ description: Use when creating, renaming, splitting or changing a skill, its des
 
 # Writing skills
 
-Read the files in `references/` that the change needs:
+Read the `references/` files the change needs:
 
 - A new skill, or a new visibility or name: `visibility-and-names.md`.
 - A new, moved or renamed skill: `placement.md`.
@@ -18,19 +18,19 @@ Read the files in `references/` that the change needs:
 ## One type per skill
 
 - Knowledge: what the agent needs to know, such as a convention. One subject and no steps, so a workflow loads only what a step needs.
-- Workflow: numbered steps. A step that needs knowledge names the skill or file that holds it, instead of repeating it.
+- Workflow: numbered steps, each a stage of a process and the outcome it needs, not a fixed script. A step that needs knowledge names the skill or file that holds it, instead of repeating it.
 
 ## Rules
 
 - Write short, unambiguous rules, one per line. Leave out what the agent would do anyway or its harness says, because needless rules lower success and raise cost.
-- Write plain Markdown, with headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
+- Write plain Markdown, headings, lists and code only, because decoration costs tokens, and a table row as a list item.
   - Fine: a marker the skill defines, such as ⚠️ for an inference, and formatting in a template or example of the skill's output.
 - Add a rule only for a failure agents have shown, named in the commit message.
 - Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute, because models read it as one.
-- Give one short example after "such as". Put longer or several in sub-bullets.
-- Write `description` as a trigger: "Use when <situation>." Add what it gives only when that is unclear.
+- Give one short example after "such as", longer or several in sub-bullets.
+- Write `description` as a trigger: "Use when <situation>." Add what it gives only if unclear.
 - Quote a frontmatter value that holds ": " or " #". Amp refuses it and loads none of the plugin.
-- In skill text, name a hidden skill as `[[skill:<name>]]` and a listed one as `<plugin>:<name>`, the forms the session context defines.
+- In skill text, name a hidden skill as `[[skill:<name>]]` and a listed one as `<plugin>:<name>`.
 
 ## Size and sources
 

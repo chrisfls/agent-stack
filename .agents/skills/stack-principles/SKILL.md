@@ -30,6 +30,14 @@ Each fact lives in one place, and everything else points at it, because a copy d
 - When two skills need the same rule, keep it in the skill whose concern it is, and have the other name that skill.
 - When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
 
+## Processes, not procedures
+
+A skill states a process and leaves the agent free in how it works within it, because a fixed script breaks in cases nobody foresaw.
+
+- State the stages, the outcome each must reach, the constraints and the checks that show a stage is done.
+- Prescribe actions only when just one way works or agents have shown a way that fails. Different ways to one outcome are fine.
+- A workflow skill's numbered steps are those stages, as `writing-skills` says.
+
 ## Which plugin
 
 - Put a change generic to any project or person in this plugin. Put one specific to an employer, client, product or person in an add-on that builds on it, because this plugin is public, as `AGENTS.md` says.
@@ -37,9 +45,4 @@ Each fact lives in one place, and everything else points at it, because a copy d
 
 ## What stays in AGENTS.md
 
-`AGENTS.md` loads in every session, and repositories that vendor this one import it. Keep a rule there only when it passes one of these tests. Move every other rule to a repository skill.
-
-- It guards against harm that no later step undoes, such as a leaked secret or published private content.
-- The agent would break it before it knew to load a skill, such as the branch to work on.
-- A one-line pointer to the repository skill for a kind of change is fine.
-- Write each line so that it reads correctly from every repository that imports it.
+Before changing `AGENTS.md`, read `references/agents-md.md`.
