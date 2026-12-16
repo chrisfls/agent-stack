@@ -17,13 +17,16 @@ Read the `references/` files the change needs:
 
 ## One type per skill
 
-- Knowledge: what the agent needs to know, such as a convention. One subject and no steps, so a workflow loads only what a step needs.
-- Workflow: numbered steps, each a stage of a process and the outcome it needs, not a fixed script. A step that needs knowledge names the skill or file that holds it, instead of repeating it.
+Read the type's rules in `references/skill-types.md` before drafting.
+
+- Knowledge: how something works, or why it was made as it is.
+- Workflow: the ordered actions of one task that a script cannot do.
+- Process: what a piece of work must deliver and its rules, not how to do it, such as a review before merging.
 
 ## Rules
 
 - Write short, unambiguous rules, one per line. Leave out what the agent would do anyway or its harness says, because needless rules lower success and raise cost.
-- Write plain Markdown, headings, lists and code only, because decoration costs tokens, and a table row as a list item.
+- Write plain Markdown: headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
   - Fine: a marker the skill defines, such as ⚠️ for an inference, and formatting in a template or example of the skill's output.
 - Add a rule only for a failure agents have shown, named in the commit message.
 - Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute, because models read it as one.

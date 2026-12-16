@@ -14,7 +14,7 @@ This stack follows the Pareto principle: about 20% of the effort often reaches 8
 
 ## Skills first
 
-- A skill is the default unit for knowledge, workflows, principles and conventions.
+- A skill is the default unit for knowledge, workflows, processes, principles and conventions.
 - Add a rule, an always-loaded instruction, a custom agent, a hook or plugin code only when a skill cannot provide the behavior. Say why in the commit message.
 - Make a behavior a mode, a `-mode` toggle that owns its skill, when not every user wants it or it applies at almost any step, such as before asking for approval, where triggers misfire. Put one tied to a rarer situation in an index. Say why in the commit message.
 - Keep the session context, which loads in every session, to a few lines for behavior that must hold from the first turn, such as a mode that starts on or which skill to load first.
@@ -32,11 +32,11 @@ Each fact lives in one place, and everything else points at it, because a copy d
 
 ## Processes, not procedures
 
-A skill states a process and leaves the agent free in how it works within it, because a fixed script breaks in cases nobody foresaw.
+The stack teaches the processes work must respect and leaves the work to the agent's reasoning, because a fixed script breaks in cases nobody foresaw.
 
-- State the stages, the outcome each must reach, the constraints and the checks that show a stage is done.
-- Prescribe actions only when just one way works or agents have shown a way that fails. Different ways to one outcome are fine.
-- A workflow skill's numbered steps are those stages, as `writing-skills` says.
+- Describe a way of working as a process: its deliverables, their order and their rules, leaving how to make each to the agent.
+- Write steps for the agent to carry out only in a workflow, for one task whose steps are known but need an agent.
+- `writing-skills` defines each type of skill.
 
 ## Which plugin
 
