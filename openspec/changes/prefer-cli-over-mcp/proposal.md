@@ -4,7 +4,7 @@
 
 An MCP server loads its tools into every session, whether the session uses them or not. Published measurements put Playwright's server at about 13,700 tokens and GitHub's at about 23,000, and one setup lost 76,000 tokens to MCP tools. A CLI with a good `--help`, or a few scripts that a skill names, costs a few hundred tokens, and only in the sessions that read it.
 
-The `stack-principles` skill decides what to add to the stack, but says nothing about MCP servers. Asked whether to give agents an issue tracker's MCP server or its CLI, Haiku at low effort did not pick the CLI for this reason in any of 6 runs on the default branch.
+The `stack-principles` skill decides what to add to the stack, but says nothing about MCP servers. Agents mostly get this right without it. On the default branch, Haiku at low effort was asked which of an issue tracker's MCP server and CLI to give agents. It picked the CLI and named the context cost in 4 of 6 runs, and picked the MCP server once. Asked whether to add the MCP server, it picked the CLI in all 6 runs, citing the cost, though the skill loaded in only 2. With the rule, the replies that loaded the skill led with the cost.
 
 ## What changes
 
