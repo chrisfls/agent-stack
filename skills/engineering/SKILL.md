@@ -1,14 +1,15 @@
 ---
 name: engineering
-description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a ticket or a change; a problem persists after the same kind of fix or change was tried twice; writing, changing or keeping a test; or asked for the history behind code or a design, such as what led to a past decision and who made it.
+description: Use when measuring or reporting performance; checking what a change could break; reviewing code or review findings; writing or changing code; a test fails or code misbehaves; a stacked branch changes; resuming earlier work; shipping a ticket or a change; the same kind of fix or change failed twice; writing, changing or keeping a test; or asked why code or a design is as it is, or what led to a past decision and who made it.
 user-invocable: false
+disable-slash-command: true
 ---
 
 <!-- Generated from templates/engineering/SKILL.md by skill-index.sh. Edit the template, not this file. -->
 
 # Engineering rules of thumb
 
-When one of these situations comes up, read its skill and follow it.
+When one of these situations comes up, read `../<name>/SKILL.md` from this skill's folder and follow it.
 
 - [[skill:benchmarking]]: Use when measuring performance, or before reporting a speedup or a regression.
 - [[skill:blast-radius]]: Use when checking what a change could break outside its diff, such as before shipping a risky change or reviewing a small diff you don't trust.

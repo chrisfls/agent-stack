@@ -8,7 +8,7 @@ How the plugin's skills reach an agent in Claude Code and in Amp, and how each k
 
 ### Requirement: Every harness loads the same skills
 
-The plugin SHALL load every skill in `skills/` in Claude Code, Amp, Codex and Antigravity, from the same files.
+The plugin SHALL load every skill in `skills/` in Claude Code, Amp, Codex and Antigravity, from the same files. Every skill SHALL live in `skills/<name>/`, which each harness registers without a list in its manifest.
 
 #### Scenario: A skill is added
 
@@ -18,9 +18,9 @@ The plugin SHALL load every skill in `skills/` in Claude Code, Amp, Codex and An
 
 #### Scenario: A nested skill is listed
 
-- GIVEN a listed skill at `skills/<owner>/<name>/SKILL.md`, in the `"skills"` of `.claude-plugin/plugin.json`
-- WHEN the plugin loads in Antigravity
-- THEN the skill is registered, because `.antigravity-plugin/plugin.json` lists the same folder
+- GIVEN a listed skill put in another skill's folder, at `skills/<parent>/<name>/SKILL.md`
+- WHEN `scripts/check-placement.sh` runs
+- THEN it fails and says to move the skill to `skills/<name>/`
 
 ### Requirement: Three kinds of skill
 
@@ -40,13 +40,19 @@ Each skill SHALL be listed, a command or hidden, as its frontmatter sets it. A l
 
 ### Requirement: Index skills point to hidden skills
 
-An index skill SHALL list the hidden skills that join it, with when to load each, so that hidden skills cost no context until their situation comes up.
+An index skill SHALL list the hidden skills that join it, with when to load each, so that hidden skills cost no context until their situation comes up. Its listed description SHALL be built from each member's short index trigger, when the member gives one, so that it stays short and in step with its members.
 
 #### Scenario: A skill joins an index
 
 - GIVEN a hidden skill with `metadata.index` set to an index skill
 - WHEN `scripts/skill-index.sh` runs
 - THEN the index skill lists it with its description
+
+#### Scenario: A member gives a short trigger
+
+- GIVEN a skill that joins an index with `index-trigger: when a test fails or code misbehaves` under `metadata:`, or a vendored skill with that trigger in the fourth column of `vendor/index.tsv`
+- WHEN `scripts/skill-index.sh` runs
+- THEN the index skill's description holds "a test fails or code misbehaves" for it, and its own description stays as it was
 
 ### Requirement: Session context
 
@@ -59,13 +65,13 @@ The plugin SHALL add the text of `session-context.md` to each session at its sta
 
 #### Scenario: A nested hidden skill is named
 
-- GIVEN a hidden skill at `skills/<owner>/<name>/SKILL.md`
+- GIVEN a hidden skill that its index skill groups, at `skills/<name>/SKILL.md`
 - WHEN a Claude Code, Codex or Antigravity session starts and a skill names it as `[[skill:<name>]]`
-- THEN the session note gives a path that resolves to that `SKILL.md`
+- THEN the session note gives `<plugin root>/skills/<name>/SKILL.md`, which resolves to that file
 
 ### Requirement: Harness files stay in step
 
-The repository checks SHALL fail when a harness's own files disagree with the skills: when `.antigravity-plugin/plugin.json` lists other folders than `.claude-plugin/plugin.json`, or when a hidden skill lacks the generated `agents/openai.yaml`, a listed skill keeps one, or one differs from what `scripts/codex-skill-policy.sh` writes.
+The repository checks SHALL fail when a harness's own files disagree with the skills: when `.claude-plugin/plugin.json` or `.antigravity-plugin/plugin.json` lists skill folders under `"skills"`, when a hidden skill lacks the generated `agents/openai.yaml`, a listed skill keeps one, or one differs from what `scripts/codex-skill-policy.sh` writes, or when a skill sets one of `user-invocable: false` and `disable-slash-command: true` without the other.
 
 #### Scenario: A skill becomes hidden
 
@@ -73,8 +79,14 @@ The repository checks SHALL fail when a harness's own files disagree with the sk
 - WHEN `scripts/check-sync.sh` runs before `scripts/codex-skill-policy.sh`
 - THEN it reports the skill's missing `agents/openai.yaml`
 
+#### Scenario: A skill no user may call is offered in Antigravity
+
+- GIVEN a skill whose frontmatter sets `user-invocable: false` but not `disable-slash-command: true`
+- WHEN `scripts/check-placement.sh` runs
+- THEN it fails and says to add `disable-slash-command: true`, because Antigravity would offer the skill as `/<name>`
+
 #### Scenario: A nested skill is listed for Claude Code only
 
-- GIVEN a folder added to the `"skills"` of `.claude-plugin/plugin.json` and not to `.antigravity-plugin/plugin.json`
+- GIVEN a skill folder added to the `"skills"` of `.claude-plugin/plugin.json`
 - WHEN `scripts/check-placement.sh` runs
-- THEN it fails and names `.antigravity-plugin/plugin.json`
+- THEN it fails and says to remove it

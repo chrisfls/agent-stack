@@ -3,6 +3,7 @@ name: harnesses
 description: Use when a step needs a harness's own tool, such as starting an agent or a thread, naming a thread, moving to a worktree, handing work to another thread, finding earlier sessions, opening a pull request, waiting for CI, running the app for the user to try, driving a browser or a desktop app, signing in to a page, or checking that instruction files load.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Harnesses

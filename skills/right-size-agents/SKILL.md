@@ -2,6 +2,7 @@
 name: right-size-agents
 description: Use when starting a subagent or a thread, or handing work to another agent.
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Right-size agents

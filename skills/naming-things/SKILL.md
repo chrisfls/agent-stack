@@ -2,6 +2,7 @@
 name: naming-things
 description: Use when you must make up a name, or rename something, that the user has not named, such as a file, skill, function, branch or concept.
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Naming things

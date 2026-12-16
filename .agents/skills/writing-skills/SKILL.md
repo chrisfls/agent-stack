@@ -13,7 +13,7 @@ Read the `references/` files the change needs:
 - A vendored or adapted skill: `vendored-skills.md`.
 - A repository skill: `repository-skills.md`.
 - A check that hurry mode may skip: `hurry-marks.md`.
-- `skills/hard-unslop/ai-writing-patterns`: the `update-writing-patterns` repository skill instead.
+- `skills/ai-writing-patterns`: the `update-writing-patterns` repository skill instead.
 
 ## One type per skill
 

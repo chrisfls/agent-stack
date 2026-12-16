@@ -15,10 +15,9 @@
 #     index-trigger: when <a shorter trigger, for the index's description>   (optional)
 # An index skill's description may be at most 1024 characters, the Agent Skills limit. Past it,
 # this script fails: give the longest triggers a shorter index-trigger.
-# A skill that joins an index, is hidden and is no command lives in the index skill's folder, unless
-# it declares another owner. check-placement.sh checks where each skill lives.
+# Every skill lives in skills/<name>, which check-placement.sh checks.
 # A vendored skill, which cannot be edited, joins with a row in vendor/index.tsv instead:
-#   <skill> TAB <index skill name> TAB <description, in the form "Use when ...">
+#   <skill> TAB <index skill name> TAB <description, in the form "Use when ..."> [TAB <index trigger>]
 # Never edit a generated SKILL.md by hand. Edit its template, and run this script again.
 #
 # Usage: skill-index.sh [--check] [plugin root]
@@ -76,7 +75,7 @@ members() {
       printf '%s\t%s\t%s\n' "$name" "$text" "${trigger:-${text#Use }}"
     done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null)
     if [[ -f "$root/vendor/index.tsv" ]]; then
-      awk -F '\t' -v index_name="$1" '$1 !~ /^#/ && $2 == index_name { t = $3; sub(/^Use /, "", t); print $1 "\t" $3 "\t" t }' "$root/vendor/index.tsv"
+      awk -F '\t' -v index_name="$1" '$1 !~ /^#/ && $2 == index_name { t = ($4 != "") ? $4 : $3; sub(/^Use /, "", t); print $1 "\t" $3 "\t" t }' "$root/vendor/index.tsv"
     fi
   } | sort
 }
@@ -91,9 +90,9 @@ for template in "$root"/templates/*/SKILL.md; do
   triggers=()
   while IFS=$'\t' read -r skill text trigger; do
     [[ -n "$skill" ]] || continue
-    file="$(find "$root/skills" -path "*/$skill/SKILL.md" -type f 2>/dev/null | head -n 1)"
-    if [[ -z "$file" ]]; then
-      echo "skill-index: $skill joins $name but has no SKILL.md in a folder named $skill under skills/" >&2
+    file="$root/skills/$skill/SKILL.md"
+    if [[ ! -f "$file" ]]; then
+      echo "skill-index: $skill joins $name but has no skills/$skill/SKILL.md" >&2
       exit 2
     fi
     if grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' <<<"$(frontmatter "$file")"; then

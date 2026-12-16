@@ -2,6 +2,7 @@
 name: safe-delete
 description: Use when deleting anything, such as files, a stash, a branch or a local database.
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Safe deletion

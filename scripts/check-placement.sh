@@ -1,30 +1,24 @@
 #!/usr/bin/env bash
-# Check where the skills of a plugin live, and what that means for Claude Code's manifest.
+# Check where the skills of a plugin live, and that each skill's parent names it.
 #
-# A skill lives in the folder of its parent, as <parent folder>/<name>, and a skill with no parent
-# lives in skills/<name>. Its parent is, in this order:
+# Every skill lives in skills/<name>, so that its path follows from its name alone. A skill may
+# still have a parent, the skill that runs it or routes to it, which the README's catalog groups it
+# under. Its parent is, in this order:
 #   1. the skill named by `owner: <skill>` under `metadata:` in its frontmatter, or, for a vendored
 #      skill that cannot carry it, by a row in vendor/owners.tsv: <skill> TAB <owner skill>;
 #   2. its index skill, named by `index: <skill>` under `metadata:` or by a row in vendor/index.tsv,
 #      when the plugin has a template for that index skill and the skill is hidden and no command;
 #   3. none.
-# A parent is a skill of the same plugin, and may itself have a parent, so depth follows the chain.
-#
-# Claude Code registers only skills/<name>/SKILL.md by itself. A skill that lives deeper and that
-# people see, a command or a listed skill, needs its own folder in the "skills" array of
-# .claude-plugin/plugin.json, as "./skills/<parent>/<name>". A hidden skill that is no command
-# needs no entry, because Claude Code loads it by path. Antigravity also scans only skills/<name>,
-# so .antigravity-plugin/plugin.json, when the plugin has one, lists the same folders.
 #
 # This script fails, one line per problem, when:
-#   - two skills share a name, or a skill is not in the folder that its parent gives;
-#   - an owner does not exist, or owners form a loop;
-#   - a parent, owner or index, never names a skill that lives in its folder, as [[skill:<name>]] or
-#     <plugin>:<name>, in its SKILL.md or its references folder, because it owns that skill to run it
-#     or to route to it;
-#   - a deeper command or listed skill is missing from plugin.json, or plugin.json lists a folder
-#     that holds none;
-#   - .antigravity-plugin/plugin.json lists other folders under "skills" than .claude-plugin/plugin.json;
+#   - two skills share a name, or a skill lives anywhere but skills/<name>;
+#   - an owner does not exist;
+#   - a parent, owner or index, never names its skill as [[skill:<name>]] or <plugin>:<name>, in its
+#     SKILL.md or its references folder, because it runs that skill or routes to it;
+#   - .claude-plugin/plugin.json or .antigravity-plugin/plugin.json lists folders under "skills",
+#     because each harness registers skills/<name> by itself;
+#   - a skill sets `user-invocable: false` without `disable-slash-command: true`, or the other way
+#     round: Antigravity reads only the second to keep a skill out of its / menu;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
 #     from that file's folder;
 #   - a relative link in README.md, such as [x](skills/y/SKILL.md#z), does not resolve from that
@@ -85,41 +79,31 @@ while IFS= read -r file; do
   hidden=0 command=1
   frontmatter "$file" | grep -Eq '^disable-model-invocation:[[:space:]]*true[[:space:]]*$' && hidden=1
   frontmatter "$file" | grep -Eq '^user-invocable:[[:space:]]*false[[:space:]]*$' && command=0
+  slash=1
+  frontmatter "$file" | grep -Eq '^disable-slash-command:[[:space:]]*true[[:space:]]*$' && slash=0
+  if ((command != slash)); then
+    if ((command)); then
+      report "$folder: remove disable-slash-command: true, or add user-invocable: false; the two must agree, so that every harness offers the same commands"
+    else
+      report "$folder: add disable-slash-command: true after user-invocable: false, or Antigravity offers it as /$name"
+    fi
+  fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$folder" "$name" "$owner" "$index" "$template" "$hidden" "$command" >>"$rows"
 done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
 
-# The folders that manifest $1 lists under "skills", without "./" and a final "/".
-manifest_skills() {
-  awk '
-  /"skills"[[:space:]]*:/ { on = 1 }
-  on {
-    line = $0
-    while (match(line, /"[^"]*"/)) {
-      value = substr(line, RSTART + 1, RLENGTH - 2)
-      line = substr(line, RSTART + RLENGTH)
-      if (value == "skills") continue
-      sub(/^\.\//, "", value)
-      sub(/\/$/, "", value)
-      print value
-    }
-    if ($0 ~ /\]/) exit
-  }' "$1"
-}
-listed="$work/listed"
-manifest_skills "$manifest" >"$listed"
-
-# Antigravity's manifest lists the same folders.
-antigravity="$root/.antigravity-plugin/plugin.json"
-if [[ -f "$antigravity" ]] && ! diff -q <(sort "$listed") <(manifest_skills "$antigravity" | sort) >/dev/null; then
-  report ".antigravity-plugin/plugin.json: Antigravity registers only skills/<name>, so list under \"skills\" the same folders as .claude-plugin/plugin.json"
-fi
+# No manifest lists skill folders.
+for manifest_file in "$manifest" "$root/.antigravity-plugin/plugin.json"; do
+  if [[ -f "$manifest_file" ]] && grep -Eq '"skills"[[:space:]]*:' "$manifest_file"; then
+    report "${manifest_file#"$root"/}: remove \"skills\"; every skill lives in skills/<name>, which the harness registers by itself"
+  fi
+done
 
 pairs="$work/pairs"
 : >"$pairs"
-# Where each skill belongs, and which nested ones the manifest must list.
+# Where each skill lives, and its parent.
 while IFS= read -r line; do
   [[ -n "$line" ]] && report "$line"
-done < <(awk -F '\t' -v listedfile="$listed" -v pairsfile="$pairs" '
+done < <(awk -F '\t' -v pairsfile="$pairs" '
   { folder[$2] = $1; owner[$2] = $3; index_of[$2] = $4; template[$2] = $5; hidden[$2] = $6; command[$2] = $7; order[++count] = $2
     if ($2 in seen) printf "%s: another skill, %s, has the same name; a shared name hides one of them\n", $1, folder[$2]
     seen[$2] = 1 }
@@ -129,52 +113,20 @@ done < <(awk -F '\t' -v listedfile="$listed" -v pairsfile="$pairs" '
     if (index_of[n] != "" && template[n] && hidden[n] && !command[n]) return index_of[n]
     return ""
   }
-  function why(n) {
-    if (owner[n] != "") return "owned by " owner[n]
-    return "it joins " index_of[n] ", is hidden and is no command"
-  }
-  # The folder of skill n, or "" when its chain is broken (the problem is reported once, below).
-  function where(n, depth,    p) {
-    if (depth > 20) return ""
-    p = parent(n)
-    if (p == "") return "skills/" n
-    if (!(p in folder)) return (owner[n] != "") ? "" : "skills/" p "/" n
-    if (owner[n] == "") return where(p, depth + 1) "/" n
-    p = where(p, depth + 1)
-    return (p == "") ? "" : p "/" n
-  }
   END {
-    while ((getline entry < listedfile) > 0) isListed[entry] = 1
     for (i = 1; i <= count; i++) {
       n = order[i]
+      if (folder[n] != "skills/" n)
+        printf "%s: every skill lives in skills/<name>, so its path follows from its name; move it to skills/%s\n", folder[n], n
       if (owner[n] != "" && !(owner[n] in folder)) {
         printf "%s: its owner, %s, does not exist\n", folder[n], owner[n]
         continue
       }
-      expected = where(n, 0)
-      if (expected == "") {
-        printf "%s: its owners form a loop\n", folder[n]
-        continue
-      }
-      if (parent(n) == "" && folder[n] != "skills/" n)
-        printf "%s: it has no owner, and only a skill that has one lives in another skill'"'"'s folder; move it to skills/%s, or declare owner: under metadata:\n", folder[n], n
-      else if (folder[n] != expected)
-        printf "%s: %s, so it belongs in %s\n", folder[n], why(n), expected
       if (parent(n) in folder) print n "\t" parent(n) >> pairsfile
-      split(folder[n], part, "/")
-      visible = (!hidden[n] || command[n])
-      if (length(part) > 2 && visible) {
-        needed[folder[n]] = 1
-        if (!(folder[n] in isListed))
-          printf "%s: Claude Code registers only skills/<name>, so list this nested %s as \"./%s\" under \"skills\" in .claude-plugin/plugin.json\n", folder[n], (command[n] ? "command" : "skill"), folder[n]
-      }
     }
-    for (entry in isListed)
-      if (!(entry in needed))
-        printf ".claude-plugin/plugin.json: lists \"./%s\", which is not the folder of a nested command or listed skill\n", entry
   }' "$rows")
 
-# A parent names each skill in its folder, as [[skill:<name>]] or <plugin>:<name>.
+# A parent names each of its skills, as [[skill:<name>]] or <plugin>:<name>.
 plugin="$(sed -n 's/.*"name":[[:space:]]*"\([^"]*\)".*/\1/p' "$manifest" | head -n 1)"
 while IFS=$'\t' read -r child parent; do
   parent_folder="$(awk -F '\t' -v n="$parent" '$2 == n { print $1; exit }' "$rows")"
