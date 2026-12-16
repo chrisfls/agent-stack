@@ -24,6 +24,7 @@ When the user asks for a rough figure, one run and the two checks are enough. Sa
 - Did anything fail? Count errors and non-success responses, and check that outputs are correct, not only present. Rejections tend to be fast, and timeouts and retries slow. Add an error count to a script that has none.
 - Did the work happen? Confirm that it ran inside the timed region: the request reached the server, the rows were written, the bytes were read, and the code used the result. Lazy code and timeouts give numbers for work that never ran.
   - Lazy code: a generator nobody iterates, a promise nobody awaits, a result the JIT drops.
+  - Removed work: a change that deleted or skipped what it was meant to speed up. Suspect it in a cut near 100%, and run the tests of that code as they were before the change.
 
 ## Before the first run
 
