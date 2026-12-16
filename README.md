@@ -121,6 +121,7 @@ Each name links to the skill's instructions.
 | ✨ [`babysit`](skills/babysit/SKILL.md) | Address the feedback on your work in rounds, until nothing waits on you. |
 | [`keep-work-pushed`](skills/always-push-mode/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
 | [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md) | Run the project's checks before committing or pushing. |
+| [`check-dont-ask`](skills/check-dont-ask-mode/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps you would approve. |
 | [`ask-before-notifying`](skills/draft-first-mode/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
 | [`no-review-nagging`](skills/address-reviews/address-code-reviews/no-review-nagging/SKILL.md) | Ask each reviewer to approve a pull request once. |
 
@@ -183,7 +184,8 @@ Each name links to the skill's instructions.
 | ✨ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
 | ✨ [`draft-first-mode`](skills/draft-first-mode/SKILL.md) | Follow `ask-before-notifying` for every message and notification. |
 | ✨ [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) | Follow `straight-answers` for every reply. |
-| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR, straight-answers, always-push and draft-first modes together, and write replies without AI writing patterns. |
+| ✨ [`check-dont-ask-mode`](skills/check-dont-ask-mode/SKILL.md) | Follow `check-dont-ask` for every step. |
+| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR, straight-answers, always-push, draft-first and check-don't-ask modes together, and write replies without AI writing patterns. |
 
 ### Lasting corrections and preferences
 
