@@ -6,7 +6,7 @@ How the `benchmarking` skill vets performance numbers, and how it guides a run t
 
 ### Requirement: A near-total cut is checked for removed work
 
-The `benchmarking` skill SHALL have the agent suspect that a change deleted or skipped the work it was meant to speed up when a cut is near 100%, and MUST have it run the tests of that code as they were before the change before it reports the cut.
+The `benchmarking` skill SHALL have the agent suspect that a change deleted or skipped the work it was meant to speed up when a cut is near 100%, and MUST have it run the old tests, from before the change, on the new code before it reports the cut.
 
 #### Scenario: A subagent reports that startup is almost free
 

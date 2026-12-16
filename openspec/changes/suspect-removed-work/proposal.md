@@ -10,7 +10,7 @@ Source: https://www.youtube.com/watch?v=ZBTegd8DUZM.
 
 ## What changes
 
-- Under "Did the work happen?", `benchmarking` gains one sub-bullet: removed work, a change that deleted or skipped what it was meant to speed up. Suspect it in a cut near 100%, and run the tests of that code as they were before the change.
+- Under "Did the work happen?", `benchmarking` gains one sub-bullet: removed work, a change that deleted or skipped what it was meant to speed up. Suspect it in a cut near 100%, and run the old tests, from before the change, on the new code.
 
 ## Impact
 
