@@ -15,14 +15,12 @@ Read the `references/` files the change needs:
 - A check that hurry mode may skip: `hurry-marks.md`.
 - `skills/ai-writing-patterns`: the `update-writing-patterns` repository skill instead.
 
-## One type per skill
+## Reference or task
 
-Read the type's form in `references/skill-types.md` before drafting.
-
-- Knowledge: how something works, or why it was made so.
-- Rules: what to do or avoid when a situation comes up.
-- Workflow: the steps of one task that needs an agent, with fixed steps in a script.
-- Process: the bureaucracy around work, such as review before merge: its deliverables and rules, not the work itself.
+- Reference: knowledge and patterns to apply, such as a convention.
+- Task: the steps of a procedure hard to automate, as its script would be complex, fragile or need hard-to-use dependencies an MCP server simplifies. One easy to automate is better as a script.
+- Mixed: both, such as `ship-task`.
+- Prefer reference, and keep steps only where `references/skill-content.md` says. Read it first.
 
 ## Writing
 
@@ -38,7 +36,7 @@ Read the type's form in `references/skill-types.md` before drafting.
 
 ## Size and sources
 
-- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, as every load reads all of it. Move the rest into `references/`, saying when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, except index and vendored skills.
+- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, as every load reads all of it. Move the rest into `references/`, saying when to read each file. It holds for repository skills too, which `scripts/check-skill-size.sh` skips, as it does index and vendored skills.
   - A longer body needs an audit with the `audit-skill-size-exceptions` repository skill, which any change to the body voids.
   - A reference file is never a skill of its own.
 - Never link a page to read. Write what the agent needs in your own words, since a fetch can fail. Cache a document with the `cache-docs` repository skill.

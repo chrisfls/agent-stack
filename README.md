@@ -1,6 +1,6 @@
 # chrisfls-stack
 
-chrisfls-stack is a set of skills for coding agents in Claude Code, Amp, Codex and Antigravity. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people. For a way of working, such as which pull requests a change needs, its skills describe the process to respect and leave how to act within it to the agent.
+chrisfls-stack is a set of skills for coding agents in Claude Code, Amp, Codex and Antigravity. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people. Most of its skills teach the agent patterns and principles rather than steps. Even shipping a change sets what to deliver and leaves the how to the agent.
 
 A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 750 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
 <!-- context-cost: 2659 characters -->

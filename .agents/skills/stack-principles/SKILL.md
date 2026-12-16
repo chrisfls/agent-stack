@@ -14,11 +14,11 @@ This stack follows the Pareto principle: about 20% of the effort often reaches 8
 
 ## Skills first
 
-- A skill is the default unit for knowledge, rules, workflows and processes.
+- A skill is the default unit for knowledge, procedures, principles and conventions.
 - Add a rule, an always-loaded instruction, a custom agent, a hook or plugin code only when a skill cannot provide the behavior. Say why in the commit message.
 - Make a behavior a mode, a `-mode` toggle that owns its skill, when not every user wants it or it applies at almost any step, such as before asking for approval, where triggers misfire. Put one tied to a rarer situation in an index. Say why in the commit message.
-- Keep the session context, which loads in every session, to a few lines for behavior that must hold from the first turn, such as a mode that starts on or which skill to load first.
-- Behavior that must always happen belongs in a script, a hook or a permission, not in prose, which only guides.
+- Spend context with care. Keep the session context, which loads in every session, to a few lines for behavior that must hold from the first turn, such as a mode that starts on or which skill to load first.
+- Behavior that must always happen belongs in a script, a hook or a permission, not in prose, which only guides. A procedure easy to automate is better as a script too.
 - Before adding a rule or skill, look for one that already covers the subject, and change it instead.
 
 ## Single source of truth
@@ -30,12 +30,11 @@ Each fact lives in one place, and everything else points at it, because a copy d
 - When two skills need the same rule, keep it in the skill whose concern it is, and have the other name that skill.
 - When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
 
-## Describe processes, not how to act within them
+## Prefer reference content
 
-A way of working, such as shipping a task, is a process: what the work must deliver and the rules it must respect. Describe it, and leave how to meet it to the agent, so it can reason through cases nobody foresaw.
+Write skills as reference, the patterns and principles the agent weighs at any stage, and turn what you can of a task into it, leaving most of the planning to the agent. It then handles what nobody foresaw, though it may be less consistent in how it proceeds across steps. Fixed steps waste time on ones a case does not need.
 
-- When the agent must be told how, such as rebuilding a stack of branches, write a workflow. A process names it, and never copies its steps.
-- `writing-skills` defines each type of skill.
+- `writing-skills` says when to keep steps.
 
 ## Which plugin
 
