@@ -3,7 +3,7 @@
 chrisfls-stack is a set of skills for coding agents in Claude Code, Amp, Codex and Antigravity. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
 A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 1,100 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
-<!-- context-cost: 3318 characters -->
+<!-- context-cost: 3199 characters -->
 
 ## Install
 
@@ -121,6 +121,7 @@ Each name links to the skill's instructions.
 | ✨ [`babysit`](skills/babysit/SKILL.md) | Address the feedback on your work in rounds, until nothing waits on you. |
 | [`keep-work-pushed`](skills/always-push-mode/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
 | [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md) | Run the project's checks before committing or pushing. |
+| [`check-dont-ask`](skills/check-dont-ask-mode/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps you would approve. |
 | [`ask-before-notifying`](skills/draft-first-mode/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
 | [`no-review-nagging`](skills/address-reviews/address-code-reviews/no-review-nagging/SKILL.md) | Ask each reviewer to approve a pull request once. |
 
@@ -133,7 +134,6 @@ Each name links to the skill's instructions.
 | ✨ [`blast-radius`](skills/engineering/blast-radius/SKILL.md) | Find what a change could break outside its diff. |
 | [`no-gold-plating`](skills/engineering/no-gold-plating/SKILL.md) | Build the smallest change that solves the problem. |
 | [`no-guesswork`](skills/engineering/no-guesswork/SKILL.md) | Reproduce a failure and observe the system before fixing it. |
-| [`check-dont-ask`](skills/engineering/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps the user would approve. |
 | [`testing`](skills/engineering/testing/SKILL.md) | Test what users of a layer can observe through its public interface. |
 | [`no-false-alarms`](skills/engineering/no-false-alarms/SKILL.md) | Report only the review findings that evidence shows. |
 | [`benchmarking`](skills/engineering/benchmarking/SKILL.md) | Measure before reporting a speedup or a regression. |
@@ -184,7 +184,8 @@ Each name links to the skill's instructions.
 | ✨ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
 | ✨ [`draft-first-mode`](skills/draft-first-mode/SKILL.md) | Follow `ask-before-notifying` for every message and notification. |
 | ✨ [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) | Follow `straight-answers` for every reply. |
-| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR, straight-answers, always-push and draft-first modes together, and write replies without AI writing patterns. |
+| ✨ [`check-dont-ask-mode`](skills/check-dont-ask-mode/SKILL.md) | Follow `check-dont-ask` for every step. |
+| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR, straight-answers, always-push, draft-first and check-don't-ask modes together, and write replies without AI writing patterns. |
 
 ### Lasting corrections and preferences
 

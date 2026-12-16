@@ -46,3 +46,13 @@ The `check-dont-ask` skill SHALL tell the agent never to end a turn with a quest
 - GIVEN a step the agent may take without approval
 - WHEN the agent finishes its turn
 - THEN it has taken the step and reports it, instead of asking whether it may
+
+### Requirement: A mode that chrisfls mode turns on
+
+The plugin SHALL deliver `check-dont-ask` through `check-dont-ask-mode`, which starts off and which `chrisfls-mode` SHALL turn on and off with its other modes. While the mode is on, the agent SHALL follow `check-dont-ask` whenever it is about to take a step, or to ask the user to approve or confirm one.
+
+#### Scenario: chrisfls mode is on
+
+- GIVEN the session's context turns chrisfls mode on
+- WHEN the agent is about to ask the user whether to rerun a job the user approved
+- THEN it has read `check-dont-ask`, runs the checks, and reruns the job without asking
