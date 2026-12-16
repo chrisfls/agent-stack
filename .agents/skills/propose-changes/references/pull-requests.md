@@ -16,4 +16,4 @@ The maintainer reviews and decides in the pull request, so it shows the work as 
 - Mark it ready as soon as no decision is pending and its tests have run, with each failure fixed or listed as a pending decision. Mark it draft again as soon as a change needs a new decision, a test rerun or a page update, until that is done.
 - Run a test once no pending decision could change what it tests, and rerun it only after a change to what it tests.
 - When options or distinctions are hard to tell apart in text, you may publish a page that compares them, such as a Claude artifact, and link it in the pull request. Update it only when a change alters what it shows.
-- Once the tests have run and `evals.jsonl` is pushed, run `scripts/skill-test.sh comment <PR>`, which posts the runs as a new comment. Never edit an earlier one: together they show how the results changed.
+- Once the tests have run and `evals.jsonl` is pushed, run `scripts/skill-test.sh comment <PR>`, which posts a new comment with the cases run since your last one. Never edit an earlier one: together they show how the results changed.

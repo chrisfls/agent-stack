@@ -67,7 +67,10 @@
 #   --at reads only lines up to a day, YYYY-MM-DD, that day included, or up to a UTC time, YYYY-MM-DDTHH:MM:SSZ.
 # comment builds the skill-test comment of pull request PR, a number, from its base and head as `gh pr view`
 #   gives them, fetching either from origin when it is missing. It reads the evals.jsonl lines the head adds
-#   since its merge base with the base, and only the latest run of each case. Its headline is "✅ pass", or
+#   since its merge base with the base, and shows only the cases with a line new since your last skill-test
+#   comment on the pull request, whose "<!-- head: SHA -->" line names the head it showed, or every case when
+#   you have no such comment or the head no longer has that commit. Each case counts only its latest run,
+#   and a fix its latest base run, of all the lines the branch adds. Its headline is "✅ pass", or
 #   "❌ fail" when any row is ❌. Its table has a row for each change test the head has, by its # title, from
 #   runs at the effort its frontmatter sets now, each persistent
 #   case new to the branch, and each persistent case that is not ✅, with its result, what it needs, 2/3 of
@@ -470,9 +473,27 @@ if [[ "$cmd" == comment ]]; then
   g show "$mb:$results" >"$tmp/before" 2>/dev/null || : >"$tmp/before"
   g show "$head_oid:$results" >"$tmp/after" 2>/dev/null || : >"$tmp/after"
   awk 'FILENAME == ARGV[1] { seen[$0] = 1; next } !($0 in seen)' "$tmp/before" "$tmp/after" >"$tmp/added"
+  # The lines new since your last skill-test comment on the pull request, read from the head its marker
+  # names. With no such comment, or a head the branch no longer has, such as after a force-push, every
+  # line the branch adds is new. Only comments you wrote count, so that no one else can hide a run.
+  : >"$tmp/shown"
+  since="the merge base"
+  me="$(gh api user --jq .login 2>/dev/null)" || me=""
+  if [[ -n "$me" ]] && gh api --paginate "repos/$repo/issues/$pr/comments" >"$tmp/comments" 2>/dev/null; then
+    last="$(jq -rs --arg me "$me" '[add // [] | .[] | select(.user.login == $me and (.body | type) == "string"
+      and (.body | startswith("<!-- skill-test -->")))] | last | .body // ""
+      | capture("<!-- head: (?<h>[0-9a-f]{40}) -->").h' "$tmp/comments" 2>/dev/null)" || last=""
+    if [[ "$last" =~ ^[0-9a-f]{40}$ ]] && has "$last" && g merge-base --is-ancestor "$last" "$head_oid"; then
+      g show "$last:$results" >"$tmp/shown" 2>/dev/null || :
+      since="your last skill-test comment, at ${last:0:7}"
+    fi
+  fi
+  echo "skill-test: the comment shows the runs pushed since $since" >&2
+  awk 'FILENAME == ARGV[1] { seen[$0] = 1; next } !($0 in seen)' "$tmp/shown" "$tmp/added" >"$tmp/new"
   lines='[inputs | fromjson? | select(type == "object" and (.skill | type) == "string" and (.case | type) == "string"
     and (.passes | type) == "number" and (.runs | type) == "number" and .runs > 0)]'
   jq -nRc "$lines" "$tmp/before" >"$tmp/before.json"
+  jq -nRc "$lines" "$tmp/new" >"$tmp/new.json"
   # The # title and effort of each change test the branch ran, as the head has it. A test the head no longer
   # has, and a run at another effort than the test now sets, get no row.
   echo '{}' >"$tmp/titles.json"
@@ -488,13 +509,16 @@ if [[ "$cmd" == comment ]]; then
     done
   # The persistent tests the head still has, so that a test renamed with its skill shows no stale row.
   g ls-tree --name-only "$head_oid" evals/ | sed -n 's|^evals/\(.*\)\.md$|\1|p' | jq -Rn '[inputs]' >"$tmp/kept.json"
-  jq -nRr --slurpfile old "$tmp/before.json" --slurpfile titles "$tmp/titles.json" --slurpfile kept "$tmp/kept.json" '
+  # A case gets a row when it has a new line. Its result and base run are its latest of all the branch adds.
+  jq -nRr --slurpfile old "$tmp/before.json" --slurpfile titles "$tmp/titles.json" --slurpfile kept "$tmp/kept.json" \
+    --slurpfile new "$tmp/new.json" --arg head "$head_oid" '
     def cell: tostring | gsub("[\r\n]+"; " ") | gsub("\\|"; "\\|");
     def key: [.kind, .skill, .case, .model, .effort] | map(tostring) | join("\u0000");
     def need: (2 * .runs + 2) / 3 | floor;
     def pr: "\(.passes)/\(.runs)";
-    $old[0] as $old | $titles[0] as $titles | $kept[0] as $kept
-    | '"$lines"' | map(select(if .kind == "change" then $titles[.skill][.case].effort == .effort else (.skill as $s | $kept | index($s)) end)) | group_by(key) | map(
+    $old[0] as $old | $titles[0] as $titles | $kept[0] as $kept | ($new[0] | map(key) | unique) as $fresh
+    | '"$lines"' | map(select(if .kind == "change" then $titles[.skill][.case].effort == .effort else (.skill as $s | $kept | index($s)) end))
+    | map(select(key as $k | $fresh | index($k))) | group_by(key) | map(
         sort_by(.date) as $runs
         | ($runs | map(select(.ref != "base")) | last) as $h
         | ($runs | map(select(.ref == "base")) | last) as $base
@@ -520,7 +544,7 @@ if [[ "$cmd" == comment ]]; then
     | sort_by(.order, .skill, .case) as $rows
     | ($rows | map(select(.show))) as $shown
     | (($rows | length) - ($shown | length)) as $hidden
-    | "<!-- skill-test -->\n## 🧪 Skill tests: \(if any($rows[]; .st == "❌") then "❌ fail" else "✅ pass" end)\n\n"
+    | "<!-- skill-test -->\n<!-- head: \($head) -->\n## 🧪 Skill tests: \(if any($rows[]; .st == "❌") then "❌ fail" else "✅ pass" end)\n\n"
       + (if ($shown | length) == 0 then "" else
           "| | Skill | Case | Kind | Result | Needed | Before |\n|---|---|---|---|---|---|---|\n"
           + ($shown | map("| \(.st) | \(.skill | cell) | \(.shown | cell) | \(.kind | cell) | \(.result) | \(.need) | \(.before) |") | join("\n"))
@@ -528,7 +552,7 @@ if [[ "$cmd" == comment ]]; then
       + ([$rows[].meta] | unique | map(cell) | join("; ")) + " · " + ([$rows[].date[0:10]] | max | cell)
       + (if $hidden > 0 then " · \($hidden) other persistent tests passed as on master" else "" end)
       + (if any($rows[]; .st == "➖") then " · ➖ fails on master too" else "" end)' "$tmp/added" >"$tmp/body"
-  [[ -s "$tmp/body" ]] || die "pull request $pr adds no line to $results; run its tests, commit $results and push first"
+  [[ -s "$tmp/body" ]] || die "pull request $pr adds no line to $results since $since; run its tests, commit $results and push first"
   if [[ "$print_only" == true ]]; then cat "$tmp/body"; exit 0; fi
   jq -n --rawfile body "$tmp/body" '{body: $body}' >"$tmp/request.json"
   gh api -X POST "repos/$repo/issues/$pr/comments" --input "$tmp/request.json" --jq .html_url
