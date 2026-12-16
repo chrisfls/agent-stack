@@ -7,7 +7,7 @@ description: Use when deciding what to add to, change in or remove from the agen
 
 ## Pareto
 
-This stack follows the Pareto principle, also called the 80/20 rule: about 20% of the effort often reaches 80% of the results. The goal is that sweet spot, low complexity with high yield.
+This stack follows the Pareto principle: about 20% of the effort often reaches 80% of the results. Aim for low complexity, high yield.
 
 - Choose the simplest change that delivers most of the value.
 - Stop when more work adds complexity faster than it adds results.
@@ -16,17 +16,17 @@ This stack follows the Pareto principle, also called the 80/20 rule: about 20% o
 
 - A skill is the default unit for knowledge, workflows, principles and conventions.
 - Add a rule, an always-loaded instruction, a custom agent, a hook or plugin code only when a skill cannot provide the behavior. Say why in the commit message.
+- Make a behavior a mode, a `-mode` toggle that owns its skill, when not every user wants it or it applies at almost any step, such as before asking for approval, where triggers misfire. Put one tied to a rarer situation in an index. Say why in the commit message.
 - Keep the session context, which loads in every session, to a few lines for behavior that must hold from the first turn, such as a mode that starts on or which skill to load first.
-- Behavior that must always happen belongs in a script, a hook or a permission, not in prose. Prose is guidance, not enforcement.
+- Behavior that must always happen belongs in a script, a hook or a permission, not in prose, which only guides.
 - Before adding a rule or skill, look for one that already covers the subject, and change it instead.
 
 ## Single source of truth
 
-Each fact lives in one place, and everything else points at it. A copy drifts from its source without anyone noticing.
+Each fact lives in one place, and everything else points at it, because a copy drifts unnoticed.
 
 - Keep each concern in one skill and out of every other, so that no two skills overlap.
 - A skill builds on another by naming it at the step that needs it, and leaves that skill's details to it.
-  - `address-reviews` runs `address-code-reviews` for each pull request, and says nothing about how to read pull requests or their comments.
 - When two skills need the same rule, keep it in the skill whose concern it is, and have the other name that skill.
 - When a project documents a fact, such as its branch names, review rules or setup, a skill names the project's file instead of restating it.
 
@@ -42,4 +42,4 @@ Each fact lives in one place, and everything else points at it. A copy drifts fr
 - It guards against harm that no later step undoes, such as a leaked secret or published private content.
 - The agent would break it before it knew to load a skill, such as the branch to work on.
 - A one-line pointer to the repository skill for a kind of change is fine.
-- Write each line so that it reads correctly from every repository that imports the file.
+- Write each line so that it reads correctly from every repository that imports it.
