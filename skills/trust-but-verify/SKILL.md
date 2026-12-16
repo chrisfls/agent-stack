@@ -3,6 +3,7 @@ name: trust-but-verify
 description: Use when another thread or session sends you a task through your harness, or before you send one a task.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Trust but verify

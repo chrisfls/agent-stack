@@ -13,9 +13,9 @@ For which visibility to give a skill, and where it lives, load `writing-skills`.
 
 ## Registration and commands
 
-- Claude Code registers only `skills/<name>/SKILL.md` and the folders that `.claude-plugin/plugin.json` lists under `"skills"`. A hidden skill that is no command needs no line, because the agent reads it by path. The Amp adapter registers each skill from the folder that `scripts/skills.sh` gives, at any depth.
-- Codex registers every `SKILL.md` under `skills/`, at any depth, from `"skills": "./skills/"` in `.codex-plugin/plugin.json`.
-- Antigravity registers `skills/<name>/SKILL.md` and the folders that `.antigravity-plugin/plugin.json` lists under `"skills"`. Keep that list the same as Claude Code's: `scripts/check-placement.sh` fails when they differ. Antigravity offers every skill it registers as `/<name>`, hidden ones too.
+- Every skill lives in `skills/<name>/`, which Claude Code and Antigravity register by themselves. Their manifests list no skill folders, and `scripts/check-placement.sh` fails when one does. The Amp adapter registers each skill from the folder that `scripts/skills.sh` gives.
+- Codex registers every `SKILL.md` under `skills/`, from `"skills": "./skills/"` in `.codex-plugin/plugin.json`.
+- Antigravity offers each skill it registers as `/<name>`, unless the skill sets `disable-slash-command: true`. It ignores `user-invocable`, so every skill that sets `user-invocable: false` also sets `disable-slash-command: true`, and `scripts/check-placement.sh` fails when one field lacks the other.
 - Codex reads `.claude-plugin/marketplace.json` too, so one marketplace entry serves both harnesses.
 - Users can call each skill that does not set `user-invocable: false` as a command. Claude Code offers `/<plugin>:<name>`, and the Amp adapter adds a command palette entry. `scripts/skills.sh` reports which skills are commands.
 
@@ -23,7 +23,7 @@ For which visibility to give a skill, and where it lives, load `writing-skills`.
 
 `scripts/session-context.sh` prints what each session starts with. Claude Code's SessionStart hook in `hooks/hooks.json` runs it, and the Amp adapter adds its output, with the `amp` argument, to the first message of each thread.
 
-- First, when the plugin has hidden skills, a line that defines `[[skill:<name>]]` for that harness. In Claude Code it points at `<plugin root>/skills/<folder>/SKILL.md` and lists the folder of each hidden skill, from `scripts/skills.sh`. Never give a glob such as `skills/**/<name>/` instead: a small model drops the `**/` and reads a path that does not exist. The line also says to read a hidden skill only where something names it, because otherwise a name in the list loads its skill without the index. Keep the rest of the line short, because it costs tokens in every session.
+- First, when the plugin has hidden skills, a line that defines `[[skill:<name>]]` for that harness. In Claude Code it points at `<plugin root>/skills/<name>/SKILL.md`. Never give a glob such as `skills/**/<name>/` instead, because a small model drops the `**/` and reads a path that does not exist. The line also says to read a hidden skill only where something names it, because otherwise a name in the list loads its skill without the index. Keep the rest of the line short, because it costs tokens in every session.
 - Then the plugin's `session-context.md`, when it exists. What belongs there: `stack-principles`.
 - The Amp adapter skips the context when Amp's user-level `~/.config/amp/AGENTS.md` already holds it. A runner thread's first turn can start before the plugins are ready, so no adapter runs for it, while that file reaches every turn.
 - Codex runs the Claude Code hook from `hooks/hooks.json`, and sets `CLAUDE_PLUGIN_ROOT` for it, so it gets the Claude Code text. It runs a plugin hook only after the user trusts it in `/hooks`.

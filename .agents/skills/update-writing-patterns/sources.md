@@ -1,6 +1,6 @@
 # Sources of ai-writing-patterns
 
-The catalogue in `skills/hard-unslop/ai-writing-patterns` is written in our own words from these sources.
+The catalogue in `skills/ai-writing-patterns` is written in our own words from these sources.
 
 | Source | Last compared at |
 |---|---|

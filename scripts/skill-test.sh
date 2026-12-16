@@ -143,7 +143,7 @@ skill_dir() { # root source name -> the folder of the skill
   skill_dirs "$1" "$2" | awk -v n="$3" '{ k = split($0, p, "/") } p[k] == n { print; exit }'
 }
 
-# "path blob" for each file of a skill folder, leaving out nested skills, then for each extra file.
+# "path blob" for each file of a skill folder, leaving out any skill inside it, then for each extra file.
 skill_blobs() { # root source dir [file...]
   local root="$1" src="$2" dir="$3" f
   shift 3

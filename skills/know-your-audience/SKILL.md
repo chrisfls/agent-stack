@@ -3,6 +3,7 @@ name: know-your-audience
 description: Use when writing text that people other than the user will read.
 disable-model-invocation: true
 user-invocable: false
+disable-slash-command: true
 ---
 
 # Know your audience

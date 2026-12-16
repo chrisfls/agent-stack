@@ -2,8 +2,7 @@
 # List the plugin's skills, one per line: name, "hidden" or "listed", "command" or "none", then the
 # skill's folder relative to the plugin root, separated by tabs. A skill is hidden when its frontmatter
 # sets `disable-model-invocation: true`, and is a command unless it sets `user-invocable: false`.
-# A skill lives in skills/<name>, or inside the folder of the skill that owns it, at any depth;
-# check-placement.sh checks where each one belongs.
+# Every skill lives in skills/<name>; check-placement.sh checks it.
 # Exits 1 when a skill has no frontmatter, or its `name` differs from its folder name.
 # Reads no environment variables.
 set -euo pipefail
