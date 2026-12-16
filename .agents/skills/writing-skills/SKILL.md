@@ -19,9 +19,9 @@ Read the files in `references/` that the change needs:
 
 Read `references/skill-content.md` first.
 
-- Reference: knowledge and patterns to follow.
-- Task: steps. Fixed ones go in a script the skill runs.
-- Mixed: both, as most task skills should be.
+- Reference: knowledge and patterns.
+- Task: steps. Fixed ones go in a script it runs.
+- Mixed: both. Knowledge other work needs goes in its own skill.
 - Prefer reference: turn steps into a spec of the work; the agent picks how.
 
 ## Rules

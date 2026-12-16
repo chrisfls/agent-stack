@@ -10,11 +10,11 @@ Knowledge and patterns the agent follows in its work, such as what to check befo
 
 The steps of one procedure, such as rebuilding a stack of branches, in `restack`.
 
-- Write task content for one that is hard to automate: its script would be complex, break often, or need hard-to-use dependencies that an MCP server simplifies.
+- Write task content for one that is hard to automate: its script would be complex, break often, or need hard-to-use dependencies that a ready-to-use MCP server simplifies.
 
 ## Prefer reference
 
-Write a skill as reference where you can, even one the user starts as a command: the patterns and principles the agent should weigh at any stage of the work. The agent then plans the work itself and handles what nobody foresaw, though it may proceed less consistently. Fixed steps make it spend time on steps a case does not need.
+Write a skill as reference where you can, even one the user starts as a command: the patterns and principles the agent should weigh at any stage of the work. The agent may then proceed less consistently, but it works out what each task needs and what it can skip, and handles what nobody foresaw, instead of spending time on fixed steps that often do not matter to the task at hand.
 
 - A task written as reference is a spec of the work: what it must deliver, in which order, what makes each deliverable done, such as an approval or a passing check, and the rules the work respects. The agent chooses how to meet it. Such a skill is mixed content, such as `ship-task`.
 - Name a skill whose way is required as binding, such as "opened as `[[skill:ask-before-notifying]]` says".
@@ -33,4 +33,5 @@ Keep numbered steps where:
 
 Expect most task skills to be mixed: what can be written as reference is, and steps stay only where "When to keep steps" says, such as `ship-task`, with its deliverables in order and its rules.
 
+- Mix them only when the reference serves the task alone. Put knowledge that also matters outside the task, such as how to word a commit message, in a skill of its own that the task names. An agent that does that work without starting the task never loads the task skill, so it would act one way inside the task and another outside it.
 - A skill holds both only when every use needs both. Otherwise split it, so that each load reads only what it needs.

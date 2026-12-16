@@ -8,7 +8,7 @@ The maintainer sorts skill content as Claude Code's documentation does. Referenc
 
 ## What changes
 
-- `writing-skills` sorts skill content into reference, task and mixed, prefers reference, and expects most task skills to be mixed. Its new `references/skill-content.md` says when a procedure is better as a script, how to write a task as reference, and when to keep steps.
+- `writing-skills` sorts skill content into reference, task and mixed, prefers reference, and expects most task skills to be mixed, as long as their reference serves only their own task. Its new `references/skill-content.md` says when a procedure is better as a script, how to write a task as reference, and when to keep steps.
 - `references/visibility-and-names.md` says that a skill is invoked by context or by command, and which content each kind mostly holds.
 - `ship-task` and `ship-slice` are written as mixed content: their deliverables in order, with what makes each done, then their rules. What they require stays the same.
 
