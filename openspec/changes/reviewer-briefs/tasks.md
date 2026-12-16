@@ -6,7 +6,7 @@
 
 ## 2. Tests
 
-- [ ] 2.1 Change test `evals/orchestrate/20261216T2331Z.md`: brief a reviewer of a child that deleted tests
+- [x] 2.1 Change test `evals/orchestrate/20261216T2331Z.md`: brief a reviewer of a child that deleted tests
 
 ## 3. After it lands
 
