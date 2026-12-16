@@ -32,6 +32,7 @@ When the user asks for a rough figure, one run and the two checks are enough. Sa
 - Read the measurement script, and note what it times, counts and leaves out.
 - Check the machine's load with `uptime`, against its core count: `nproc` on Linux, `sysctl -n hw.ncpu` on macOS. If it is busy, find out what runs. If you cannot stop it, alternate the sides so that both get the same noise, and say so in the report.
 - Unless the user asked for a rough figure, read `references/questions.md`.
+- For a run that pushes a number toward a target in many changes, such as halving load time, read `references/hill-climb.md`.
 
 ## Report
 
