@@ -46,7 +46,9 @@
 #   on the working tree, and passes it at 4. For
 #   kind fix it also runs it against the skill as it is at the merge base with the default branch of origin,
 #   which the head must beat. It refuses a test that has landed: one the default branch of origin holds.
-# Both append one line per case to evals.jsonl at the layer root, which Git merges by union (see
+# Both append one line per case to evals.jsonl at the layer root, then sort its lines by skill, then by date,
+#   keeping each line's bytes, so that branches that test different skills change different parts of it and
+#   merge without a conflict, on GitHub too. Local merges also take the union of both sides (see
 #   .gitattributes). A change test's case is its timestamp. A line's "date" is the UTC time of the run, such
 #   as 2026-12-13T04:22:31Z; older lines hold only the day, and every reader takes both. A line's hash covers
 #   the skill's folder, except the agents/openai.yaml that codex-skill-policy.sh writes, and the test file,
@@ -856,6 +858,18 @@ record() {
   done <"$work/cases"
 }
 
+# sort_log FILE: sorts the lines of FILE by skill, then by date, keeping each line's bytes and the order of
+# ties. A day sorts before every time of that day, and a line that is not a result object sorts first.
+sort_log() {
+  local sorted
+  sorted="$(mktemp "${TMPDIR:-/tmp}/skill-test.XXXXXX")"
+  jq -nRr '[inputs | select(length > 0)] | to_entries
+    | map(((try (.value | fromjson | objects) catch null) // {}) as $j
+      | {k: [($j.skill // "" | tostring), ($j.date // "" | tostring), .key], v: .value})
+    | sort_by(.k) | .[].v' "$1" >"$sorted" && cat "$sorted" >"$1"
+  rm -f "$sorted"
+}
+
 printf '%-22s %-12s %-44s %s\n' skill kind case passes/runs
 res="$(claude_eval "$work/plugin")" || exit 2
 if [[ -z "$change_file" ]]; then
@@ -889,5 +903,6 @@ else
     fi
   fi
 fi
+sort_log "$log"
 printf 'model %s, effort %s, commit %s, cost $%.3f, results in %s\n' "$model" "$effort" "$commit" "$total_cost" "${log#"$root"/}"
 ((fails == 0))
