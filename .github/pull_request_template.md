@@ -16,7 +16,7 @@ Write for someone who reads for 30 seconds. Say each fact once.
 
 ## 🤔 Pending decisions
 
-<!-- What waits on the maintainer, or "None". One bullet per decision, with its options and what each changes. Link the lines it needs read in the Files changed tab. -->
+<!-- Each choice that waits on the maintainer, or "None". One bullet per choice, with its options and what each changes, never a request to approve the change, which the review does. Link the lines it needs read in the Files changed tab. -->
 
 - …
 
