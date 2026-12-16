@@ -167,7 +167,7 @@ Every run of either kind SHALL add one line per case to the layer's committed `e
 
 ### Requirement: Skill-test runs in pull request comments
 
-A pull request body SHALL carry no skill-test results. The author SHALL post the runs that the branch adds to `evals.jsonl` as a pull request comment that MUST start with `<!-- skill-test -->`, and after a rerun SHALL post a new one, never edit an earlier one. `scripts/skill-test.sh comment <PR>` SHALL build it from the pull request's base and head and post it, and with `--print` only print it. No CI check SHALL read skill-test results.
+A pull request body SHALL carry no skill-test results. The author SHALL post the runs that the branch adds to `evals.jsonl` as a pull request comment that MUST start with `<!-- skill-test -->`, and after a rerun SHALL post a new one with only the cases run since their last comment, never editing an earlier one. `scripts/skill-test.sh comment <PR>` SHALL build it from the pull request's base and head and post it, and with `--print` only print it. No CI check SHALL read skill-test results.
 
 #### Scenario: A pull request changes a skill
 
@@ -178,9 +178,10 @@ A pull request body SHALL carry no skill-test results. The author SHALL post the
 
 #### Scenario: What the comment shows
 
-- GIVEN a branch whose `evals.jsonl` lines hold change tests and persistent runs
+- GIVEN a branch whose `evals.jsonl` lines hold change tests and persistent runs, and no skill-test comment of its author yet
 - WHEN `scripts/skill-test.sh comment <PR>` builds the comment
 - THEN it counts only the latest run of each case, and shows no detail of single runs
+- AND its second line is `<!-- head: SHA -->`, with the head it shows
 - AND its headline is `## 🧪 Skill tests: ✅ pass`, or `## 🧪 Skill tests: ❌ fail` when any row is ❌
 - AND its table has the columns status, skill, case, kind, result, needed and before, where needed is 2/3 of the runs, rounded up
 - AND it has a row for each change test, whose case is its `# title` and whose kind is `fix` when the branch has a run of it at the base and `feature` otherwise, with that base run as before for a fix
@@ -190,10 +191,24 @@ A pull request body SHALL carry no skill-test results. The author SHALL post the
 
 #### Scenario: The author reruns a test
 
-- GIVEN a pull request that already has a `<!-- skill-test -->` comment
+- GIVEN a pull request with a skill-test comment of its author, whose `<!-- head: SHA -->` line names a head that the current head contains
 - WHEN the author pushes new `evals.jsonl` lines and runs `scripts/skill-test.sh comment <PR>` again
 - THEN the script posts a new comment, and the earlier one stays as it was
-- AND for each case the new comment shows only the runs of its latest version
+- AND the new comment has a row only for each case with a line that the named head lacks
+- AND each row counts the case's latest run, and a fix's latest base run, of all the lines the branch adds
+- AND a skill-test comment of anyone else changes nothing, so that no one can hide a run
+
+#### Scenario: Nothing ran since the last comment
+
+- GIVEN a pull request whose head adds no `evals.jsonl` line since the head named in its author's last skill-test comment
+- WHEN the author runs `scripts/skill-test.sh comment <PR>`, with or without `--print`
+- THEN the script stops with an error and posts nothing
+
+#### Scenario: The branch lost the head of the last comment
+
+- GIVEN a pull request whose author's last skill-test comment names a head that the current head does not contain, such as after a force-push
+- WHEN the author runs `scripts/skill-test.sh comment <PR>`
+- THEN the comment shows every case the branch adds, as the first comment does
 
 #### Scenario: Checking the comment before posting it
 
