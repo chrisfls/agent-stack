@@ -17,10 +17,12 @@ Read the files in `references/` that the change needs:
 
 ## Reference or task
 
+Read `references/skill-content.md` first.
+
 - Reference: knowledge and patterns to follow.
-- Task: the steps of a procedure too hard to script.
+- Task: steps. Fixed ones go in a script the skill runs.
 - Mixed: both, as most task skills should be.
-- Prefer reference: turn steps into a spec of the work, and let the agent pick how. Read `references/skill-content.md` first.
+- Prefer reference: turn steps into a spec of the work; the agent picks how.
 
 ## Rules
 

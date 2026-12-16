@@ -10,7 +10,6 @@ Knowledge and patterns the agent follows in its work, such as what to check befo
 
 The steps of one procedure, such as rebuilding a stack of branches, in `restack`.
 
-- A procedure that is easy to automate is better as a script, which the skill tells the agent to run.
 - Write task content for one that is hard to automate: its script would be complex, break often, or need hard-to-use dependencies that an MCP server simplifies.
 
 ## Prefer reference
