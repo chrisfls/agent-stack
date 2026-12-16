@@ -1,1 +1,2 @@
-/evals.jsonl merge=union
+/evals.jsonl merge=union linguist-generated
+/evals/** linguist-generated
