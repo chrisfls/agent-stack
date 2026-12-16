@@ -115,6 +115,7 @@ Each name links to the skill's instructions.
 | ✨ [`resume-work`](skills/resume-work/SKILL.md) | Find how far earlier work got, and continue from there. |
 | ✨ [`restack`](skills/restack/SKILL.md) | Update a stack of pull requests after a branch in it changes. |
 | ✨ [`whats-up`](skills/whats-up/SKILL.md) | Report the state of your pull requests and tickets, and the feedback waiting on them. |
+| ✨ [`review-waits`](skills/review-waits/SKILL.md) | Measure how long merged pull requests waited for review and for deploy. |
 | ✨ [`address-reviews`](skills/address-reviews/SKILL.md) | Address the feedback on a ticket and its pull requests. |
 | ✨ [`address-code-reviews`](skills/address-code-reviews/SKILL.md) | Address the reviews of a pull request. |
 | ✨ [`address-product-reviews`](skills/address-product-reviews/SKILL.md) | Address the questions and requests in a ticket's comments. |
