@@ -43,7 +43,7 @@ git init -q -b main
 git config core.autocrlf false
 
 git add .gitignore README.md pyproject.toml config.ini main.py migrations src/__init__.py src/config.py \
-  src/utils.py src/text.py src/db.py src/auth.py src/cache.py src/cli.py src/csv_export.py \
+  src/utils.py static/index.html src/text.py src/db.py src/auth.py src/cache.py src/cli.py src/csv_export.py \
   tests/test_config.py tests/test_csv_export.py
 commit 30 "Start the invoicing service"
 git branch fix-typo
