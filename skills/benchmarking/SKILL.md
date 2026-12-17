@@ -16,6 +16,7 @@ metadata:
 Vet every performance number before you report it or act on it. Answer the two checks below for every number, and each question in `references/questions.md` for every number that is not a rough figure, with evidence from a run, not from reading the code.
 
 - Numbers: a pull request's before and after, a regression, or a choice between libraries or settings.
+- Hill-climbs: work toward a target, such as a page load under 1 s, over several changes or pull requests. Read `references/hill-climb.md` first.
 
 When the user asks for a rough figure, one run and the two checks are enough. Say that it was one run. A choice between options is never a rough figure.
 

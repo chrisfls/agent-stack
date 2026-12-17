@@ -6,6 +6,8 @@ Before adding a skill, check with the `stack-principles` repository skill that n
 
 Give each skill the narrowest visibility that still lets it be found. Most skills are hidden. `disable-slash-command: true` keeps a skill out of Antigravity's `/` menu, which ignores `user-invocable`, so it goes with every `user-invocable: false`.
 
+A skill is invoked by context, when the agent loads it as its situation comes up, or by command, when the user or another skill starts it. Most skills invoked by context are reference content, and most invoked by command are task or mixed content.
+
 - Hidden, the default: `disable-model-invocation: true`, `user-invocable: false` and `disable-slash-command: true`. It costs no context until it loads, and an index skill, another skill or the session context names it.
 - Command: only `disable-model-invocation: true`, for a skill the user may start by hand, such as a workflow like `ship-task` or a toggle like `hurry-mode`.
 - Listed: only `user-invocable: false` and `disable-slash-command: true`, for a skill the agent must load from its context at any time without being told, such as `safe-delete`, or an index skill. Its description loads in every session, so keep listed skills few.
