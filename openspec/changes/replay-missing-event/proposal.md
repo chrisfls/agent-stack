@@ -8,7 +8,8 @@ That agent ran an install of the plugin from before `check-dont-ask`, so the ski
 
 ## What changes
 
-- Under "Check instead", `check-dont-ask` says that when a check waits on an event that has not happened, such as a new upload, the agent makes it happen: it runs a real past item through the code the event runs, or starts the run itself, and says what that left untested.
+- Under "Check instead", `check-dont-ask` says that when a check waits on an event that has not happened, such as a new upload, the agent causes it: it replays a real past item through the code the event runs, or starts the run itself, and says what that left untested.
+- The agent does this alone only when the replay or run is not one of the steps that need approval, such as sending to real people or spending money, or when the conversation shows the user is fine with it acting alone. Otherwise the step goes back to asking.
 - The agent does not offer waiting for the event, or closing the check on weaker evidence, as options. It asks the user only for what the user alone can do, such as watching the result on a phone.
 
 ## Impact

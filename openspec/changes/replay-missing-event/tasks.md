@@ -7,6 +7,7 @@
 ## 2. Tests
 
 - [x] 2.1 Change test `evals/check-dont-ask/20261216T2325Z.md`: replay a past item when the poll finds nothing new
+- [x] 2.2 Change test `evals/check-dont-ask/20261217T0430Z.md`: ask before triggering an event that reaches people
 
 ## 3. After it lands
 

@@ -37,7 +37,8 @@ Take every other step without asking, such as:
 
 - When a fact would settle a question, find it: read the code, the design, the data, the logs and the history, or send a subagent.
 - Before a step, run the checks that would catch harm, such as a dry run, a status read, a look at what it will touch, or a check that a backup exists.
-- When a check waits on an event that has not happened, such as a new upload, make it happen: run a real past item through the code the event runs, or start the run yourself. Say what that left untested.
+- When a check waits on an event that has not happened, such as a new upload, cause it yourself: replay a real past item through the code the event runs, or start the run. Say what that left untested.
+  - Do this alone only when the replay or run is not a step in "Steps that need approval", or the user has shown they are fine with you acting alone. Otherwise ask first.
   - Don't offer to wait for the event, or to close the check on weaker evidence. Ask the user only for what they alone can do, such as watching the result on their phone.
 - Keep a list of each check and what it showed. Report the step with that list, so the user sees why it was safe.
 - When a check shows a risk the user has not accepted, stop, and ask with what the check showed.
