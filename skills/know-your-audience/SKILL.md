@@ -31,7 +31,7 @@ Write text that other people read for its reader and its destination. Replies to
 Write each text with [[skill:unslop]], except an agent brief that is not committed. Where an item below says `hard-unslop`, a subagent corrects the finished text once, before it is committed, pushed, sent or shown for approval. Size it as `chrisfls-stack:right-size-agents` says. Brief it with the text, its reader and its destination, and to follow [[skill:hard-unslop]] and return only the corrected text.
 
 - Commit message: shape is the project's subject format, and the body says why.
-- Pull request title and body: shape is the project's template and guide, else `references/pull-requests.md`. Then `hard-unslop`.
+- Pull request title and body: read `references/pull-requests.md` first. Then `hard-unslop`.
 - Review reply: shape is in `references/review-replies.md`. Then `hard-unslop`.
 - Ticket comment: shape is in `references/ticket-comments.md`.
 - Chat message, email: shape is in `references/chat-messages.md`. Then `hard-unslop`.

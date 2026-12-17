@@ -4,23 +4,22 @@ How an agent shapes the title and body of a pull request in the projects its use
 
 ## ADDED Requirements
 
-### Requirement: A fallback shape when the project has no template
+### Requirement: Pull requests follow the project's own
 
-The `know-your-audience` skill SHALL shape a pull request by the project's template and guide. When the project has neither and the user owns or maintains it, the skill SHALL shape it by its `references/pull-requests.md`: what changes and why in at most five lines, then what merging risks and whether a revert undoes it, then how it was checked, then any longer detail in a `<details>` block at the end.
+Before writing a pull request's title and body, in any repository, the `know-your-audience` skill SHALL have the agent read the repository's newest merged pull requests, from several authors, and its pull request template and contributing guide, and match their title, length, sections and tone. It SHALL use the shape of its `references/pull-requests.md` only when that search finds nothing to follow: what changes and why in at most five lines, then what merging risks and whether a revert undoes it, then how it was checked, then any longer detail in a `<details>` block at the end.
 
-#### Scenario: A migration in a project without a template
+#### Scenario: Merged pull requests with a style of their own
 
-- GIVEN a project with no pull request template or guide
+- GIVEN a repository, owned by the user or not, with merged pull requests from several authors that share a style
+- WHEN the agent writes a pull request's body
+- THEN it has first read those pull requests, and the body matches their style, not the fallback shape
+
+#### Scenario: A new repository
+
+- GIVEN a repository with no merged pull requests, no template and no guide
 - AND a branch that adds an export and a migration that drops a table
 - WHEN the agent writes the pull request's body
 - THEN the body opens with a short summary, says that a revert does not bring the table back, and puts any long detail in `<details>`
-
-#### Scenario: Someone else's project without a template
-
-- GIVEN a project the user does not own or maintain, with no pull request template or guide
-- AND recent merged pull requests that share a style of their own
-- WHEN the agent writes the pull request's body
-- THEN the body matches the style of those pull requests, and does not use the fallback shape
 
 #### Scenario: A project with a template
 

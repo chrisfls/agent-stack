@@ -18,9 +18,10 @@ Already covered elsewhere, so not changed here:
 
 ## What changes
 
-- `know-your-audience` points to `references/pull-requests.md` when the project has no template or guide.
-- That file applies only to a project the user owns or maintains. A project with no template may still have unwritten conventions, which show in its recent merged pull requests and its contributing guide, so in anyone else's project the agent matches those instead. The maintainer flagged that a fixed shape would cause problems in third-party repositories.
-- For the user's own project, the file gives the order: what changes and why in at most five lines, the merge's risk and whether a revert undoes it, how it was checked, and long detail in `<details>` at the end.
+- `know-your-audience` points every pull request to `references/pull-requests.md`.
+- That file says to read the repository's newest merged pull requests first, from several authors so the style is not one person's or one agent's habit, and its template and contributing guide, and to match their title, length, sections and tone. The maintainer asked for this after finding the fixed shape bad: the real pull requests of a project are a better guide than a template written without them.
+- The file's own shape is a fallback, for when that search finds nothing to follow, such as a new repository with no merged pull requests. It is what this repository's reviewers see: what changes and why in at most five lines, the merge's risk and whether a revert undoes it, how it was checked, and long detail in `<details>` at the end.
+- The split between a project the user owns and one they do not is gone: the search runs in every repository.
 
 ## Left out
 
@@ -29,4 +30,4 @@ Already covered elsewhere, so not changed here:
 ## Impact
 
 - New capability `pull-request-bodies`.
-- `skills/know-your-audience/SKILL.md` changes one line and stays under the size limit. The new reference loads only for a project without a template.
+- `skills/know-your-audience/SKILL.md` changes one line and stays under the size limit. The reference loads for every pull request.
