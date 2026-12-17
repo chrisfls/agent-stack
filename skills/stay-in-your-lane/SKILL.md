@@ -20,3 +20,4 @@ Each checkout belongs to the one thread working in it. Changing it from another 
 - [[skill:restack]] is the exception: it merges into other threads' branches in a temporary worktree, when its step 2 allows it.
 - Before your final reply, stop the processes and VMs you started, and remove the worktrees and temporary files you created outside your checkout, unless the user or a next step needs them. Delete as `chrisfls-stack:safe-delete` says.
   - Name in your reply each one you leave, and why.
+  - If you stopped an app you had started, ask in your reply whether to start it again, for the user to test by hand.
