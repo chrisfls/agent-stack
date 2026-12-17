@@ -6,13 +6,19 @@ How `autonomous-mode` lets an agent finish a task without the user, and when the
 
 ### Requirement: A brief before the first step
 
-The `autonomous-mode` skill SHALL have the agent write the run's brief before its first step: what done means, covering every part the user asked for, such as each phase of a plan; the sensitive steps allowed in advance; and what not to do. It SHALL tell the agent that no code is sacred, and that it may delete what the end state does not need.
+The `autonomous-mode` skill SHALL have the agent write the run's brief before its first step: what done means, covering every part the user asked for, such as each phase of a plan; the sensitive steps allowed in advance; and what not to do. It SHALL tell the agent to delete what the end state does not need, and to record each deletion and its reason where the project records changes, such as the pull request body, following the project's own convention where it has one.
 
 #### Scenario: A plan of eight phases
 
 - GIVEN autonomous mode is on
 - WHEN the user asks the agent to carry out a plan of eight phases
 - THEN the agent writes a brief whose done covers all eight phases before its first step
+
+#### Scenario: Code the end state does not need
+
+- GIVEN autonomous mode is on
+- WHEN the agent deletes a module that the end state does not need
+- THEN it records the deletion and its reason in the pull request body or the project's own record of changes
 
 ### Requirement: Work until done
 
@@ -27,7 +33,7 @@ The `autonomous-mode` skill SHALL have the agent work until the brief's done hol
 
 ### Requirement: The rules reach each subagent
 
-The `autonomous-mode` skill SHALL have the agent put the following in the prompt of each subagent or thread it starts, since that agent may not load the skill: that autonomous mode is on; that it does first all the work that needs no approval; that it leaves last, as postponed steps handed back instead of questions, only the steps that need approval; and that it decides the rest itself and reports each such decision as one an agent made.
+The `autonomous-mode` skill SHALL have the agent put the following in the prompt of each subagent or thread it starts, since that agent may not load the skill: that autonomous mode is on; that it does first all the work that needs no approval; that it leaves last, as postponed steps, only the steps that need approval; and that it decides the rest itself and reports each such decision as one an agent made.
 
 #### Scenario: A subagent has work that needs approval
 
