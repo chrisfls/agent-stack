@@ -15,10 +15,14 @@ Read the files in `references/` that the change needs:
 - A check that hurry mode may skip: `hurry-marks.md`.
 - `skills/ai-writing-patterns`: the `update-writing-patterns` repository skill instead.
 
-## One type per skill
+## Reference or task
 
-- Knowledge: what the agent needs to know, such as a convention. One subject and no steps, so a workflow loads only what a step needs.
-- Workflow: numbered steps. A step that needs knowledge names the skill or file that holds it, instead of repeating it.
+Read `references/skill-content.md` first.
+
+- Reference: knowledge and patterns.
+- Task: steps. Fixed ones go in a script it runs.
+- Mixed: both. Knowledge other work needs goes in its own skill.
+- Prefer reference: turn steps into a spec of the work; the agent picks how.
 
 ## Rules
 
