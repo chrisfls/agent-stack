@@ -6,7 +6,7 @@ user-invocable: false
 disable-slash-command: true
 metadata:
   owner: hard-unslop
-  size-exception: sha256:261099b45621
+  size-exception: sha256:bc22a37cc018
 ---
 
 # AI writing patterns
@@ -63,7 +63,7 @@ Rhythm and wording, where habit shapes the sentence instead of its content:
 12. Stacked hedges (w)
 13. Synonym cycling: a new word for the same thing in each sentence.
 14. Hyphens everywhere, and stacks of compound modifiers (w)
-15. Missing actors and subjects (w)
+15. Missing actors, objects and conditions: no actor, an "it" or "each one" that could point at several things, or a condition in a trailing purpose, such as "for the user to try it".
 16. Stock transitions and filler phrases
 
 Inflation and borrowed authority, where the fact underneath is usually right and only the dressing goes:
