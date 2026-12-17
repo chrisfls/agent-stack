@@ -27,7 +27,7 @@ Write each draft as [[skill:know-your-audience]] says.
 - Pick the destination first, because it sets the shape. A message for one person goes to a direct chat.
 - Show the user the exact text and every recipient, and send nothing yet.
   - Put each draft in its own code block, with a link above it to where it goes.
-- Link the exact thread or comment that a reply answers, not the pull request or ticket it is on. Write no reply until you hold that link.
+- Post an answer to feedback as a reply in its thread. Link that thread or comment, not the pull request or ticket it is on. Write no reply until you hold that link.
   - A review thread: `gh api repos/<owner>/<repo>/pulls/comments/<id> --jq .html_url`.
   - A ticket comment: the comment's own link from the issue tracker, not the ticket's.
 - Refine the draft with the user, showing the full text after each change.
@@ -36,7 +36,7 @@ Write each draft as [[skill:know-your-audience]] says.
 - Skip approval when every recipient is a bot or an agent.
   - Bots and agents: subagents, other agents' threads, bot accounts.
 - When you cannot tell whether a recipient is a person, treat it as one.
-- When no tool can add a reaction, tell the user in one line to add it in the app, with the link to the message.
+- When no tool can add a reaction, tell the user in one line to add it, with the message's link.
 - React on GitHub with 👍, because it has no ✅ reaction.
   - `gh api -X POST repos/<owner>/<repo>/issues/comments/<id>/reactions -f content='+1'`, or `pulls/comments/<id>/reactions` for a review comment.
 - Open a pull request as a draft.
