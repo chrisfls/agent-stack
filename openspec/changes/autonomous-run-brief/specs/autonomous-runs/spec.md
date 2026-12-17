@@ -24,3 +24,15 @@ The `autonomous-mode` skill SHALL have the agent work until the brief's done hol
 - AND the agent has finished phase 0 of a plan of eight phases
 - WHEN it decides what to do next
 - THEN it starts phase 1, without a report to the user or a question
+
+### Requirement: The rules reach each subagent
+
+The `autonomous-mode` skill SHALL have the agent put the following in the prompt of each subagent or thread it starts, since that agent may not load the skill: that autonomous mode is on; that it does first all the work that needs no approval; that it leaves last, as postponed steps handed back instead of questions, only the steps that need approval; and that it decides the rest itself and reports each such decision as one an agent made.
+
+#### Scenario: A subagent has work that needs approval
+
+- GIVEN autonomous mode is on
+- WHEN the agent starts a subagent for work that includes emailing a team
+- THEN the subagent's prompt says that autonomous mode is on
+- AND it says to postpone the email and to do the rest first
+- AND it says to report its own decisions as an agent's
