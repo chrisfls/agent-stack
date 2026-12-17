@@ -16,5 +16,5 @@ Public talks report an agent asked to make a type checker smaller and faster: ht
 ## Impact
 
 - The `autonomous-runs` capability gets a requirement. The capability is new here, and also in the separate change `autonomous-run-brief`, with the same purpose.
-- Only `autonomous-mode` changes, and only while autonomous mode is on. Its body grows by 53 characters, to 2,346 of 2,800, or to 2,850 with `autonomous-run-brief`, which fills the body to 2,800 alone. Whichever of the two merges second needs a cut of at least 50 characters.
+- Only `autonomous-mode` changes, and only while autonomous mode is on. Its body grows by 105 characters, to 2,398 of 2,800, or to 2,902 with `autonomous-run-brief`, which fills the body to 2,800 alone. Whichever of the two merges second needs a cut of at least 102 characters.
 - The hill-climb guidance proposed for `benchmarking` pushes one number toward a target and leaves guardrails and a cap to this change. The two do not overlap.
