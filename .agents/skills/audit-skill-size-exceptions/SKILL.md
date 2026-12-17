@@ -12,7 +12,7 @@ A skill may stay past the size limit only when every use needs its whole body. T
    - List the situations that load the skill, from its trigger and the skills that name it.
    - For each part of the body and each reference file, say which of those uses read it.
    - Propose what one `SKILL.md` would hold: everything every use reads, and only that.
-   - Conclude: grant, when the proposal is past 2,800 characters and every part of it is read on every use; otherwise reject, and say what stays split.
+   - Conclude: grant, when the proposal is past 3,000 characters and every part of it is read on every use; otherwise reject, and say what stays split.
    - Change no file.
 3. Challenger subagent, on Sonnet at high thinking. Give it the same paths and the auditor's report. Brief it to:
    - Check each claim against the files.
