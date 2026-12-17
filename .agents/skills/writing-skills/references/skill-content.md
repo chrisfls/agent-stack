@@ -17,7 +17,7 @@ The steps of one procedure, such as rebuilding a stack of branches, in `restack`
 Write a skill as reference where you can, even one the user starts as a command: the patterns and principles the agent should weigh at any stage of the work. The agent may then proceed less consistently, but it works out what each task needs and what it can skip, and handles what nobody foresaw, instead of spending time on fixed steps that often do not matter to the task at hand.
 
 - A task written as reference is a spec of the work: its deliverables in order, each a to-do that opens with a verb and says what makes it done, such as an approval or a passing check, then the rules the work respects. The agent chooses how to meet them. Such a skill is mixed content, such as `ship-task`.
-- Name a skill whose way is required as binding, such as "opened as `[[skill:ask-before-notifying]]` says".
+- Name a skill whose way is required as binding, such as "opened as `chrisfls-stack:ask-before-notifying` says".
 
 ## When to keep steps
 

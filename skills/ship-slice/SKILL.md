@@ -21,7 +21,7 @@ Deliver each, in this order:
    - Check its side effects: the saved record, the email sent, the audit or log row.
    - Rerun a check that was too easy, such as an emulator or a mock, in the real environment, unless in a hurry.
 4. Correct the text the branch adds in `git diff origin/<base>...HEAD`, as [[skill:know-your-audience]] says, then push the branch, as [[skill:keep-work-pushed]] says. Leave pushed commit messages, since rewriting them needs a force-push: list the ones to fix.
-5. With the `pr` flag, open or update the pull request, as [[skill:harnesses]] and [[skill:ask-before-notifying]] say. Read it back, such as with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field:
+5. With the `pr` flag, open or update the pull request, as [[skill:harnesses]] and `chrisfls-stack:ask-before-notifying` say. Read it back, such as with `gh pr view <number> --json url,isDraft,baseRefName,labels` and `gh pr diff <number> --name-only`, and fix each wrong field:
    - a title and body as [[skill:know-your-audience]] says, and a demo video when `references/demo-video.md` says it deserves one, unless in a hurry;
    - the labels the repository's pull request guide asks for, and the user as assignee;
    - in a stack, every title ending with ` (N/TOTAL)`, updated when the total changes.

@@ -28,7 +28,7 @@ While it is on:
   - You have tried the change running on this machine.
 - Until the final report, ask the user nothing. Where you would ask, ask an agent instead, sized as `chrisfls-stack:right-size-agents` says for deciding in the user's place. Give it the question, the options and their risks, and follow its answer.
 - Postpone each step that needs approval, such as deleting a remote branch, to the end, and keep working.
-- Send no message and take no action that notifies people, as [[skill:ask-before-notifying]] defines them, even when an agent says to. Keep each draft as a postponed step.
+- Send no message and take no action that notifies people, as `chrisfls-stack:ask-before-notifying` defines them, even if an agent says to. Keep each draft as a postponed step.
 - Finish with the work ready for the user to try: running where they can open it, as [[skill:harnesses]] says, or in the staging environment that fits it best.
-- End with a report of the decisions that agents made and where to try the work. Then list each postponed step, with each draft as [[skill:ask-before-notifying]] says, ask the user to approve it, and take the ones they approve.
+- End with a report of the decisions agents made and where to try the work. Then list each postponed step, with each draft as `chrisfls-stack:ask-before-notifying` says, ask the user to approve it, and take those they approve.
 - Put in the prompt of each subagent or thread you start, since it may not load this skill: autonomous mode is on; do first what needs no approval; leave last, as postponed steps, only what does; decide the rest itself, and report each decision as an agent's.
