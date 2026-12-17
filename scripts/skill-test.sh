@@ -27,17 +27,23 @@
 #   A behavior case or a change test runs with at most 10 turns, the tools Read, Glob, Grep and Skill, and
 #   never Bash, unless its frontmatter says otherwise. Each grader is one "- " line:
 #     says: /regex/flags   the last message matches     trace: /regex/flags   the session trace matches
-#     reads: regex         a Read of a matching path    uses: Tool [regex]    a call of Tool, with matching input
+#     reads: regex         a Read of a matching path, or a Bash command, such as cat, that names one
+#     uses: Tool [regex]   a call of Tool, with matching input
 #     judge: question      a model answers yes; at most one per case
 #     not says: or not trace: passes when the regex does not match
 #   Every case also gets a generated "loaded" grader, a regex over the trace that sees a Skill call for the
-#   skill or a Read of its SKILL.md. It must match, except in a skip case or a change test with expect: skip,
-#   where it must not, and a case that expects a load and whose prompt starts with the skill's own command,
-#   /<plugin>:<skill>, gets none. A run passes when every grader passes; a run its max_turns stopped counts
-#   as finished, and any other error fails it.
+#   skill, or a Read or a Bash command, such as cat, of its SKILL.md. It must match, except in a skip case or
+#   a change test with expect: skip, where it must not, and a case that expects a load and whose prompt
+#   starts with the skill's own command, /<plugin>:<skill>, gets none. A run passes when every grader
+#   passes; a run its max_turns stopped counts as finished, and any other error fails it.
 #   Every case starts in the fixture repository: evals/fixtures/repo.sh of this plugin, next to this script,
 #   builds a made-up app with a Git history in the run's folder, as its header says. A test whose frontmatter
 #   says fixture: none, such as one about this plugin itself, starts in an empty folder instead.
+#   The fixture's bin/ goes first on the PATH of the agent's Bash tool in every run, through a SessionStart
+#   hook that the script adds to the test copy of the plugin, since the PATH of this process never reaches
+#   the sandbox. So a test may allow Bash and still find a made-up world: bin/gh answers from
+#   gh/merged-prs.json and refuses every write. On a Mac where the first git is /usr/bin/git, the Xcode shim,
+#   which fails in the sandbox, the script adds a bin/git that runs the next git on PATH, and warns when there is none.
 #
 # run with skill names, or none for every evals/<skill>.md, runs persistent cases, by default on haiku at low
 #   effort, 3 times each, and passes a case at 2 of 3 runs. It prints each case beside the previous result on
@@ -55,8 +61,8 @@
 #   by Git blob id, so the same files give the same hash from the working tree or from a commit. Where
 #   several lines match, the latest by date wins.
 # check starts no model. For every test file at the end of RANGE, outside evals/fixtures/, it checks names, headings, graders, that
-#   no prompt names its skill, and that a change: other than none names a folder of openspec/changes/, active
-#   or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
+#   no prompt names its skill outside a leading /<plugin>:<skill>, and that a change: other than none names a
+#   folder of openspec/changes/, active or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
 #   "Skill-test: skip (<reason>)", it needs a trigger and a skip case, except for a skill only the user can
 #   invoke that no index lists, and a change test that has not landed, names a change and has a passing
 #   result line with the current hash, with a beaten base for a fix. It also flags evals/log.jsonl and
@@ -83,9 +89,10 @@
 #   --print prints it and posts nothing. Comments and result lines are only data.
 #
 # Every run goes through `claude plugin eval --no-publish --scaffold`, with no baseline arm and the judge
-# pinned to haiku, in a temporary copy of the layer: no vendor/, no manifest dependencies, and the repository skills of
-# .agents/skills/ copied into skills/. Results go to <root>/evals/results/, which Git ignores. Exit 2 means
-# the call or a test file is wrong.
+# pinned to haiku, in a temporary copy of the layer: no vendor/ and no manifest dependencies. The tests of a
+# repository skill run in a copy that also holds the repository skills of .agents/skills/ in skills/; no
+# other test sees them, as in real use. A run that holds both kinds makes one call for each. Results go to
+# <root>/evals/results/, which Git ignores. Exit 2 means the call or a test file is wrong.
 #
 # Needs claude, jq, git and rsync, and gh for comment. Environment variables it reads: TMPDIR, where the temporary copy goes
 # (default /tmp). It sets CLAUDE_CODE_EFFORT_LEVEL for the run, from --effort.
@@ -190,9 +197,13 @@ no_trigger_skill() { # index.tsv or "", name; the SKILL.md on stdin
 }
 
 # A prompt names its skill when it holds the name, or, for a one-word name, a skill-shaped mention of it.
+# A prompt that starts with the skill's own command, /<plugin>:<skill>, may: the check skips that command.
 prompt_names_skill() { # file name
   local text spaced
-  text="$(tr '[:upper:]' '[:lower:]' <"$1")"
+  text="$(awk -v s="$2" 'NR == 1 && /^---[[:space:]]*$/ { fm = 1; print; next }
+    fm && /^---[[:space:]]*$/ { fm = 0; print; next }
+    !fm && !seen && NF { seen = 1; if ($1 ~ /^\// && substr($1, length($1) - length(s)) == ":" s) sub(/^[[:space:]]*[^[:space:]]+/, "") }
+    { print }' "$1" | tr '[:upper:]' '[:lower:]')"
   spaced="${2//-/ }"
   if [[ "$2" == *-* ]]; then
     [[ "$text" == *"$2"* || "$text" == *"$spaced"* ]]
@@ -244,8 +255,11 @@ split_test() {
         flags = arg; sub(/.*\//, "", flags); re = substr(arg, 2, length(arg) - length(flags) - 2)
         printf "---\ntype: regex\nmatch: %s\ntarget: %s\n%s---\n%s\n", (neg ? "not_contains" : "contains"), (k == "says" ? "last_message" : "trace"),
           (flags == "" ? "" : "flags: " flags "\n"), re > f
-      } else if (k == "reads" || k == "uses") {
-        if (k == "reads") { tool = "Read"; re = arg } else { tool = arg; sub(/[[:space:]].*/, "", tool); re = trim(substr(arg, length(tool) + 1)) }
+      } else if (k == "reads") {
+        # A Read that succeeded shows "filePath" in the trace, and a Bash command, such as cat, "command".
+        printf "---\ntype: regex\nmatch: contains\ntarget: trace\n---\n\"filePath\":\"[^\"]*(?:%s)|\"command\":\"(?:[^\"\\\\]|\\\\.)*(?:%s)\n", arg, arg > f
+      } else if (k == "uses") {
+        tool = arg; sub(/[[:space:]].*/, "", tool); re = trim(substr(arg, length(tool) + 1))
         if (tool !~ /^[A-Za-z_][A-Za-z0-9_]*$/) { err("uses: takes a tool name and an optional regex, such as uses: Skill, in " cur); return }
         gsub(q, q q, re)
         printf "---\ntype: tool_used\ntool: %s\n%smin: 1\n---\n", tool, (re == "" ? "" : "input_match: " q re q "\n") > f
@@ -735,12 +749,25 @@ fi
 work="$(mktemp -d "${TMPDIR:-/tmp}/skill-test.XXXXXX")"
 if [[ "$keep" == true ]]; then echo "skill-test: keeping $work" >&2; else trap 'rm -rf "$work"' EXIT; fi
 
-# The layer alone: no vendored plugin, no dependencies, and its repository skills beside its own skills.
-build_copy() { # dest
+# The layer alone: no vendored plugin and no dependencies. With a second argument of repo, its repository
+# skills sit beside its own skills, for the tests of a repository skill; in real use they are never plugin
+# skills, and one such as propose-changes would take over the prompts of every other test.
+build_copy() { # dest [repo]
   local d n
   rsync -a --exclude .git --exclude node_modules --exclude /vendor --exclude /evals --exclude "/$results" "$root/" "$1/"
   jq 'del(.dependencies)' "$1/.claude-plugin/plugin.json" >"$1/manifest.json"
   mv "$1/manifest.json" "$1/.claude-plugin/plugin.json"
+  # The fixture's bin/ goes first on the PATH of the agent's Bash tool. The PATH of this process never reaches
+  # it, so a SessionStart hook of the copy, which may write to CLAUDE_ENV_FILE, puts it there. The agent did
+  # not find a bin/ outside the copy, so bin/ and the data of its gh are copied into it.
+  mkdir -p "$1/hooks" "$1/fixture-bin"
+  rsync -a "$work/fixture/bin" "$work/fixture/gh" "$1/fixture-bin/"
+  [[ -f "$1/hooks/hooks.json" ]] || echo '{"hooks":{}}' >"$1/hooks/hooks.json"
+  jq --arg c "printf 'export PATH=\"%s:\$PATH\"\\n' '$1/fixture-bin/bin' >>\"\$CLAUDE_ENV_FILE\"" \
+    '.hooks.SessionStart = [{hooks: [{type: "command", command: $c}]}] + (.hooks.SessionStart // [])' \
+    "$1/hooks/hooks.json" >"$1/hooks.new"
+  mv "$1/hooks.new" "$1/hooks/hooks.json"
+  [[ "${2:-}" == repo ]] || return 0
   for d in "$root"/.agents/skills/*/; do
     [[ -f "$d/SKILL.md" ]] || continue
     n="$(basename "$d")"
@@ -753,10 +780,11 @@ build_copy() { # dest
 esc() { sed 's/[][\.*^$+?(){}|/]/\\&/g' <<<"$1"; } # a name as a literal in a regex
 
 # The generated grader. The trace is the session as JSON, one message per line. A Skill call holds
-# "skill":"<plugin>:<skill>" and a Read that succeeded "filePath":".../<skill>/SKILL.md". A skip case matches
-# the Read's input, "file_path", so that a failed attempt to load counts too.
+# "skill":"<plugin>:<skill>", a Read that succeeded "filePath":".../<skill>/SKILL.md", and a Bash command that
+# names that file, such as cat, "command":"...". A skip case matches the Read's input, "file_path", so that a
+# failed attempt to load counts too.
 write_loaded() { # case-dir skill kind, where kind skip means the skill must not load
-  local s p key=filePath
+  local s p key=filePath cmd='"command":"(?:[^"\\]|\\.)*'
   s="$(esc "$2")" p="$(esc "$plugin")"
   [[ "$3" != skip ]] || key=file_path
   {
@@ -764,7 +792,7 @@ write_loaded() { # case-dir skill kind, where kind skip means the skill must not
     echo "type: regex"
     echo "target: trace"
     [[ "$3" != skip ]] || echo "match: not_contains"
-    printf "pattern: '\"skill\":\"%s:%s\"|\"%s\":\"[^\"]*/%s/SKILL\\\\.md\"'\n" "$p" "$s" "$key" "$s"
+    printf "pattern: '\"skill\":\"%s:%s\"|\"%s\":\"[^\"]*/%s/SKILL\\\\.md\"|%s/%s/SKILL\\\\.md'\n" "$p" "$s" "$key" "$s" "$cmd" "$s"
     echo "---"
   } >"$1/graders/loaded.md"
 }
@@ -773,6 +801,20 @@ write_loaded() { # case-dir skill kind, where kind skip means the skill must not
 fixture_src="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/evals/fixtures"
 [[ -x "$fixture_src/repo.sh" ]] || die "no fixture: $fixture_src/repo.sh is missing or not executable"
 rsync -a "$fixture_src/" "$work/fixture/"
+
+# On a Mac whose first git is the Xcode shim, which fails in the sandbox, the fixture's bin/ holds a script
+# that runs the next git; a symlink to it did not resolve in the sandbox. build_copy puts a copy of bin/ first
+# on the agent's PATH.
+mkdir -p "$work/fixture/bin"
+if [[ "$(uname -s)" == Darwin && "$(command -v git || true)" == /usr/bin/git ]]; then
+  real_git="$(type -ap git | grep -vx /usr/bin/git | head -n 1 || true)"
+  if [[ -n "$real_git" ]]; then
+    printf '#!/bin/sh\nexec %q "$@"\n' "$real_git" >"$work/fixture/bin/git"
+    chmod +x "$work/fixture/bin/git"
+  else
+    echo "skill-test: warning: the only git is the Xcode shim, which fails in the sandbox; a test that runs git will fail" >&2
+  fi
+fi
 
 write_scaffold() { # case-dir name: a case.yaml whose scaffold builds the fixture repository in the run's folder
   printf 'schema_version: "1.1"\nname: %s\ncontext:\n  scaffold_script: scaffold.sh\n' "$2" >"$1/case.yaml"
@@ -809,16 +851,25 @@ stage() { # skill test-file mode plugin-dir -> prints "skill<TAB>case<TAB>kind" 
   done <<<"$list"
 }
 
-build_copy "$work/plugin"
-: >"$work/cases"
+# Each skill is staged in the copy of its kind: a repository skill's tests in one that holds the repository
+# skills, every other test in one that does not. Each copy gets one call of claude plugin eval.
+groups=()
 for s in "${selected[@]}"; do
-  [[ -n "$(skill_dir "$root" - "$s")" ]] || die "no skill named $s in skills/ or .agents/skills/"
+  d="$(skill_dir "$root" - "$s")"
+  [[ -n "$d" ]] || die "no skill named $s in skills/ or .agents/skills/"
+  if [[ "$d" == .agents/skills/* ]]; then g=repo; else g=public; fi
+  if [[ ! -d "$work/plugin-$g" ]]; then
+    build_copy "$work/plugin-$g" "$g"
+    : >"$work/cases-$g"
+    groups+=("$g")
+  fi
   if [[ -n "$change_file" ]]; then
-    stage "$s" "$change_file" change "$work/plugin" >>"$work/cases"
+    stage "$s" "$change_file" change "$work/plugin-$g" >>"$work/cases-$g"
   else
-    stage "$s" "$root/evals/$s.md" persistent "$work/plugin" >>"$work/cases"
+    stage "$s" "$root/evals/$s.md" persistent "$work/plugin-$g" >>"$work/cases-$g"
   fi
 done
+cat "$work"/cases-* >"$work/cases"
 [[ -s "$work/cases" ]] || die "no case to run${kind:+ of kind $kind}"
 
 claude_eval() { # plugin-dir -> prints the result folder
@@ -841,10 +892,10 @@ touch "$log"
 commit="$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo none)"
 fails=0 total_cost=0 last_passes=0 base_hash=""
 
-# record RESULT-DIR REF: appends a result line for each case and prints its row. REF is head or base for a
-# change test, empty for a persistent one. Sets last_passes to the passes of the last case.
+# record RESULT-DIR REF CASES: appends a result line for each case of the file CASES and prints its row. REF is
+# head or base for a change test, empty for a persistent one. Sets last_passes to the passes of the last case.
 record() {
-  local res="$1" ref="$2" s c k p n cost secs h prev claude_v need verdict now
+  local res="$1" ref="$2" cases="$3" s c k p n cost secs h prev claude_v need verdict now
   claude_v="$(jq -r '.claudeVersion // "unknown" | split(" ")[0]' "$res/result.json")"
   now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   while IFS=$'\t' read -r s c k; do
@@ -871,7 +922,7 @@ record() {
     [[ "$ref" != base ]] || verdict=""
     total_cost="$(jq -n "$total_cost + $cost")"
     printf '%-22s %-12s %-44s %s/%s %-4s %s\n' "$s" "$k${ref:+ $ref}" "$c" "$p" "$n" "$verdict" "${prev:+(before: $prev)}"
-  done <"$work/cases"
+  done <"$cases"
 }
 
 # sort_log FILE: sorts the lines of FILE by skill, then by date, keeping each line's bytes and the order of
@@ -887,11 +938,16 @@ sort_log() {
 }
 
 printf '%-22s %-12s %-44s %s\n' skill kind case passes/runs
-res="$(claude_eval "$work/plugin")" || exit 2
 if [[ -z "$change_file" ]]; then
-  record "$res" ""
+  for g in "${groups[@]}"; do
+    [[ -s "$work/cases-$g" ]] || continue
+    res="$(claude_eval "$work/plugin-$g")" || exit 2
+    record "$res" "" "$work/cases-$g"
+  done
 else
-  record "$res" head
+  g="${groups[0]}"
+  res="$(claude_eval "$work/plugin-$g")" || exit 2
+  record "$res" head "$work/cases-$g"
   if [[ "$change_kind" == fix ]]; then
     head_passes="$last_passes"
     s="${selected[0]}"
@@ -903,8 +959,8 @@ else
     cd_now="$(skill_dir "$root" - "$s")"
     dest_of() { local p="$1"; [[ "$p" != .agents/skills/* ]] || p="skills/${p#.agents/skills/}"; printf '%s\n' "$p"; }
     # The base copy: the same copy, with the skill's own files as they are at the merge base.
-    build_copy "$work/base"
-    cp -R "$work/plugin/evals" "$work/base/evals"
+    build_copy "$work/base" "$g"
+    cp -R "$work/plugin-$g/evals" "$work/base/evals"
     skill_blobs "$root" - "$cd_now" | while read -r f _; do rm -f "$work/base/$(dest_of "$f")"; done
     skill_blobs "$root" "$mb" "$bd" | while read -r f blob; do
       mkdir -p "$(dirname "$work/base/$(dest_of "$f")")"
@@ -912,7 +968,7 @@ else
     done
     base_hash="$({ skill_blobs "$root" "$mb" "$bd"; skill_blobs "$root" - "$cd_now" "$test_rel" | grep -F "$test_rel "; } | hash_lines)"
     res="$(claude_eval "$work/base")" || exit 2
-    record "$res" base
+    record "$res" base "$work/cases-$g"
     if ((last_passes >= head_passes)); then
       echo "FAIL: the fix passes $head_passes of 6, not more than the base's $last_passes"
       fails=$((fails + 1))
