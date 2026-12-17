@@ -21,5 +21,5 @@ A mode earns its place when someone turns it on and off. `hurry-mode` and `auton
 - A user who wanted one of the five behaviors alone now takes the whole chrisfls bundle, or nothing. Whether anyone besides the maintainer used the modes is unknown.
 - `ask-before-notifying` stays hidden, so a session without chrisfls mode and without a workflow that names it does not load it. The pull request lists the alternative, a listed skill, under pending decisions.
 - Deleted: five skill folders, each with its `agents/openai.yaml`. Edited: `chrisfls-mode`, the five wrapped skills, the README and the `approvals` spec.
-- `openspec/changes/replay-missing-event/` adds scenarios that say "check-don't-ask mode is on". They are in a different requirement from the one this change modifies, so the two do not conflict, but those scenarios name a mode that no longer exists. That change should say chrisfls mode.
+- `openspec/changes/replay-missing-event/`, which is not archived yet, has scenarios that say "check-don't-ask mode is on". They sit in a requirement this change leaves alone, so the two do not conflict, but those scenarios name a mode that no longer exists. That change should say chrisfls mode once this one merges.
 - To undo it, restore the five folders and the previous text of the edited files.
