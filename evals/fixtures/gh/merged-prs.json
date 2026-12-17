@@ -1,0 +1,16 @@
+[
+  {"number": 48, "title": "[invoicing] Round tax per line, not per invoice", "author": {"login": "mara-k"}, "state": "MERGED", "mergedAt": "2026-12-10T10:00:00Z", "baseRefName": "main", "headRefName": "round-tax-per-line", "url": "https://github.com/team/invoicing/pull/48",
+   "body": "**Why:** totals drifted by a cent on long invoices.\n**Change:** round each line before summing.\n**Rollback:** safe to revert; no data changes.\n**Checked:** `pytest tests/test_tax.py`, and a 400-line invoice by hand."},
+  {"number": 47, "title": "Bump requests from 2.31 to 2.32", "author": {"login": "dependabot[bot]"}, "state": "MERGED", "mergedAt": "2026-12-09T10:00:00Z", "baseRefName": "main", "headRefName": "dependabot/pip/requests-2.32", "url": "https://github.com/team/invoicing/pull/47",
+   "body": "Bumps [requests](https://github.com/psf/requests) from 2.31 to 2.32.\n\n<details><summary>Release notes</summary>\n<p>Fixes a header leak on redirects.</p>\n</details>"},
+  {"number": 46, "title": "[auth] Expire sessions after 12 hours", "author": {"login": "tobi-r"}, "state": "MERGED", "mergedAt": "2026-12-08T10:00:00Z", "baseRefName": "main", "headRefName": "session-ttl", "url": "https://github.com/team/invoicing/pull/46",
+   "body": "**Why:** support asked for shorter sessions.\n**Change:** session TTL from 24h to 12h.\n**Rollback:** revert; sessions made meanwhile keep 12h.\n**Checked:** signed in, moved the clock forward 13h, got signed out."},
+  {"number": 45, "title": "[invoicing] Show the due date on the PDF", "author": {"login": "ines-p"}, "state": "MERGED", "mergedAt": "2026-12-05T10:00:00Z", "baseRefName": "main", "headRefName": "pdf-due-date", "url": "https://github.com/team/invoicing/pull/45",
+   "body": "**Why:** customers asked when to pay.\n**Change:** due date under the invoice number.\n**Rollback:** safe to revert.\n**Checked:** rendered three invoices."},
+  {"number": 44, "title": "[reports] Cache the monthly summary", "author": {"login": "dev-okafor"}, "state": "MERGED", "mergedAt": "2026-12-03T10:00:00Z", "baseRefName": "main", "headRefName": "cache-summary", "url": "https://github.com/team/invoicing/pull/44",
+   "body": "**Why:** the summary took 9s.\n**Change:** cache it for an hour.\n**Rollback:** revert; the cache table stays but is unused.\n**Checked:** 9s to 40ms on staging."},
+  {"number": 43, "title": "[db] Drop the unused coupons table", "author": {"login": "sam-w"}, "state": "MERGED", "mergedAt": "2026-12-01T10:00:00Z", "baseRefName": "main", "headRefName": "drop-coupons", "url": "https://github.com/team/invoicing/pull/43",
+   "body": "**Why:** nothing has read it since March.\n**Change:** a migration that drops `coupons`.\n**Rollback:** reverting does NOT bring the rows back; restore from the 2026-11-30 backup.\n**Checked:** grep for `coupons`, migration up on a copy of prod."},
+  {"number": 42, "title": "[invoicing] Retry failed exports twice", "author": {"login": "li-chen"}, "state": "MERGED", "mergedAt": "2026-11-28T10:00:00Z", "baseRefName": "main", "headRefName": "retry-uploads", "url": "https://github.com/team/invoicing/pull/42",
+   "body": "**Why:** exports failed on network blips.\n**Change:** two retries with backoff.\n**Rollback:** safe to revert.\n**Checked:** killed the network mid-export; it retried."}
+]
