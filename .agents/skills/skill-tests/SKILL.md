@@ -39,6 +39,7 @@ Graders: `says: /re/flags` on the last message, `trace: /re/flags` on the sessio
 - A test starts in the fixture repository: `evals/fixtures/repo.sh` builds a small made-up app there, with a Git history and branches. Write prompts about what it holds, and add to it only what a realistic prompt needs. A test about this plugin itself, such as one of a repository skill, sets `fixture: none` in its frontmatter to start in an empty folder.
 - Before running a test, check each fact its prompt states against the fixture and the skill as they are now, such as what a branch holds, whether it is pushed, and step numbers.
 - Once a fix's test passes, copy it into `## behavior:` in the pull request or commit that lands the fix, so that each new model replays the failure. Once a feature lands, copy its test there if what it checks should stay true for good.
+- When a pull request closes because agents already do what it asks without it, copy its test into `## behavior:` in a commit that names the pull request. A later model that stops doing it then shows that the reason for closing no longer holds.
 
 ## When to run what
 
