@@ -15,6 +15,7 @@ While it is on:
   - Deploying to staging at the end is the one exception, for the data that the deploy itself changes, such as its migrations.
 - Before each push, run every check that CI runs on this machine, not only those that [[skill:pre-commit-checks]] names, and fix what fails.
 - Running tests, the app or a check on this machine needs no approval. Run them, and never postpone them.
+- For goals in numbers, such as a smaller build, read `references/goal-runs.md` before the first change.
 - Deploy only to a staging environment, and only when all of these hold. Postpone a deploy anywhere else as a step that needs approval.
   - All the work is done.
   - CI passes on every branch, as [[skill:harnesses]] says for waiting on CI.
