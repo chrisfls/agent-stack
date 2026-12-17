@@ -14,7 +14,9 @@
 # Usage: check-context-cost.sh --approve <tokens> [plugin root]
 #   After you measure the cost, as docs/Context-cost.md says, writes <tokens>, such as
 #   1,100, into the README's "about <tokens> input tokens" and records the current count. Exits 1 when
-#   the README has no record line or not exactly one such figure.
+#   the README has no record line or not exactly one such figure. When the README sets a budget, on a
+#   line of its own, it refuses a figure above it and changes nothing:
+#     <!-- context-budget: <tokens> tokens -->
 #
 # The plugin root defaults to the current directory.
 # Reads no environment variables.
@@ -63,6 +65,11 @@ count="$(printf '%s' "$text" | wc -m | tr -d ' ')"
 recorded="$(sed -nE 's/^<!-- context-cost: ([0-9]+) characters -->$/\1/p' "$readme" | head -n 1)"
 
 if [[ -n "$tokens" ]]; then
+  budget="$(sed -nE 's/^<!-- context-budget: ([0-9][0-9,]*) tokens -->$/\1/p' "$readme" | head -n 1)"
+  if [[ -n "$budget" ]] && ((10#${tokens//,/} > 10#${budget//,/})); then
+    echo "check-context-cost: $tokens input tokens is over the budget of $budget that README.md sets. Hide a listed skill or shorten a description, then measure again. Raise the budget only when the maintainer agrees." >&2
+    exit 1
+  fi
   matches="$(grep -oE "$figure" "$readme" | wc -l | tr -d ' ')"
   if [[ "$matches" != 1 ]]; then
     echo "check-context-cost: README.md has $matches figures of the form \"$figure\"; it needs exactly one" >&2
