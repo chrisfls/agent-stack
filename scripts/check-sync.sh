@@ -6,9 +6,10 @@
 # parses in Amp (see check-frontmatter.sh), that a README's skill catalog lists exactly their
 # skills (see check-readme.sh), that Codex hides their hidden skills (see codex-skill-policy.sh), that a
 # README's context cost was measured on what they load now (see check-context-cost.sh), that the pages of
-# docs/ follow the paths they cover (see check-docs.sh), that the GitHub wiki holds the docs/ of the
-# default branch (see publish-wiki.sh, run with --check, and only with --fetch because it needs the
-# network), and that each skill changed in their unpushed commits has its test recorded (see
+# docs/ follow the paths they cover (see check-docs.sh), that their unpushed commit subjects, and with
+# --fetch the title of the current branch's open pull request, are plain sentences (see
+# check-subjects.sh), that the GitHub wiki holds the docs/ of the default branch (see publish-wiki.sh,
+# run with --check, and only with --fetch because it needs the network), and that each skill changed in their unpushed commits has its test recorded (see
 # skill-test.sh check).
 #
 # Usage: check-sync.sh [--fetch] [path]
@@ -39,7 +40,7 @@ report() {
 }
 
 check() {
-  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme codex cost docs wiki rc skilltests
+  local path="$1" dir="$root/$1" branch upstream counts ahead behind changes index placement overrides size frontmatter readme codex cost docs wiki rc skilltests subjects
   [[ "$path" == . ]] && dir="$root"
 
   if ! index="$("$here/skill-index.sh" --check "$dir" 2>&1)"; then
@@ -86,6 +87,12 @@ check() {
     elif ((rc)); then
       echo "$path: warning: $wiki; the wiki was not checked"
     fi
+  fi
+
+  if ((fetch)); then
+    subjects="$("$here/check-subjects.sh" --pr "$dir" 2>&1)" || report "$path" "$subjects"
+  else
+    subjects="$("$here/check-subjects.sh" "$dir" 2>&1)" || report "$path" "$subjects"
   fi
 
   changes="$(git -C "$dir" status --porcelain --ignore-submodules=none)"

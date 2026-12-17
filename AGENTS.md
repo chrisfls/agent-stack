@@ -16,6 +16,7 @@ This repository is meant to be public.
 - Work on `master`.
 - Never commit secrets. Skills and scripts read settings from environment variables with fixed names, and document each name they read.
 - Run `claude plugin validate .` from the root of the repository you commit in, before each commit.
+- Write each commit subject and pull request title as a plain sentence, such as "Add a budget for the idle context", never with a Conventional Commits type, such as "feat(budget): add a budget".
 
 ## Repository skills
 
