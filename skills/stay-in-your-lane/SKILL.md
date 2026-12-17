@@ -18,6 +18,6 @@ Each checkout belongs to the one thread working in it. Changing it from another 
   - Find it: `git worktree list`, and the threads on that branch, found as [[skill:harnesses]] says for earlier sessions.
   - Hand it over as [[skill:harnesses]] says.
 - [[skill:restack]] is the exception: it merges into other threads' branches in a temporary worktree, when its step 2 allows it.
-- Before your final reply, stop the processes and VMs you started, and remove the worktrees and temporary files you created outside your checkout, unless the user or a next step needs them. Delete as `chrisfls-stack:safe-delete` says.
-  - Name in your reply each one you leave, and why.
-  - If you stopped an app you had started, ask in your reply whether to start it again, for the user to test by hand.
+- Before your final reply, stop the processes and VMs you started, and remove the worktrees and temporary files you created outside your checkout. Keep any that the user or a next step needs. Delete as `chrisfls-stack:safe-delete` says.
+  - In your final reply, list each process, VM, worktree or temporary file you left in place, and why.
+  - If you stopped an app and think the user would want to test it by hand, ask in your reply whether to start it again.
