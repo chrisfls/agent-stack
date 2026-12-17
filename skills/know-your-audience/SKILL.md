@@ -32,7 +32,7 @@ Write each text with [[skill:unslop]], except an agent brief that is not committ
 
 - Commit message: shape is the project's subject format, and the body says why.
 - Pull request title and body: shape is the repository's template and guide. Then `hard-unslop`.
-- Review reply: shape is in `references/review-replies.md`. Then `hard-unslop`.
+- Review reply, or any answer to review feedback: shape is in `references/review-replies.md`. Then `hard-unslop`.
 - Ticket comment: shape is in `references/ticket-comments.md`.
 - Chat message, email: shape is in `references/chat-messages.md`. Then `hard-unslop`.
 - Docs: shape is in `references/docs.md`. Then `hard-unslop`.
