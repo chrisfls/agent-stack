@@ -1,6 +1,6 @@
 # Tasks
 
-This change alters no skill, so it adds no change test. Its evidence is the persistent runs in `evals.jsonl`, listed in `design.md`.
+The shorthand cases are persistent tests. The one trigger change has its change test, `evals/engineering/20261217T0809Z.md`.
 
 ## 1. Cases
 
@@ -11,6 +11,8 @@ This change alters no skill, so it adds no change test. Its evidence is the pers
 
 - [x] 2.1 Rerun each miss 5 times on Haiku at low effort, and the one that still missed 5 times on Haiku at medium effort and on Sonnet at low effort
 - [x] 2.2 Read the traces of the misses, and settle each in `design.md`
+- [x] 2.3 Change the `resume-work` index trigger, regenerate the index, and add the change test `evals/engineering/20261217T0809Z.md`
+- [x] 2.4 Run every trigger and skip case, because the index description changed
 
 ## 3. Spec
 
