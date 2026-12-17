@@ -37,6 +37,10 @@ Take every other step without asking, such as:
 
 - When a fact would settle a question, find it: read the code, the design, the data, the logs and the history, or send a subagent.
 - Before a step, run the checks that would catch harm, such as a dry run, a status read, a look at what it will touch, or a check that a backup exists.
+- When a check waits on an event that has not happened, such as a new upload, cause it yourself: replay a real past item through the code the event runs, or start the run. Say what that left untested.
+  - Do this alone when it runs the app or tool, or changes test or mock data, unless told otherwise.
+  - Ask first when it could destroy something unrecoverable, above all remote data others use, even after earlier approval. [[skill:autonomous-mode]] postpones it.
+  - Don't offer to wait for the event, or to close the check on weaker evidence. Ask the user only for what they alone can do, such as watching the result on their phone.
 - Keep a list of each check and what it showed. Report the step with that list, so the user sees why it was safe.
 - When a check shows a risk the user has not accepted, stop, and ask with what the check showed.
 
