@@ -8,6 +8,7 @@
 ## 2. Tests
 
 - [x] 2.1 Change test `evals/know-your-audience/20261216T2334Z.md`: a pull request with a migration in a project without a template
+- [x] 2.2 Change test `evals/know-your-audience/20261217T0427Z.md`: a pull request to a project the user does not own, with no template
 
 ## 3. After it lands
 

@@ -19,11 +19,12 @@ Already covered elsewhere, so not changed here:
 ## What changes
 
 - `know-your-audience` points to `references/pull-requests.md` when the project has no template or guide.
-- That file gives the order: what changes and why in at most five lines, the merge's risk and whether a revert undoes it, how it was checked, and long detail in `<details>` at the end.
+- That file applies only to a project the user owns or maintains. A project with no template may still have unwritten conventions, which show in its recent merged pull requests and its contributing guide, so in anyone else's project the agent matches those instead. The maintainer flagged that a fixed shape would cause problems in third-party repositories.
+- For the user's own project, the file gives the order: what changes and why in at most five lines, the merge's risk and whether a revert undoes it, how it was checked, and long detail in `<details>` at the end.
 
 ## Left out
 
-- Ordering a stack so that the one change a revert cannot undo comes last: it belongs in `ship-task`, which an open pull request rewrites. It can follow once that one lands.
+- Ordering a stack so that the one change a revert cannot undo comes last: it belongs in `ship-task`, and can follow as a change of its own.
 
 ## Impact
 
