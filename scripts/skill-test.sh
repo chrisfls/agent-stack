@@ -55,8 +55,8 @@
 #   by Git blob id, so the same files give the same hash from the working tree or from a commit. Where
 #   several lines match, the latest by date wins.
 # check starts no model. For every test file at the end of RANGE, outside evals/fixtures/, it checks names, headings, graders, that
-#   no prompt names its skill, and that a change: other than none names a folder of openspec/changes/, active
-#   or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
+#   no prompt names its skill outside a leading /<plugin>:<skill>, and that a change: other than none names a
+#   folder of openspec/changes/, active or archived. For each skill whose folder changed in RANGE, unless every commit that changed it carries
 #   "Skill-test: skip (<reason>)", it needs a trigger and a skip case, except for a skill only the user can
 #   invoke that no index lists, and a change test that has not landed, names a change and has a passing
 #   result line with the current hash, with a beaten base for a fix. It also flags evals/log.jsonl and
@@ -190,9 +190,13 @@ no_trigger_skill() { # index.tsv or "", name; the SKILL.md on stdin
 }
 
 # A prompt names its skill when it holds the name, or, for a one-word name, a skill-shaped mention of it.
+# A prompt that starts with the skill's own command, /<plugin>:<skill>, may: the check skips that command.
 prompt_names_skill() { # file name
   local text spaced
-  text="$(tr '[:upper:]' '[:lower:]' <"$1")"
+  text="$(awk -v s="$2" 'NR == 1 && /^---[[:space:]]*$/ { fm = 1; print; next }
+    fm && /^---[[:space:]]*$/ { fm = 0; print; next }
+    !fm && !seen && NF { seen = 1; if ($1 ~ /^\// && substr($1, length($1) - length(s)) == ":" s) sub(/^[[:space:]]*[^[:space:]]+/, "") }
+    { print }' "$1" | tr '[:upper:]' '[:lower:]')"
   spaced="${2//-/ }"
   if [[ "$2" == *-* ]]; then
     [[ "$text" == *"$2"* || "$text" == *"$spaced"* ]]
