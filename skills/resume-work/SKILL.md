@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   owner: engineering
   index: engineering
-  index-trigger: when resuming earlier work
+  index-trigger: when resuming or continuing earlier work, such as a bare continue
 ---
 
 # Resume work
