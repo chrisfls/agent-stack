@@ -17,6 +17,7 @@ Lead from this thread: keep the decisions and the user's conversation here, and 
      - Give it a goal opposed to the author's, such as finding what the change breaks, not confirming that it works.
      - Have it run the change, not only read the diff.
      - Prefer a reviewer from a different model family than the author's, if the user has access to one, because different families catch different problems.
+       - If your harness can't start one, an installed agent tool that can is a way to get one. Suggest it in your reply, and use it only when the user's own rules or skills explicitly allow it. Never assume it is allowed.
 6. Pass one child's result to another yourself, in a brief or a message, so that every exchange goes through this thread.
 7. Stop each child that is no longer needed.
 8. Tell the user what matters from the results, and name each child by its link or name.
