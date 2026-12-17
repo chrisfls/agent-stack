@@ -17,18 +17,16 @@ Read the files in `references/` that the change needs:
 
 ## Reference or task
 
-Read `references/skill-content.md` first.
-
-- Reference: knowledge and patterns.
-- Task: steps. Fixed ones go in a script it runs.
-- Mixed: both. Knowledge other work needs goes in its own skill.
-- Prefer reference: turn steps into a spec of the work; the agent picks how.
+Read `references/skill-content.md` first. It sorts a skill into reference, task or mixed content, and prefers reference.
 
 ## Rules
 
 - Write short, unambiguous rules, one per line. Leave out what the agent would do anyway or its harness says, because needless rules lower success and raise cost.
+  - Name who acts, on what and when (`unslop` rule 29). Write the object out, not "it" or "each one".
+  - A trailing purpose, such as "for the user to test it by hand", often holds the condition. Move it into the "if" clause: "if the user will test it by hand".
+- Before each commit, reread each new line under its parent. Fix what reads two ways, or clashes with its parent.
 - Write plain Markdown, with headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
-  - Fine: a marker the skill defines, such as ⚠️ for an inference, and formatting in a template or example of the skill's output.
+  - Fine: a marker the skill defines, such as ⚠️, and formatting in a template or example.
 - Add a rule only for a failure agents have shown, named in the commit message.
 - Give a rule its reason or scope when the agent could misapply it. Write "never" only for a true absolute, because models read it as one.
 - Give one short example after "such as". Put longer or several in sub-bullets.
