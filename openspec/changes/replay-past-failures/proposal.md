@@ -15,6 +15,6 @@ Practitioners keep a list of prompts that failed before and rerun it on every ne
 
 - `.agents/skills/skill-tests/SKILL.md`, the `skill-tests` spec, and a change test in `evals/skill-tests/`.
 - Each fix adds one persistent case, so a full run costs 3 more runs per fix.
-- The 13 fix tests already on the default branch stay as they are.
+- A follow-up pull request copies the 13 fix tests already on the default branch, so that the list of past failures starts full.
 - Left out: deleting instruction files on a new model and adding back only the rules it still breaks. A persistent case shows that a skill still works, not which of its rules the model no longer needs, and the sources give no numbers for it. Also left out: a line in every session asking agents to report surprises, which would load in every session for a practice whose reports rarely became edits.
 - To undo it, restore the old line.
