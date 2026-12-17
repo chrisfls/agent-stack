@@ -6,7 +6,7 @@ How agents word the lines of a skill, so that a reader takes each one a single w
 
 ### Requirement: A line reads one way
 
-The `writing-skills` repository skill SHALL have the agent name, in each skill line it writes, who acts, on what and when, and write the object out instead of "it" or "each one". It SHALL have the agent move a condition that sits in a trailing purpose into the "if" clause. Before each commit, the agent SHALL reread each new line under its parent and fix what reads two ways or clashes with its parent.
+The `writing-skills` repository skill SHALL have the agent name, in each skill line it writes, who acts, on what and when, as pattern 15 of `ai-writing-patterns` says, and write the object out instead of "it" or "each one". It SHALL have the agent move a condition that sits in a trailing purpose into the "if" clause. Before each commit, the agent SHALL reread each new line under its parent and fix what reads two ways or clashes with its parent.
 
 #### Scenario: A sub-bullet about what a run leaves in place
 

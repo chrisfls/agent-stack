@@ -22,9 +22,9 @@ Read `references/skill-content.md` first. It sorts a skill into reference, task 
 ## Rules
 
 - Write short, unambiguous rules, one per line. Leave out what the agent would do anyway or its harness says, because needless rules lower success and raise cost.
-  - Name who acts, on what and when (`unslop` rule 29). Write the object out, not "it" or "each one".
-  - A trailing purpose, such as "for the user to test it by hand", often holds the condition. Move it into the "if" clause: "if the user will test it by hand".
-- Before each commit, reread each new line under its parent. Fix what reads two ways, or clashes with its parent.
+  - Name who acts, on what and when (pattern 15 of `ai-writing-patterns`). Write the object out, not "it" or "each one".
+  - A trailing purpose, such as "for the user to test it by hand", may hold the condition. Move it into the "if" clause: "if the user will test it by hand".
+- Before each commit, reread each new line under its parent. Fix what reads two ways or clashes with its parent.
 - Write plain Markdown, with headings, lists and code only, because decoration costs tokens. Write a table row as a list item.
   - Fine: a marker the skill defines, such as ⚠️, and formatting in a template or example.
 - Add a rule only for a failure agents have shown, named in the commit message.
