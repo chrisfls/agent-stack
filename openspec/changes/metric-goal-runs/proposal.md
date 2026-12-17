@@ -8,7 +8,7 @@ Public talks report an agent asked to make a type checker smaller and faster: ht
 
 ## What changes
 
-- `autonomous-mode` gets one line: for numeric goals, read `references/goal-runs.md`.
+- `autonomous-mode` gets one line: for goals in numbers, such as a smaller build, read `references/goal-runs.md` before the first change.
 - The new reference says to pick one primary metric and treat every other stated goal as a guardrail, a number that must not get worse. The agent measures all of them on the starting commit and again before keeping each change. It keeps a change only when the primary metric moves and no guardrail got worse by more than the variation between runs.
 - The run ends with its final report when no change has been kept for 4 hours, or after 2 days in all, unless the user set other limits. The report gives each number at the start and at the end.
 - Comparing two models on the same goal is left out: it is an evaluation, not a step of a run.
