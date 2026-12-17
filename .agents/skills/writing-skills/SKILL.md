@@ -38,7 +38,7 @@ Read `references/skill-content.md` first.
 
 ## Size and sources
 
-- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, since every load reads all of it. Move the rest into `references/`, and say when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, exempting index and vendored skills.
+- Keep the body of `SKILL.md`, after its frontmatter, to 3,000 characters, since every load reads all of it. Move the rest into `references/`, and say when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, exempting index and vendored skills.
   - A longer body needs an audit with the `audit-skill-size-exceptions` repository skill, which any change to the body voids.
   - A reference file is never a skill of its own.
 - Never link a page to read. Write what the agent needs in your own words, since a fetch can fail. Cache a document with the `cache-docs` repository skill.

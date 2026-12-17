@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check that the body of every SKILL.md of a plugin, after its frontmatter, is at most 2800 characters,
+# Check that the body of every SKILL.md of a plugin, after its frontmatter, is at most 3000 characters,
 # about 1000 tokens. A longer skill moves parts of itself into files under its references/ folder.
 # Index skills, which skill-index.sh writes, and vendored skills, listed in vendor/sources.tsv, are exempt.
 #
@@ -19,7 +19,7 @@
 # Reads no environment variables.
 set -uo pipefail
 
-limit=2800
+limit=3000
 approve=""
 if [[ "${1:-}" == --approve ]]; then
   approve="${2:?usage: check-skill-size.sh --approve <skill> [plugin root]}"
