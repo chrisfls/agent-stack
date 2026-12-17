@@ -20,7 +20,7 @@ Take the scope from the user's words. Without one, take everything.
 
 Take the cap from the user's request: a number of rounds, a deadline or time window, both, or none. Without one, five rounds. A round counts when it pushed fixes for bots' findings.
 
-- Rounds and a window, such as "five reviews over five hours": start a round every window ÷ rounds (hourly), the first now. Earlier findings wait for the next start. Stop at the deadline.
+- Rounds and a window, such as "five reviews over five hours": pace them over the window yourself, batching findings that arrive together. No more rounds than asked. Stop at the deadline.
 - "No cap" or "until it's clean" removes the cap. The other stops still apply.
 
 ## Each round
@@ -28,7 +28,7 @@ Take the cap from the user's request: a number of rounds, a deadline or time win
 1. Run the skill for the scope. Act only on feedback newer than your last push or reply, because older feedback was already answered.
 2. Check each finding against the current code before you act on it. A finding about code that has since changed gets a reply saying so, not a fix.
 3. When the base branch moved, rebase onto it, and push with [[skill:keep-work-pushed]].
-4. Pause a review bot's automatic reviews while you fix its findings, and resume them after the round's push, so that each push does not start a review and a burst of notifications.
+4. When possible, pause a review bot's automatic reviews while you fix its findings, and resume them after the round's push, so that a push does not start a review and a burst of notifications.
    - Use the bot's own pause and resume commands in a pull request comment, or its switch for that pull request, such as a label. Its recipient is a bot, so no approval is needed.
    - Never change a repository-wide setting, such as the trigger in its configuration, without the user's approval.
    - Resume on every way out of the loop, so a stop never leaves a bot paused.
@@ -37,7 +37,7 @@ Take the cap from the user's request: a number of rounds, a deadline or time win
 
 ## Between rounds
 
-- Wait as [[skill:harnesses]] says for "Watch a pull request", until feedback arrives or, when rounds are spaced, the next start.
+- Wait as [[skill:harnesses]] says for "Watch a pull request", until feedback arrives or, within a window, the next round.
 - A ticket without pull requests has no watch: run one round, then stop.
 
 ## Stop

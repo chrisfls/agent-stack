@@ -6,7 +6,7 @@ How the plugin's review loops end, so that a loop that addresses review feedback
 
 ### Requirement: A review loop has a cap, five rounds unless the user sets another
 
-The `babysit` skill SHALL take its cap from the user's request, as a number of rounds, a deadline or time window, both, or none, and SHALL use five rounds when the request sets none. When the request sets both a number of rounds and a window, it SHALL start a round every window divided by rounds, the first at once, hold findings that arrive earlier for the next start, and stop at the deadline. A round counts when it pushed fixes for findings of review bots. At the cap it SHALL stop and report as the skill for its scope says.
+The `babysit` skill SHALL take its cap from the user's request, as a number of rounds, a deadline or time window, both, or none, and SHALL use five rounds when the request sets none. When the request sets both a number of rounds and a window, it SHALL pace the rounds across the window at its own judgment, batch findings that arrive close together into one round, start no more rounds than asked, and stop at the deadline. A round counts when it pushed fixes for findings of review bots. At the cap it SHALL stop and report as the skill for its scope says.
 
 #### Scenario: A bot keeps finding something new
 
@@ -66,7 +66,7 @@ The `babysit` skill SHALL stop, and report as the skill for its scope says, when
 
 ### Requirement: A review loop pauses bot reviews while fixing
 
-The `babysit` skill SHALL try to pause a review bot's automatic reviews while it fixes the bot's findings, and resume them after the round's push, including when the loop stops. It SHALL pause with the bot's own commands or its per-pull-request switch, never change a repository-wide setting without the user's approval, and push all of a round's fixes together when the bot cannot be paused.
+The `babysit` skill SHALL, when possible, pause a review bot's automatic reviews while it fixes the bot's findings, and resume them after the round's push, including when the loop stops. It SHALL pause with the bot's own commands or its per-pull-request switch, never change a repository-wide setting without the user's approval, and push all of a round's fixes together when the bot cannot be paused.
 
 #### Scenario: A bot with a pause command
 

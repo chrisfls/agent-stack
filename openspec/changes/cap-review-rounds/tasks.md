@@ -6,7 +6,7 @@
 - [x] 1.2 Add a stop when a finding asks to undo an earlier round's fix
 - [x] 1.3 Let the user's request set the cap: rounds, a deadline or window, both, or none
 - [x] 1.4 Pause a bot's automatic reviews while fixing, resume after the push, and push all fixes at once when it cannot be paused
-- [x] 1.5 Space rounds evenly across the window when the request sets rounds and a window
+- [x] 1.5 Let the agent pace rounds across the window when the request sets rounds and a window
 
 ## 2. Tests
 
