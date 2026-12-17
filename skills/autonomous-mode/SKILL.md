@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Autonomous mode
 
-Autonomous mode lets the agent finish a task without the user, and keeps it from harm that no later step can undo. It starts off, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill turns it on when it is off, and off when it is on. Tell the user which it is now.
+Autonomous mode lets the agent finish a task without the user, and keeps it from harm that no later step can undo. It starts off, and lasts until the end of the conversation. When the conversation is summarized, say in the summary whether it is on. Calling this skill toggles it. Tell the user which it is now.
 
 While it is on:
 
@@ -15,7 +15,7 @@ While it is on:
   - What done means: every part asked for, such as each phase of a plan.
   - The sensitive steps allowed in advance.
   - What not to do.
-- Delete what the end state does not need, and record each deletion and its reason where the project records changes, such as the pull request body.
+- Delete what the end state does not need among your branch's files, and record each deletion and why where the project records changes, such as the pull request body.
 - Work until done holds: a phase's end is no stop. Stop earlier only when every step left waits on the user, or at a limit, such as one the user set.
 - Write data only to databases on this machine, and change or delete data only in local test databases. Change no data anywhere else, such as a staging database or another person's sandbox.
   - Deploying to staging at the end is the one exception, for what the deploy itself changes, such as migrations.
@@ -27,7 +27,7 @@ While it is on:
   - CI passes on every branch, as [[skill:harnesses]] says for waiting on CI.
   - You have tried the change running on this machine.
 - Until the final report, ask the user nothing. Where you would ask, ask an agent instead, sized as `chrisfls-stack:right-size-agents` says for deciding in the user's place. Give it the question, the options and their risks, and follow its answer.
-- Postpone each step that needs the user's approval to the end, and keep working.
+- Postpone each step that needs approval, such as deleting a remote branch, to the end, and keep working.
 - Send no message and take no action that notifies people, as [[skill:ask-before-notifying]] defines them, even when an agent says to. Keep each draft as a postponed step.
 - Finish with the work ready for the user to try: running where they can open it, as [[skill:harnesses]] says, or in the staging environment that fits it best.
 - End with a report of the decisions that agents made and where to try the work. Then list each postponed step, with each draft as [[skill:ask-before-notifying]] says, ask the user to approve it, and take the ones they approve.
