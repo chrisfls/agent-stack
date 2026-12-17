@@ -31,3 +31,4 @@
 - [x] 5.3 Persistent cases for the two listed skills: `evals/ask-before-notifying.md` and `evals/check-dont-ask.md`
 - [x] 5.4 Change tests with chrisfls mode off: `evals/ask-before-notifying/20261217T1923Z.md` and `evals/check-dont-ask/20261217T1923Z.md`
 - [x] 5.5 Every trigger and skip case of the layer, for the new descriptions: `scripts/skill-test.sh run --kind trigger`, then `--kind skip`. After the last change to `check-dont-ask`'s description, only its own trigger and skip cases ran again.
+- [x] 5.6 Change tests for the rule that a behavior every user wants is a listed skill, not a mode: `evals/stack-principles/20261217T2003Z.md` and `evals/writing-skills/20261217T2003Z.md`
