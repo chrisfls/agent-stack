@@ -16,14 +16,14 @@ These are a few runs each, not controlled studies. The maintainer asked for all 
 
 ## What changes
 
-- Step 5 of `orchestrate` gains one bullet: a reviewer gets a goal opposed to the author's, runs the change, and starts on another model family than the author's when the user's subscriptions cover one.
+- Step 5 of `orchestrate` gains one bullet: a reviewer gets a goal opposed to the author's, runs the change, and, when the user has access to one, prefers a reviewer from a different model family than the author's.
 
 ## Left out
 
 - Letting the reviewer question the author directly: `orchestrate` sends every exchange through the leading thread, and a reviewer can still ask it.
 - Scoring a change by how likely a named person is to approve it: it needs that person's writing, which is personal data, so it belongs in a plugin that holds a person's data.
 - Measuring each reviewer's noise: it needs a set of known-clean and known-buggy changes to review, which the stack does not have.
-- Budgeting reviewers by subscription: which plans a user pays for is their own data, so the skill only says "when the user's subscriptions cover one".
+- Budgeting reviewers by subscription: which plans a user pays for is their own data, so the skill only says "if the user has access to one".
 
 ## Impact
 

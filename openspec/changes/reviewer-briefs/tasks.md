@@ -2,7 +2,7 @@
 
 ## 1. The skill
 
-- [x] 1.1 Add to step 5 of `skills/orchestrate/SKILL.md` how to brief a reviewer: an opposed goal, running the change, and another model family when the user's subscriptions cover one
+- [x] 1.1 Add to step 5 of `skills/orchestrate/SKILL.md` how to brief a reviewer: an opposed goal, running the change, and a reviewer from a different model family when the user has access to one
 
 ## 2. Tests
 
