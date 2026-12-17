@@ -16,4 +16,4 @@ Public talks on long agent runs report a run that finished phase 0 of an eight-p
 ## Impact
 
 - A new capability, `autonomous-runs`.
-- Only `autonomous-mode` changes, and only while autonomous mode is on. Its body stays within the 2,800-character limit. To fit, it drops the examples of the postponed steps, "sending a message or deleting something", which the notification and deletion rules already give, and shortens other lines that were already there without changing what they require.
+- Only `autonomous-mode` changes, and only while autonomous mode is on. Its body is about 2,990 characters, so it needs the limit of 3,000 characters that a separate change brings.
