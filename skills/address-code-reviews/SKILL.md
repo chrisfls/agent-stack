@@ -18,7 +18,7 @@ The project's own review rules win over this skill. Where they leave a choice to
    - A bot that resolves its own threads after a fix: say nothing, unless you decline.
    - A bot that cannot read replies: say nothing.
    - Any other bot: reply with what changed, or why nothing did, then resolve.
-   - A person: reply as [[skill:know-your-audience]] says for a review reply, and get approval as [[skill:ask-before-notifying]] says.
+   - A person: reply as [[skill:know-your-audience]] says for a review reply, and get approval as `chrisfls-stack:ask-before-notifying` says.
    - Resolve a person's thread after the fix is pushed and the reply posted, when the fix does what they asked or differs from it only in a nit.
      - Nits: another name, a nearby value, the same check in another place.
      - When the feedback is itself a nit, its detail is the point, so any difference from it is more than a nit.

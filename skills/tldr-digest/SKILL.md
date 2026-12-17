@@ -5,7 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 disable-slash-command: true
 metadata:
-  owner: tldr-mode
+  owner: chrisfls-mode
 ---
 
 # TL;DR digest
