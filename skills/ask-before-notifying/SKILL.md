@@ -5,7 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 disable-slash-command: true
 metadata:
-  owner: draft-first-mode
+  owner: chrisfls-mode
 ---
 
 # Ask before notifying

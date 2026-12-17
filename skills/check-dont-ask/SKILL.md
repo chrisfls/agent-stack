@@ -5,7 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 disable-slash-command: true
 metadata:
-  owner: check-dont-ask-mode
+  owner: chrisfls-mode
 ---
 
 # Check, don't ask

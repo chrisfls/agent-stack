@@ -1,16 +1,16 @@
 ---
 name: straight-answers
-description: Use when writing a reply to the user, above all the last message of a turn, or when the user turns TL;DR summaries on or off.
+description: Use when writing a reply to the user, above all the last message of a turn.
 disable-model-invocation: true
 user-invocable: false
 disable-slash-command: true
 metadata:
-  owner: straight-answers-mode
+  owner: chrisfls-mode
 ---
 
 # Straight answers
 
-Write each reply so that the user can stop after its first sentence and still know what matters. When the user turns TL;DR summaries on or off, follow [[skill:tldr-mode]].
+Write each reply so that the user can stop after its first sentence and still know what matters.
 
 ## Order
 

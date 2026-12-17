@@ -5,7 +5,7 @@ disable-model-invocation: true
 user-invocable: false
 disable-slash-command: true
 metadata:
-  owner: always-push-mode
+  owner: chrisfls-mode
 ---
 
 # Keep work pushed

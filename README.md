@@ -181,12 +181,7 @@ Each name links to the skill's instructions.
 | --- | --- |
 | ✨ [`autonomous-mode`](skills/autonomous-mode/SKILL.md) | Let the agent finish a task without you. It asks an agent instead of you, sends no messages, and postpones each step that needs your approval to the end, where it asks you. |
 | ✨ [`hurry-mode`](skills/hurry-mode/SKILL.md) | Skip the slow checks that a later step still catches. |
-| ✨ [`tldr-mode`](skills/tldr-mode/SKILL.md) | Follow `tldr-digest` for every long reply. |
-| ✨ [`always-push-mode`](skills/always-push-mode/SKILL.md) | Follow `keep-work-pushed` for every change. |
-| ✨ [`draft-first-mode`](skills/draft-first-mode/SKILL.md) | Follow `ask-before-notifying` for every message and notification. |
-| ✨ [`straight-answers-mode`](skills/straight-answers-mode/SKILL.md) | Follow `straight-answers` for every reply. |
-| ✨ [`check-dont-ask-mode`](skills/check-dont-ask-mode/SKILL.md) | Follow `check-dont-ask` for every step. |
-| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR, straight-answers, always-push, draft-first and check-don't-ask modes together, and write replies without AI writing patterns. |
+| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR digest, straight answers, keeping work pushed, asking before notifying and checking before asking together, and write replies without AI writing patterns. |
 
 ### Lasting corrections and preferences
 
