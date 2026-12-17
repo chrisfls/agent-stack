@@ -20,7 +20,7 @@ Take the scope from the user's words. Without one, take everything.
 
 Take the cap from the user's request: a number of rounds, a deadline or time window, both, or none. Without one, five rounds. A round counts when it pushed fixes for bots' findings.
 
-- "Five reviews over five hours" stops at whichever comes first.
+- Rounds and a window, such as "five reviews over five hours": start a round every window ÷ rounds (hourly), the first now. Earlier findings wait for the next start. Stop at the deadline.
 - "No cap" or "until it's clean" removes the cap. The other stops still apply.
 
 ## Each round
@@ -37,7 +37,7 @@ Take the cap from the user's request: a number of rounds, a deadline or time win
 
 ## Between rounds
 
-- Wait as [[skill:harnesses]] says for "Watch a pull request".
+- Wait as [[skill:harnesses]] says for "Watch a pull request", until feedback arrives or, when rounds are spaced, the next start.
 - A ticket without pull requests has no watch: run one round, then stop.
 
 ## Stop

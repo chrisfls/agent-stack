@@ -13,7 +13,7 @@ The maintainer asked for loops that stop on their own: a cap on rounds, a stop w
 ## What changes
 
 - `babysit` stops after five rounds that pushed fixes for bots' findings, unless the user's request sets another cap. Five is where the post's long tail starts, and enough for a work day.
-- The user can change the cap when asking: another number of rounds, a deadline or time window, both (such as five reviews over five hours, stopping at whichever comes first), or no cap.
+- The user can change the cap when asking: another number of rounds, a deadline or time window, both (such as five reviews over five hours), or no cap. With both, rounds start evenly spaced across the window, here one an hour, so that findings arriving meanwhile batch into the next round. The run still ends at the deadline.
 - `babysit` stops when a finding asks to undo what an earlier round fixed.
 - While fixing a bot's findings, `babysit` tries to pause the bot's automatic reviews and resumes them after the round's push, so that each push does not start a review and a burst of notifications. When the bot cannot be paused, it pushes all of a round's fixes at once.
 - The pause uses the bot's own commands or its per-pull-request switch, which fits `ask-before-notifying` (a bot is the recipient) and `check-dont-ask`. A repository-wide setting changes what other people use, so it needs the user's approval.

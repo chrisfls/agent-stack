@@ -6,7 +6,7 @@ How the plugin's review loops end, so that a loop that addresses review feedback
 
 ### Requirement: A review loop has a cap, five rounds unless the user sets another
 
-The `babysit` skill SHALL take its cap from the user's request, as a number of rounds, a deadline or time window, both, or none, and SHALL use five rounds when the request sets none. A round counts when it pushed fixes for findings of review bots. At the cap it SHALL stop and report as the skill for its scope says.
+The `babysit` skill SHALL take its cap from the user's request, as a number of rounds, a deadline or time window, both, or none, and SHALL use five rounds when the request sets none. When the request sets both a number of rounds and a window, it SHALL start a round every window divided by rounds, the first at once, hold findings that arrive earlier for the next start, and stop at the deadline. A round counts when it pushed fixes for findings of review bots. At the cap it SHALL stop and report as the skill for its scope says.
 
 #### Scenario: A bot keeps finding something new
 
@@ -38,9 +38,14 @@ The `babysit` skill SHALL take its cap from the user's request, as a number of r
 #### Scenario: Rounds and time together
 
 - GIVEN the user asks for five reviews over five hours
-- AND the fifth round has pushed fixes after one hour
+- WHEN the first round has pushed fixes and the bot posts a new finding ten minutes later
+- THEN the agent waits, and starts the second round an hour after the first
+
+#### Scenario: The deadline ends spaced rounds
+
+- GIVEN the user asks for five reviews over five hours, and the five hours are up
 - WHEN the bot posts a new finding
-- THEN the agent stops, because the first limit reached is the cap
+- THEN the agent stops and reports, however few rounds have run
 
 #### Scenario: No cap
 
