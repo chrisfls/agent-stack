@@ -16,7 +16,7 @@ These are a few runs each, not controlled studies. The maintainer asked for all 
 
 ## What changes
 
-- Step 5 of `orchestrate` gains one bullet and a sub-bullet: a reviewer gets a goal opposed to the author's, runs the change, and, when the user has access to one, prefers a reviewer from a different model family than the author's. A sub-bullet adds that when the harness can't start one, an installed agent tool that can is suggested, and used only when the user's own rules or skills explicitly allow it.
+- Step 5 of `orchestrate` gains one bullet and a sub-bullet: a reviewer gets a goal opposed to the author's, runs the change, and, when the user has access to one, prefers a reviewer from a different model family than the author's. A sub-bullet adds that when the harness can't start one, an installed agent tool that can is used when the user's own rules or skills explicitly allow it. Otherwise the agent asks the user first, or postpones it as a step that needs approval while autonomous mode is on.
 
 ## Left out
 
