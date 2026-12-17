@@ -15,10 +15,14 @@ Read the files in `references/` that the change needs:
 - A check that hurry mode may skip: `hurry-marks.md`.
 - `skills/ai-writing-patterns`: the `update-writing-patterns` repository skill instead.
 
-## One type per skill
+## Reference or task
 
-- Knowledge: what the agent needs to know, such as a convention. One subject and no steps, so a workflow loads only what a step needs.
-- Workflow: numbered steps. A step that needs knowledge names the skill or file that holds it, instead of repeating it.
+Read `references/skill-content.md` first.
+
+- Reference: knowledge and patterns.
+- Task: steps. Fixed ones go in a script it runs.
+- Mixed: both. Knowledge other work needs goes in its own skill.
+- Prefer reference: turn steps into a spec of the work; the agent picks how.
 
 ## Rules
 
@@ -34,7 +38,7 @@ Read the files in `references/` that the change needs:
 
 ## Size and sources
 
-- Keep the body of `SKILL.md`, after its frontmatter, to 2,800 characters, since every load reads all of it. Move the rest into `references/`, and say when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, exempting index and vendored skills.
+- Keep the body of `SKILL.md`, after its frontmatter, to 3,000 characters, since every load reads all of it. Move the rest into `references/`, and say when to read each file. It holds for repository skills too, though `scripts/check-skill-size.sh` checks only `skills/`, exempting index and vendored skills.
   - A longer body needs an audit with the `audit-skill-size-exceptions` repository skill, which any change to the body voids.
   - A reference file is never a skill of its own.
 - Never link a page to read. Write what the agent needs in your own words, since a fetch can fail. Cache a document with the `cache-docs` repository skill.

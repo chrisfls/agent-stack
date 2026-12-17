@@ -13,6 +13,11 @@ Lead from this thread: keep the decisions and the user's conversation here, and 
 3. While children work, do the work that does not depend on them, or end the turn. Never poll: the harness tells this thread when a child reports.
 4. Answer a child's question or blocker with a message. Send follow-up work to the child that holds its context, instead of starting a new one.
 5. Check each result against its brief before trusting it: read the diff, files or output it names. A child that went quiet may be waiting for input, not done.
+   - To have an agent review a result, brief it as follows:
+     - Give it a goal opposed to the author's, such as finding what the change breaks, not confirming that it works.
+     - Have it run the change, not only read the diff.
+     - Prefer a reviewer from a different model family than the author's, if the user has access to one, because different families catch different problems.
+       - If your harness can't start one, an installed agent tool that can is a way to get one. Use it when the user's own rules or skills explicitly allow it. Otherwise ask the user first, or, while [[skill:autonomous-mode]] is on, postpone it as a step that needs approval. Never assume it is allowed.
 6. Pass one child's result to another yourself, in a brief or a message, so that every exchange goes through this thread.
 7. Stop each child that is no longer needed.
 8. Tell the user what matters from the results, and name each child by its link or name.
