@@ -2,8 +2,8 @@
 
 chrisfls-stack is a set of skills for coding agents in Claude Code, Amp, Codex and Antigravity. It covers shipping a change from request to pull request, debugging, reviewing, planning, keeping work pushed and writing for other people.
 
-A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 750 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
-<!-- context-cost: 2659 characters -->
+A skill is added when it is worth trying, so the set is broad rather than minimal. Most skills stay out of the agent's skill list until a skill or the user names them, so the plugin adds only about 900 input tokens to a Claude Code session. [Context cost](https://github.com/chrisfls/chrisfls-stack/wiki/Context-cost) shows how to measure it.
+<!-- context-cost: 3236 characters -->
 
 ## Install
 
@@ -110,6 +110,8 @@ Each name links to the skill's instructions.
 | --- | --- |
 | 🌐 [`stay-in-your-lane`](skills/stay-in-your-lane/SKILL.md) | Keep each ticket's work in its own thread, or group of threads, and leave other threads' checkouts alone. |
 | 🌐 [`safe-delete`](skills/safe-delete/SKILL.md) | Ask before deleting work that no Git remote holds and that cannot be rebuilt. |
+| 🌐 [`check-dont-ask`](skills/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps you would approve. |
+| 🌐 [`ask-before-notifying`](skills/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
 | ✨ [`ship-task`](skills/ship-task/SKILL.md) | Ship a ticket, or a change without one, through every branch it needs. |
 | ✨ [`ship-slice`](skills/ship-slice/SKILL.md) | Take one branch from the request to a pushed branch, or to a pull request with the `pr` flag. |
 | ✨ [`resume-work`](skills/resume-work/SKILL.md) | Find how far earlier work got, and continue from there. |
@@ -121,8 +123,6 @@ Each name links to the skill's instructions.
 | ✨ [`babysit`](skills/babysit/SKILL.md) | Address the feedback on your work in rounds, until nothing waits on you. |
 | [`keep-work-pushed`](skills/keep-work-pushed/SKILL.md) | Commit each step as soon as it works, and push right after. |
 | [`pre-commit-checks`](skills/pre-commit-checks/SKILL.md) | Run the project's checks before committing or pushing. |
-| [`check-dont-ask`](skills/check-dont-ask/SKILL.md) | Run checks and act, instead of asking to approve steps you would approve. |
-| [`ask-before-notifying`](skills/ask-before-notifying/SKILL.md) | Draft a message, or any action that notifies people, and check it with you before it goes out. |
 | [`no-review-nagging`](skills/no-review-nagging/SKILL.md) | Ask each reviewer to approve a pull request once. |
 
 ### Engineering practice
@@ -181,7 +181,7 @@ Each name links to the skill's instructions.
 | --- | --- |
 | ✨ [`autonomous-mode`](skills/autonomous-mode/SKILL.md) | Let the agent finish a task without you. It asks an agent instead of you, sends no messages, and postpones each step that needs your approval to the end, where it asks you. |
 | ✨ [`hurry-mode`](skills/hurry-mode/SKILL.md) | Skip the slow checks that a later step still catches. |
-| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR digest, straight answers, keeping work pushed, asking before notifying and checking before asking together, and write replies without AI writing patterns. |
+| ✨ [`chrisfls-mode`](skills/chrisfls-mode/SKILL.md) | The flagship mode: turn on the TL;DR digest, straight answers and keeping work pushed together, and write replies without AI writing patterns. |
 
 ### Lasting corrections and preferences
 

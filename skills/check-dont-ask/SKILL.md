@@ -1,11 +1,8 @@
 ---
 name: check-dont-ask
-description: Use when about to take a step, or to ask the user to approve or confirm one.
-disable-model-invocation: true
+description: Use when deciding whether a step needs the user's approval, such as a rerun, an overwrite or a push, or before asking the user to approve, confirm or choose one.
 user-invocable: false
 disable-slash-command: true
-metadata:
-  owner: chrisfls-mode
 ---
 
 # Check, don't ask
@@ -17,7 +14,7 @@ Asking the user to approve a step they would approve costs them a turn and stall
 Ask before a step only when nothing the user said, no rule and no design of the project already allows it, and one of these holds:
 
 - Nothing can undo it, such as spending money. For deletions, follow [[skill:safe-delete]].
-- It reaches people, as [[skill:ask-before-notifying]] says.
+- It reaches people, as `chrisfls-stack:ask-before-notifying` says.
 - It changes what other people use, such as shared data, a deploy, or a branch someone else works on.
 - The user said to ask before this kind of step.
 

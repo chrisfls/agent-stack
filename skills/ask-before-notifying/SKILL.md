@@ -1,11 +1,8 @@
 ---
 name: ask-before-notifying
 description: Use when drafting or sending a message to people, such as a chat message, email, ticket or pull request comment, review, post or reaction, or when taking an action that notifies people.
-disable-model-invocation: true
 user-invocable: false
 disable-slash-command: true
-metadata:
-  owner: chrisfls-mode
 ---
 
 # Ask before notifying

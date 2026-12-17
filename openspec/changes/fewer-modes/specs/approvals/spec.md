@@ -1,19 +1,43 @@
 ## RENAMED Requirements
 
 - FROM: `### Requirement: A mode that chrisfls mode turns on`
-- TO: `### Requirement: chrisfls mode turns on check-dont-ask`
+- TO: `### Requirement: check-dont-ask is listed`
+
+## ADDED Requirements
+
+### Requirement: ask-before-notifying is listed
+
+The plugin SHALL list `ask-before-notifying`, so that the agent follows it whenever it drafts or sends a message to people, or takes an action that notifies them, with chrisfls mode on or off. `chrisfls-mode` SHALL also have the agent read it as the mode turns on.
+
+#### Scenario: chrisfls mode is off
+
+- GIVEN a session where chrisfls mode is off
+- WHEN the user asks the agent to post its findings on a pull request
+- THEN the agent loads `ask-before-notifying`, shows the exact text, and posts nothing until the user approves it
 
 ## MODIFIED Requirements
 
-### Requirement: chrisfls mode turns on check-dont-ask
+### Requirement: check-dont-ask is listed
 
-The plugin SHALL deliver `check-dont-ask` only through `chrisfls-mode`, and through a workflow that names it, with no mode of its own. While chrisfls mode is on, the agent SHALL follow `check-dont-ask` whenever it is about to take a step, or to ask the user to approve or confirm one.
+The plugin SHALL list `check-dont-ask`, so that the agent follows it whenever it is about to take a step, or to ask the user to approve or confirm one, with chrisfls mode on or off. `chrisfls-mode` SHALL also have the agent read it as the mode turns on, so that it applies before the agent notices a question it could act on.
+
+#### Scenario: chrisfls mode is off
+
+- GIVEN a session where chrisfls mode is off
+- WHEN the agent is about to ask the user whether to rerun a job the user approved
+- THEN it loads `check-dont-ask`, runs the checks, and reruns the job without asking
 
 #### Scenario: chrisfls mode is on
 
 - GIVEN the session's context turns chrisfls mode on
 - WHEN the agent is about to ask the user whether to rerun a job the user approved
 - THEN it has read `check-dont-ask`, runs the checks, and reruns the job without asking
+
+#### Scenario: chrisfls mode turns on
+
+- GIVEN the session's context turns chrisfls mode on
+- WHEN the agent starts the user's first task
+- THEN it has read `check-dont-ask` before any other step of the task
 
 ### Requirement: No question about a choice already made
 
