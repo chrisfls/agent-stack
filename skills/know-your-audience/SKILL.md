@@ -22,7 +22,7 @@ Write text that other people read for its reader and its destination. Replies to
   - Leave out slashes, "(s)" and Latin abbreviations.
   - Write link text that says where the link goes.
 - Back each claim the reader cannot check in the diff with a link to its source: the code's lines at a pushed commit, never at a branch, or the ticket, doc or message that sets a business rule.
-- Cite only what is shared as widely as the text, or more widely: a work text may cite another work repository, but never a personal repository or note. Do not cite rule files, skills or local paths either. The reason must stand on its own.
+- Cite only what every reader can open, from the text's own scope or a public one, such as a repository of the same organization and visibility. Never cite what belongs to another scope, such as a personal repository or note in an organization's text, nor rule files, skills or local paths. The reason must stand on its own.
 - Write for the reader: their role, their team, whether they own the code.
 - When a team skill or a repository file sets rules for a destination, read it first. It wins over this skill.
 

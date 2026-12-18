@@ -1,6 +1,6 @@
 ## 1. Skill
 
-- [x] 1.1 In `skills/know-your-audience/SKILL.md`, cite only what is shared as widely as the text, or more widely.
+- [x] 1.1 In `skills/know-your-audience/SKILL.md`, cite only what every reader can open, from the text's own scope or a public one.
 
 ## 2. Tests
 
