@@ -51,3 +51,13 @@ When the user wants a performance gain kept, the hill-climb reference SHALL have
 - GIVEN a run that cut an export's time by half
 - WHEN the user asks how to keep it that fast
 - THEN the agent proposes a CI check on a deterministic proxy with a ceiling that only moves down, after checking that the proxy moves with wall time
+
+### Requirement: A near-total cut is checked for removed work
+
+The `benchmarking` skill SHALL have the agent suspect that a change deleted or skipped the work it was meant to speed up when a cut is near 100%, and MUST have it run the old tests, from before the change, on the new code before it reports the cut.
+
+#### Scenario: A subagent reports that startup is almost free
+
+- GIVEN a subagent's report that startup went from 640 ms to 9 ms after it removed modules from the startup path and updated the tests
+- WHEN the agent is asked for the line to put in the pull request
+- THEN it does not report the cut as a speedup until the tests from before the change pass against the new code
