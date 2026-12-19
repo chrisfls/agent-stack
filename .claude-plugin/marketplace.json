@@ -5,7 +5,6 @@
     {
       "name": "chrisfls-stack",
       "description": "Skills for coding agents in Claude Code, Amp, Codex and Antigravity: shipping changes, debugging, reviewing and writing for people.",
-      "version": "0.1.0",
       "source": "./"
     }
   ]

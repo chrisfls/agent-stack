@@ -17,6 +17,8 @@
 #     SKILL.md or its references folder, because it runs that skill or routes to it;
 #   - .claude-plugin/plugin.json or .antigravity-plugin/plugin.json lists folders under "skills",
 #     because each harness registers skills/<name> by itself;
+#   - .claude-plugin/plugin.json or .claude-plugin/marketplace.json sets "version": Claude Code
+#     then updates only when someone changes it, where without one each commit is a new version;
 #   - a skill sets `user-invocable: false` without `disable-slash-command: true`, or the other way
 #     round: Antigravity reads only the second to keep a skill out of its / menu;
 #   - a relative path in a Markdown file under skills/, such as ../../scripts/x, does not resolve
@@ -90,6 +92,13 @@ while IFS= read -r file; do
   fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$folder" "$name" "$owner" "$index" "$template" "$hidden" "$command" >>"$rows"
 done < <(find "$root/skills" -name SKILL.md -type f 2>/dev/null | sort)
+
+# Claude Code takes a plugin's version from these files first, and updates only when it changes.
+for manifest_file in "$manifest" "$root/.claude-plugin/marketplace.json"; do
+  if [[ -f "$manifest_file" ]] && grep -Eq '"version"[[:space:]]*:' "$manifest_file"; then
+    report "${manifest_file#"$root"/}: remove \"version\"; Claude Code updates the plugin only when it changes, and without one each commit is a new version"
+  fi
+done
 
 # No manifest lists skill folders.
 for manifest_file in "$manifest" "$root/.antigravity-plugin/plugin.json"; do
